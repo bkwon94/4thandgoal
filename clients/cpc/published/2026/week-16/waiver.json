@@ -1,0 +1,2894 @@
+{
+  "schema_version": 1,
+  "week": 16,
+  "built": "2026-12-29T08:00:09.307455-05:00",
+  "buckets": {
+    "best_adds": [
+      {
+        "player_id": "11628",
+        "name": "Marvin Harrison Jr.",
+        "position": "WR",
+        "team": "HOU",
+        "week_projection": 5.27,
+        "ros_projection": 5.27,
+        "scores": {
+          "usage": 0.9318,
+          "environment": 0.8871,
+          "projection": 0.969
+        },
+        "board_score": 0.9258,
+        "trending_count": 16292,
+        "facts": [
+          {
+            "id": "W.usage.11628",
+            "text": "Marvin Harrison Jr. played 72% of snaps and took 8 targets last week, up from 52% and 5.",
+            "numbers": [
+              "72",
+              "8",
+              "52",
+              "5"
+            ],
+            "teams": [],
+            "players": [
+              "Marvin Harrison Jr."
+            ]
+          },
+          {
+            "id": "W.env.11628",
+            "text": "HOU runs the 7th fastest offense and passes on 56% of neutral downs.",
+            "numbers": [
+              "56",
+              "7"
+            ],
+            "teams": [],
+            "players": [
+              "Marvin Harrison Jr."
+            ]
+          },
+          {
+            "id": "WV.trending.11628",
+            "text": "Marvin Harrison Jr. was added in 16292 Sleeper leagues in the last day.",
+            "numbers": [
+              "16292"
+            ],
+            "teams": [],
+            "players": [
+              "Marvin Harrison Jr."
+            ]
+          },
+          {
+            "id": "WV.research.11628.1",
+            "text": "RotoBaller says Marvin Harrison Jr. led the Texans with 8 targets and caught 6 of them for 66 yards and a touchdown, which came to 18.6 PPR points. Source: RotoBaller, https://www.rotoballer.com/player-news/marvin-harrison-jr-leads-team-in-receiving-scores-touchdown-in-win/2030489",
+            "numbers": [
+              "8",
+              "6",
+              "66",
+              "18.6"
+            ],
+            "teams": [],
+            "players": [
+              "Marvin Harrison Jr."
+            ]
+          },
+          {
+            "id": "WV.research.11628.2",
+            "text": "RotoBaller warns that Houston spreads its passes around, so it is hard for any one Texans receiver to put together steady fantasy weeks, even though Harrison looked like the team's WR1 in this game. Source: RotoBaller, https://www.rotoballer.com/player-news/marvin-harrison-jr-leads-team-in-receiving-scores-touchdown-in-win/2030489",
+            "numbers": [
+              "1"
+            ],
+            "teams": [],
+            "players": [
+              "Marvin Harrison Jr."
+            ]
+          }
+        ],
+        "price": {
+          "bid": 4,
+          "fact": {
+            "id": "waiver_price_11628",
+            "text": "Bid $4 to win Marvin Harrison Jr.. The top bid of another manager is about $3.33, from The Blue Tent with $30 left. The last winning WR claim in the last 3 weeks is $0.",
+            "numbers": [
+              "4",
+              "3.33",
+              "30",
+              "3",
+              "0"
+            ],
+            "teams": [
+              "The Blue Tent"
+            ],
+            "players": [
+              "Marvin Harrison Jr."
+            ]
+          },
+          "last_like": {
+            "player_id": "13317",
+            "name": "Ted Hurst III",
+            "roster_id": 7,
+            "team": "Immaculate Concepcion",
+            "week": 14,
+            "bid": 0
+          },
+          "outbid": {
+            "0": 7,
+            "3": 5,
+            "5": 4,
+            "9": 4,
+            "20": 4,
+            "21": 4,
+            "30": 4
+          }
+        },
+        "drop": null,
+        "reason": "board_score",
+        "bye": 8,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "RotoBaller says Marvin Harrison Jr. led the Texans with 8 targets and caught 6 of them for 66 yards and a touchdown, which came to 18.6 PPR points.",
+            "url": "https://www.rotoballer.com/player-news/marvin-harrison-jr-leads-team-in-receiving-scores-touchdown-in-win/2030489",
+            "source": "RotoBaller",
+            "date": "2026-12-25",
+            "stance": "backs"
+          },
+          {
+            "text": "RotoBaller warns that Houston spreads its passes around, so it is hard for any one Texans receiver to put together steady fantasy weeks, even though Harrison looked like the team's WR1 in this game.",
+            "url": "https://www.rotoballer.com/player-news/marvin-harrison-jr-leads-team-in-receiving-scores-touchdown-in-win/2030489",
+            "source": "RotoBaller",
+            "date": "2026-12-25",
+            "stance": "news"
+          }
+        ]
+      },
+      {
+        "player_id": "13319",
+        "name": "Oscar Delp",
+        "position": "TE",
+        "team": "NO",
+        "week_projection": 1.0,
+        "ros_projection": 1.0,
+        "scores": {
+          "usage": 0.9231,
+          "environment": 0.8387,
+          "projection": 0.7407
+        },
+        "board_score": 0.8613,
+        "trending_count": 0,
+        "facts": [
+          {
+            "id": "W.usage.13319",
+            "text": "Oscar Delp played 55% of snaps and took 1 targets last week, up from 25% and 1.",
+            "numbers": [
+              "55",
+              "1",
+              "25",
+              "1"
+            ],
+            "teams": [],
+            "players": [
+              "Oscar Delp"
+            ]
+          },
+          {
+            "id": "W.env.13319",
+            "text": "NO runs the 2nd fastest offense and passes on 52% of neutral downs.",
+            "numbers": [
+              "52",
+              "2"
+            ],
+            "teams": [],
+            "players": [
+              "Oscar Delp"
+            ]
+          },
+          {
+            "id": "WV.research.13319.1",
+            "text": "At FantasyPros, Pat Fitzmaurice wrote that rookie TE Oscar Delp played 13 more snaps than Juwan Johnson in Week 16, when Johnson's snap share was only 33.9%. Source: FantasyPros, https://www.fantasypros.com/2026/12/fantasy-football-waiver-wire-advice-players-to-add-drop-week-17-2026/",
+            "numbers": [
+              "13",
+              "16",
+              "33.9"
+            ],
+            "teams": [],
+            "players": [
+              "Oscar Delp"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 4,
+          "fact": {
+            "id": "waiver_price_13319",
+            "text": "Bid $4 to win Oscar Delp. The top bid of another manager is about $3.1, from The Blue Tent with $30 left.",
+            "numbers": [
+              "4",
+              "3.1",
+              "30"
+            ],
+            "teams": [
+              "The Blue Tent"
+            ],
+            "players": [
+              "Oscar Delp"
+            ]
+          },
+          "last_like": {
+            "player_id": "2505",
+            "name": "Darren Waller",
+            "roster_id": 2,
+            "team": "Bengals Buddies",
+            "week": 13,
+            "bid": 4
+          },
+          "outbid": {
+            "0": 7,
+            "3": 5,
+            "5": 4,
+            "9": 4,
+            "20": 4,
+            "21": 4,
+            "30": 4
+          }
+        },
+        "drop": null,
+        "reason": "board_score",
+        "bye": 8,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "At FantasyPros, Pat Fitzmaurice wrote that rookie TE Oscar Delp played 13 more snaps than Juwan Johnson in Week 16, when Johnson's snap share was only 33.9%.",
+            "url": "https://www.fantasypros.com/2026/12/fantasy-football-waiver-wire-advice-players-to-add-drop-week-17-2026/",
+            "source": "FantasyPros",
+            "date": "2026-12-28",
+            "stance": "backs"
+          }
+        ]
+      },
+      {
+        "player_id": "7562",
+        "name": "Tutu Atwell",
+        "position": "WR",
+        "team": "LAR",
+        "week_projection": 2.58,
+        "ros_projection": 2.58,
+        "scores": {
+          "usage": 0.8409,
+          "environment": 0.9032,
+          "projection": 0.845
+        },
+        "board_score": 0.8604,
+        "trending_count": 0,
+        "facts": [
+          {
+            "id": "W.usage.7562",
+            "text": "Tutu Atwell played 40% of snaps and took 1 targets last week, up from 15% and 1.",
+            "numbers": [
+              "40",
+              "1",
+              "15",
+              "1"
+            ],
+            "teams": [],
+            "players": [
+              "Tutu Atwell"
+            ]
+          },
+          {
+            "id": "W.env.7562",
+            "text": "LAR runs the 4th fastest offense and passes on 55% of neutral downs.",
+            "numbers": [
+              "55",
+              "4"
+            ],
+            "teams": [],
+            "players": [
+              "Tutu Atwell"
+            ]
+          },
+          {
+            "id": "WV.research.7562.1",
+            "text": "RotoWire reports that Tutu Atwell caught his only target for 15 yards in the Rams' 20-13 loss to the Seahawks on Friday. Source: RotoWire, https://www.rotowire.com/football/headlines/tutu-atwell-news-one-catch-vs-seattle-655296",
+            "numbers": [
+              "15",
+              "20-13",
+              "20",
+              "13"
+            ],
+            "teams": [],
+            "players": [
+              "Tutu Atwell"
+            ]
+          },
+          {
+            "id": "WV.research.7562.2",
+            "text": "CBS Sports reports that Atwell did not catch his only target in the Rams' 30-23 win over the Cowboys. Source: CBS Sports, https://www.cbssports.com/fantasy/football/news/rams-tutu-atwell-fails-to-catch-only-target-in-week-15/",
+            "numbers": [
+              "30-23",
+              "30",
+              "23"
+            ],
+            "teams": [],
+            "players": [
+              "Tutu Atwell"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 4,
+          "fact": {
+            "id": "waiver_price_7562",
+            "text": "Bid $4 to win Tutu Atwell. The top bid of another manager is about $3.1, from The Blue Tent with $30 left. The last winning WR claim in the last 3 weeks is $0.",
+            "numbers": [
+              "4",
+              "3.1",
+              "30",
+              "3",
+              "0"
+            ],
+            "teams": [
+              "The Blue Tent"
+            ],
+            "players": [
+              "Tutu Atwell"
+            ]
+          },
+          "last_like": {
+            "player_id": "13317",
+            "name": "Ted Hurst III",
+            "roster_id": 7,
+            "team": "Immaculate Concepcion",
+            "week": 14,
+            "bid": 0
+          },
+          "outbid": {
+            "0": 7,
+            "3": 5,
+            "5": 4,
+            "9": 4,
+            "20": 4,
+            "21": 4,
+            "30": 4
+          }
+        },
+        "drop": null,
+        "reason": "board_score",
+        "bye": 11,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "RotoWire reports that Tutu Atwell caught his only target for 15 yards in the Rams' 20-13 loss to the Seahawks on Friday.",
+            "url": "https://www.rotowire.com/football/headlines/tutu-atwell-news-one-catch-vs-seattle-655296",
+            "source": "RotoWire",
+            "date": "2026-12-26",
+            "stance": "backs"
+          },
+          {
+            "text": "CBS Sports reports that Atwell did not catch his only target in the Rams' 30-23 win over the Cowboys.",
+            "url": "https://www.cbssports.com/fantasy/football/news/rams-tutu-atwell-fails-to-catch-only-target-in-week-15/",
+            "source": "CBS Sports",
+            "date": "2026-12-21",
+            "stance": "backs"
+          }
+        ]
+      },
+      {
+        "player_id": "5985",
+        "name": "Foster Moreau",
+        "position": "TE",
+        "team": "HOU",
+        "week_projection": 1.66,
+        "ros_projection": 1.66,
+        "scores": {
+          "usage": 0.8462,
+          "environment": 0.8871,
+          "projection": 0.7937
+        },
+        "board_score": 0.848,
+        "trending_count": 0,
+        "facts": [
+          {
+            "id": "W.usage.5985",
+            "text": "Foster Moreau played 49% of snaps and took 1 targets last week, up from 31% and 0.",
+            "numbers": [
+              "49",
+              "1",
+              "31",
+              "0"
+            ],
+            "teams": [],
+            "players": [
+              "Foster Moreau"
+            ]
+          },
+          {
+            "id": "W.env.5985",
+            "text": "HOU runs the 7th fastest offense and passes on 56% of neutral downs.",
+            "numbers": [
+              "56",
+              "7"
+            ],
+            "teams": [],
+            "players": [
+              "Foster Moreau"
+            ]
+          },
+          {
+            "id": "WV.research.5985.1",
+            "text": "Garrett Ball of FantasyPros reports Foster Moreau caught his only target for a 16-yard touchdown in the Texans' 17-13 win over the Eagles, but says he cannot be trusted for fantasy going forward. Source: FantasyPros, https://www.fantasypros.com/nfl/news/629136/foster-moreau-snags-touchdown-pass-win-over-eagles.php",
+            "numbers": [
+              "16",
+              "17-13",
+              "17",
+              "13"
+            ],
+            "teams": [],
+            "players": [
+              "Foster Moreau"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 4,
+          "fact": {
+            "id": "waiver_price_5985",
+            "text": "Bid $4 to win Foster Moreau. The top bid of another manager is about $3.05, from The Blue Tent with $30 left.",
+            "numbers": [
+              "4",
+              "3.05",
+              "30"
+            ],
+            "teams": [
+              "The Blue Tent"
+            ],
+            "players": [
+              "Foster Moreau"
+            ]
+          },
+          "last_like": {
+            "player_id": "2505",
+            "name": "Darren Waller",
+            "roster_id": 2,
+            "team": "Bengals Buddies",
+            "week": 13,
+            "bid": 4
+          },
+          "outbid": {
+            "0": 7,
+            "3": 5,
+            "5": 4,
+            "9": 4,
+            "20": 4,
+            "21": 4,
+            "30": 4
+          }
+        },
+        "drop": null,
+        "reason": "board_score",
+        "bye": 8,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "Garrett Ball of FantasyPros reports Foster Moreau caught his only target for a 16-yard touchdown in the Texans' 17-13 win over the Eagles, but says he cannot be trusted for fantasy going forward.",
+            "url": "https://www.fantasypros.com/nfl/news/629136/foster-moreau-snags-touchdown-pass-win-over-eagles.php",
+            "source": "FantasyPros",
+            "date": "2026-12-25",
+            "stance": "backs"
+          }
+        ]
+      },
+      {
+        "player_id": "13424",
+        "name": "Seth McGowan",
+        "position": "RB",
+        "team": "IND",
+        "week_projection": 5.3,
+        "ros_projection": 5.3,
+        "scores": {
+          "usage": 0.8125,
+          "environment": 0.7742,
+          "projection": 0.985
+        },
+        "board_score": 0.8355,
+        "trending_count": 0,
+        "facts": [
+          {
+            "id": "W.usage.13424",
+            "text": "Seth McGowan played 32% of snaps and took 5 carries last week, up from 16% and 4.",
+            "numbers": [
+              "32",
+              "5",
+              "16",
+              "4"
+            ],
+            "teams": [],
+            "players": [
+              "Seth McGowan"
+            ]
+          },
+          {
+            "id": "W.env.13424",
+            "text": "IND runs the 10th fastest offense and succeeds on 46% of runs.",
+            "numbers": [
+              "46",
+              "10"
+            ],
+            "teams": [],
+            "players": [
+              "Seth McGowan"
+            ]
+          },
+          {
+            "id": "WV.research.13424.1",
+            "text": "RotoBaller says Seth McGowan played 32.4% of the snaps against Cincinnati and calls him an RB3 flex option if Jonathan Taylor's workload is reduced at Cleveland in Week 17. Source: RotoBaller, https://www.rotoballer.com/running-back-waiver-wire-pickups-fantasy-football-week-17-2026/2028738",
+            "numbers": [
+              "32.4",
+              "3",
+              "17"
+            ],
+            "teams": [],
+            "players": [
+              "Seth McGowan"
+            ]
+          },
+          {
+            "id": "WV.research.13424.2",
+            "text": "RotoBaller notes McGowan missed Weeks 12-14 with a hamstring injury and has played 24.8% of snaps since he came back in Week 15. Source: RotoBaller, https://www.rotoballer.com/running-back-waiver-wire-pickups-fantasy-football-week-17-2026/2028738",
+            "numbers": [
+              "12-14",
+              "12",
+              "14",
+              "24.8",
+              "15"
+            ],
+            "teams": [],
+            "players": [
+              "Seth McGowan"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 4,
+          "fact": {
+            "id": "waiver_price_13424",
+            "text": "Bid $4 to win Seth McGowan. The top bid of another manager is about $3.01, from The Blue Tent with $30 left. The last winning RB claim in the last 3 weeks is $0.",
+            "numbers": [
+              "4",
+              "3.01",
+              "30",
+              "3",
+              "0"
+            ],
+            "teams": [
+              "The Blue Tent"
+            ],
+            "players": [
+              "Seth McGowan"
+            ]
+          },
+          "last_like": {
+            "player_id": "12529",
+            "name": "TreVeyon Henderson",
+            "roster_id": 9,
+            "team": "Chili's Baby Back Gibbs",
+            "week": 14,
+            "bid": 0
+          },
+          "outbid": {
+            "0": 7,
+            "3": 5,
+            "5": 4,
+            "9": 4,
+            "20": 4,
+            "21": 4,
+            "30": 4
+          }
+        },
+        "drop": null,
+        "reason": "board_score",
+        "bye": 13,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "RotoBaller says Seth McGowan played 32.4% of the snaps against Cincinnati and calls him an RB3 flex option if Jonathan Taylor's workload is reduced at Cleveland in Week 17.",
+            "url": "https://www.rotoballer.com/running-back-waiver-wire-pickups-fantasy-football-week-17-2026/2028738",
+            "source": "RotoBaller",
+            "date": "2026-12-29",
+            "stance": "backs"
+          },
+          {
+            "text": "RotoBaller notes McGowan missed Weeks 12-14 with a hamstring injury and has played 24.8% of snaps since he came back in Week 15.",
+            "url": "https://www.rotoballer.com/running-back-waiver-wire-pickups-fantasy-football-week-17-2026/2028738",
+            "source": "RotoBaller",
+            "date": "2026-12-29",
+            "stance": "news"
+          }
+        ]
+      },
+      {
+        "player_id": "4144",
+        "name": "Jonnu Smith",
+        "position": "TE",
+        "team": "GB",
+        "week_projection": 5.1,
+        "ros_projection": 5.1,
+        "scores": {
+          "usage": 0.9487,
+          "environment": 0.5484,
+          "projection": 0.9524
+        },
+        "board_score": 0.8294,
+        "trending_count": 0,
+        "facts": [
+          {
+            "id": "W.usage.4144",
+            "text": "Jonnu Smith played 81% of snaps and took 6 targets last week, up from 59% and 2.",
+            "numbers": [
+              "81",
+              "6",
+              "59",
+              "2"
+            ],
+            "teams": [],
+            "players": [
+              "Jonnu Smith"
+            ]
+          },
+          {
+            "id": "W.env.4144",
+            "text": "GB runs the 24th fastest offense and passes on 54% of neutral downs.",
+            "numbers": [
+              "54",
+              "24"
+            ],
+            "teams": [],
+            "players": [
+              "Jonnu Smith"
+            ]
+          },
+          {
+            "id": "WV.research.4144.1",
+            "text": "FantasyPros notes Jonnu Smith played 81% of Green Bay's snaps and caught 5 of 6 targets for 35 yards, up from a 59% snap share in Week 15. Source: FantasyPros, https://www.fantasypros.com/2026/12/week-17-early-waiver-wire-additions-2026-fantasy-football/",
+            "numbers": [
+              "81",
+              "5",
+              "6",
+              "35",
+              "59",
+              "15"
+            ],
+            "teams": [],
+            "players": [
+              "Jonnu Smith"
+            ]
+          },
+          {
+            "id": "WV.research.4144.2",
+            "text": "With Tucker Kraft out for the season, FantasyPros calls Smith Green Bay's top tight end but warns he depends on touchdowns ahead of a home game against the Texans. Source: FantasyPros, https://www.fantasypros.com/2026/12/week-17-early-waiver-wire-additions-2026-fantasy-football/",
+            "numbers": [],
+            "teams": [],
+            "players": [
+              "Jonnu Smith"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 3,
+          "fact": {
+            "id": "waiver_price_4144",
+            "text": "Bid $3 to win Jonnu Smith. The top bid of another manager is about $2.99, from The Blue Tent with $30 left.",
+            "numbers": [
+              "3",
+              "2.99",
+              "30"
+            ],
+            "teams": [
+              "The Blue Tent"
+            ],
+            "players": [
+              "Jonnu Smith"
+            ]
+          },
+          "last_like": {
+            "player_id": "2505",
+            "name": "Darren Waller",
+            "roster_id": 2,
+            "team": "Bengals Buddies",
+            "week": 13,
+            "bid": 4
+          },
+          "outbid": {
+            "0": 7,
+            "3": 5,
+            "5": 4,
+            "9": 4,
+            "20": 4,
+            "21": 4,
+            "30": 4
+          }
+        },
+        "drop": null,
+        "reason": "board_score",
+        "bye": 11,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "FantasyPros notes Jonnu Smith played 81% of Green Bay's snaps and caught 5 of 6 targets for 35 yards, up from a 59% snap share in Week 15.",
+            "url": "https://www.fantasypros.com/2026/12/week-17-early-waiver-wire-additions-2026-fantasy-football/",
+            "source": "FantasyPros",
+            "date": "2026-12-28",
+            "stance": "backs"
+          },
+          {
+            "text": "With Tucker Kraft out for the season, FantasyPros calls Smith Green Bay's top tight end but warns he depends on touchdowns ahead of a home game against the Texans.",
+            "url": "https://www.fantasypros.com/2026/12/week-17-early-waiver-wire-additions-2026-fantasy-football/",
+            "source": "FantasyPros",
+            "date": "2026-12-28",
+            "stance": "news"
+          }
+        ]
+      },
+      {
+        "player_id": "11199",
+        "name": "Emari Demercado",
+        "position": "RB",
+        "team": "HOU",
+        "week_projection": 6.41,
+        "ros_projection": 6.41,
+        "scores": {
+          "usage": 1.0,
+          "environment": 0.4194,
+          "projection": 0.9925
+        },
+        "board_score": 0.8243,
+        "trending_count": 0,
+        "facts": [
+          {
+            "id": "W.usage.11199",
+            "text": "Emari Demercado played 49% of snaps and took 14 carries last week, up from 0% and 0.",
+            "numbers": [
+              "49",
+              "14",
+              "0",
+              "0"
+            ],
+            "teams": [],
+            "players": [
+              "Emari Demercado"
+            ]
+          },
+          {
+            "id": "W.env.11199",
+            "text": "HOU runs the 7th fastest offense and succeeds on 35% of runs.",
+            "numbers": [
+              "35",
+              "7"
+            ],
+            "teams": [],
+            "players": [
+              "Emari Demercado"
+            ]
+          },
+          {
+            "id": "WV.research.11199.1",
+            "text": "USA TODAY Sports reports Emari Demercado took 14 carries against the Eagles after Woody Marks hurt his ankle, and he had 15 total touches to 19 for Marks. Source: Yahoo Sports (USA TODAY Sports), https://sports.yahoo.com/nfl/articles/emari-demercado-racked-14-carries-025151454.html",
+            "numbers": [
+              "14",
+              "15",
+              "19"
+            ],
+            "teams": [],
+            "players": [
+              "Emari Demercado"
+            ]
+          },
+          {
+            "id": "WV.research.11199.2",
+            "text": "Woody Marks left the Thursday game against the Eagles with an ankle injury and was listed as questionable to return, so Demercado's role depends on Marks' health. Source: Yahoo Sports, https://sports.yahoo.com/nfl/articles/texans-rb-woody-marks-leaves-041502062.html",
+            "numbers": [],
+            "teams": [],
+            "players": [
+              "Emari Demercado"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 3,
+          "fact": {
+            "id": "waiver_price_11199",
+            "text": "Bid $3 to win Emari Demercado. The top bid of another manager is about $2.97, from The Blue Tent with $30 left. The last winning RB claim in the last 3 weeks is $0.",
+            "numbers": [
+              "3",
+              "2.97",
+              "30",
+              "3",
+              "0"
+            ],
+            "teams": [
+              "The Blue Tent"
+            ],
+            "players": [
+              "Emari Demercado"
+            ]
+          },
+          "last_like": {
+            "player_id": "12529",
+            "name": "TreVeyon Henderson",
+            "roster_id": 9,
+            "team": "Chili's Baby Back Gibbs",
+            "week": 14,
+            "bid": 0
+          },
+          "outbid": {
+            "0": 7,
+            "3": 5,
+            "5": 4,
+            "9": 4,
+            "20": 4,
+            "21": 4,
+            "30": 4
+          }
+        },
+        "drop": null,
+        "reason": "board_score",
+        "bye": 8,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "USA TODAY Sports reports Emari Demercado took 14 carries against the Eagles after Woody Marks hurt his ankle, and he had 15 total touches to 19 for Marks.",
+            "url": "https://sports.yahoo.com/nfl/articles/emari-demercado-racked-14-carries-025151454.html",
+            "source": "Yahoo Sports (USA TODAY Sports)",
+            "date": "2026-12-29",
+            "stance": "backs"
+          },
+          {
+            "text": "Woody Marks left the Thursday game against the Eagles with an ankle injury and was listed as questionable to return, so Demercado's role depends on Marks' health.",
+            "url": "https://sports.yahoo.com/nfl/articles/texans-rb-woody-marks-leaves-041502062.html",
+            "source": "Yahoo Sports",
+            "date": "2026-12-25",
+            "stance": "news"
+          }
+        ]
+      },
+      {
+        "player_id": "4037",
+        "name": "Chris Godwin Jr.",
+        "position": "WR",
+        "team": "TB",
+        "week_projection": 2.61,
+        "ros_projection": 2.61,
+        "scores": {
+          "usage": 0.9545,
+          "environment": 0.4516,
+          "projection": 0.8488
+        },
+        "board_score": 0.7825,
+        "trending_count": 0,
+        "facts": [
+          {
+            "id": "W.usage.4037",
+            "text": "Chris Godwin Jr. played 56% of snaps and took 5 targets last week, up from 16% and 1.",
+            "numbers": [
+              "56",
+              "5",
+              "16",
+              "1"
+            ],
+            "teams": [],
+            "players": [
+              "Chris Godwin Jr."
+            ]
+          },
+          {
+            "id": "W.env.4037",
+            "text": "TB runs the 6th fastest offense and passes on 42% of neutral downs.",
+            "numbers": [
+              "42",
+              "6"
+            ],
+            "teams": [],
+            "players": [
+              "Chris Godwin Jr."
+            ]
+          },
+          {
+            "id": "WV.research.4037.1",
+            "text": "Justin Boone lists Chris Godwin Jr. among his Week 17 wide receiver waiver adds, with a home game against the Rams and a 41% roster rate. Source: Yahoo Fantasy, https://sports.yahoo.com/fantasy/article/week-17-fantasy-football-waiver-wire-justice-hill-and-antonio-williams-lead-top-pickups-for-title-matchups-184247061.html",
+            "numbers": [
+              "17",
+              "41"
+            ],
+            "teams": [],
+            "players": [
+              "Chris Godwin Jr."
+            ]
+          }
+        ],
+        "price": {
+          "bid": 3,
+          "fact": {
+            "id": "waiver_price_4037",
+            "text": "Bid $3 to win Chris Godwin Jr.. The top bid of another manager is about $2.82, from The Blue Tent with $30 left. The last winning WR claim in the last 3 weeks is $0.",
+            "numbers": [
+              "3",
+              "2.82",
+              "30",
+              "3",
+              "0"
+            ],
+            "teams": [
+              "The Blue Tent"
+            ],
+            "players": [
+              "Chris Godwin Jr."
+            ]
+          },
+          "last_like": {
+            "player_id": "13317",
+            "name": "Ted Hurst III",
+            "roster_id": 7,
+            "team": "Immaculate Concepcion",
+            "week": 14,
+            "bid": 0
+          },
+          "outbid": {
+            "0": 7,
+            "3": 5,
+            "5": 4,
+            "9": 4,
+            "20": 4,
+            "21": 4,
+            "30": 4
+          }
+        },
+        "drop": null,
+        "reason": "board_score",
+        "bye": 10,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "Justin Boone lists Chris Godwin Jr. among his Week 17 wide receiver waiver adds, with a home game against the Rams and a 41% roster rate.",
+            "url": "https://sports.yahoo.com/fantasy/article/week-17-fantasy-football-waiver-wire-justice-hill-and-antonio-williams-lead-top-pickups-for-title-matchups-184247061.html",
+            "source": "Yahoo Fantasy",
+            "date": "2026-12-29",
+            "stance": "news"
+          }
+        ]
+      }
+    ],
+    "trending": [
+      {
+        "player_id": "13303",
+        "name": "Cade Klubnik",
+        "position": "QB",
+        "team": "NYJ",
+        "week_projection": 11.38,
+        "ros_projection": 11.38,
+        "scores": {
+          "usage": 0.75,
+          "environment": 0.3387,
+          "projection": 0.91
+        },
+        "board_score": 0.6586,
+        "trending_count": 160398,
+        "facts": [
+          {
+            "id": "W.usage.13303",
+            "text": "Cade Klubnik played 88% of snaps and took 0 carries last week, up from 6% and 0.",
+            "numbers": [
+              "88",
+              "0",
+              "6",
+              "0"
+            ],
+            "teams": [],
+            "players": [
+              "Cade Klubnik"
+            ]
+          },
+          {
+            "id": "W.env.13303",
+            "text": "NYJ runs the 16th fastest offense and passes on 45% of neutral downs.",
+            "numbers": [
+              "45",
+              "16"
+            ],
+            "teams": [],
+            "players": [
+              "Cade Klubnik"
+            ]
+          },
+          {
+            "id": "WV.trending.13303",
+            "text": "Cade Klubnik was added in 160398 Sleeper leagues in the last day.",
+            "numbers": [
+              "160398"
+            ],
+            "teams": [],
+            "players": [
+              "Cade Klubnik"
+            ]
+          },
+          {
+            "id": "WV.research.13303.1",
+            "text": "In his Week 17 waiver column, Justin Boone lists Cade Klubnik, 0% rostered, as a desperation streaming option against MIN if the starter is out. Source: Yahoo Fantasy, https://sports.yahoo.com/fantasy/article/week-17-fantasy-football-waiver-wire-justice-hill-and-antonio-williams-lead-top-pickups-for-title-matchups-184247061.html",
+            "numbers": [
+              "17",
+              "0"
+            ],
+            "teams": [],
+            "players": [
+              "Cade Klubnik"
+            ]
+          },
+          {
+            "id": "WV.research.13303.2",
+            "text": "Yahoo Sports says Klubnik may take over in New York after Geno Smith left with an ankle injury, and that he went 18 of 27 for 260 yards and 2 touchdowns with 1 rush for 7 yards. Source: Yahoo Fantasy, https://sports.yahoo.com/fantasy/articles/ranking-top-10-waiver-wire-044527181.html",
+            "numbers": [
+              "18",
+              "27",
+              "260",
+              "2",
+              "1",
+              "7"
+            ],
+            "teams": [],
+            "players": [
+              "Cade Klubnik"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 3,
+          "fact": {
+            "id": "waiver_price_13303",
+            "text": "Bid $3 to win Cade Klubnik. The top bid of another manager is about $2.37, from The Blue Tent with $30 left. The last winning QB claim in the last 3 weeks is $2.",
+            "numbers": [
+              "3",
+              "2.37",
+              "30",
+              "3",
+              "2"
+            ],
+            "teams": [
+              "The Blue Tent"
+            ],
+            "players": [
+              "Cade Klubnik"
+            ]
+          },
+          "last_like": {
+            "player_id": "9229",
+            "name": "Anthony Richardson Sr.",
+            "roster_id": 6,
+            "team": "Bo Girds",
+            "week": 14,
+            "bid": 2
+          },
+          "outbid": {
+            "0": 7,
+            "3": 5,
+            "5": 4,
+            "9": 4,
+            "20": 4,
+            "21": 4,
+            "30": 4
+          }
+        },
+        "drop": null,
+        "reason": "trending",
+        "bye": 13,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "In his Week 17 waiver column, Justin Boone lists Cade Klubnik, 0% rostered, as a desperation streaming option against MIN if the starter is out.",
+            "url": "https://sports.yahoo.com/fantasy/article/week-17-fantasy-football-waiver-wire-justice-hill-and-antonio-williams-lead-top-pickups-for-title-matchups-184247061.html",
+            "source": "Yahoo Fantasy",
+            "date": "2026-12-29",
+            "stance": "news"
+          },
+          {
+            "text": "Yahoo Sports says Klubnik may take over in New York after Geno Smith left with an ankle injury, and that he went 18 of 27 for 260 yards and 2 touchdowns with 1 rush for 7 yards.",
+            "url": "https://sports.yahoo.com/fantasy/articles/ranking-top-10-waiver-wire-044527181.html",
+            "source": "Yahoo Fantasy",
+            "date": "2026-12-28",
+            "stance": "disputes"
+          }
+        ]
+      },
+      {
+        "player_id": "11562",
+        "name": "Spencer Rattler",
+        "position": "QB",
+        "team": "NO",
+        "week_projection": 16.38,
+        "ros_projection": 16.38,
+        "scores": {
+          "usage": 0.0,
+          "environment": 0.8387,
+          "projection": 0.99
+        },
+        "board_score": 0.4496,
+        "trending_count": 114360,
+        "facts": [
+          {
+            "id": "W.usage.11562",
+            "text": "Spencer Rattler played 100% of snaps and took 0 carries last week, level with 100% and 1.",
+            "numbers": [
+              "100",
+              "0",
+              "100",
+              "1"
+            ],
+            "teams": [],
+            "players": [
+              "Spencer Rattler"
+            ]
+          },
+          {
+            "id": "W.env.11562",
+            "text": "NO runs the 2nd fastest offense and passes on 52% of neutral downs.",
+            "numbers": [
+              "52",
+              "2"
+            ],
+            "teams": [],
+            "players": [
+              "Spencer Rattler"
+            ]
+          },
+          {
+            "id": "WV.trending.11562",
+            "text": "Spencer Rattler was added in 114360 Sleeper leagues in the last day.",
+            "numbers": [
+              "114360"
+            ],
+            "teams": [],
+            "players": [
+              "Spencer Rattler"
+            ]
+          },
+          {
+            "id": "WV.research.11562.1",
+            "text": "Athlon Sports lists Rattler as a Week 17 waiver target available in 87% of leagues after he passed for 293 yards and 3 touchdowns against Arizona, with a good matchup next against Atlanta. Source: Athlon Sports, https://athlonsports.com/fantasy/fantasy-football-waiver-wire-2026-nfl-week17-free-agents",
+            "numbers": [
+              "17",
+              "87",
+              "293",
+              "3"
+            ],
+            "teams": [],
+            "players": [
+              "Spencer Rattler"
+            ]
+          },
+          {
+            "id": "WV.research.11562.2",
+            "text": "RotoBaller's Waiver Wire Express names Rattler a streaming option after a top-5 fantasy day, with an easier matchup against Atlanta next. Source: RotoBaller, https://www.rotoballer.com/waiver-wire-express-week-17-fantasy-football-pickups-adds-2026/2032446",
+            "numbers": [
+              "-5",
+              "5"
+            ],
+            "teams": [],
+            "players": [
+              "Spencer Rattler"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 3,
+          "fact": {
+            "id": "waiver_price_11562",
+            "text": "Bid $3 to win Spencer Rattler. The top bid of another manager is about $1.62, from The Blue Tent with $30 left. The last winning QB claim in the last 3 weeks is $2.",
+            "numbers": [
+              "3",
+              "1.62",
+              "30",
+              "3",
+              "2"
+            ],
+            "teams": [
+              "The Blue Tent"
+            ],
+            "players": [
+              "Spencer Rattler"
+            ]
+          },
+          "last_like": {
+            "player_id": "9229",
+            "name": "Anthony Richardson Sr.",
+            "roster_id": 6,
+            "team": "Bo Girds",
+            "week": 14,
+            "bid": 2
+          },
+          "outbid": {
+            "0": 7,
+            "3": 5,
+            "5": 4,
+            "9": 4,
+            "20": 4,
+            "21": 4,
+            "30": 4
+          }
+        },
+        "drop": null,
+        "reason": "trending",
+        "bye": 8,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "Athlon Sports lists Rattler as a Week 17 waiver target available in 87% of leagues after he passed for 293 yards and 3 touchdowns against Arizona, with a good matchup next against Atlanta.",
+            "url": "https://athlonsports.com/fantasy/fantasy-football-waiver-wire-2026-nfl-week17-free-agents",
+            "source": "Athlon Sports",
+            "date": "2026-12-29",
+            "stance": "news"
+          },
+          {
+            "text": "RotoBaller's Waiver Wire Express names Rattler a streaming option after a top-5 fantasy day, with an easier matchup against Atlanta next.",
+            "url": "https://www.rotoballer.com/waiver-wire-express-week-17-fantasy-football-pickups-adds-2026/2032446",
+            "source": "RotoBaller",
+            "date": "2026-12-29",
+            "stance": "news"
+          }
+        ]
+      },
+      {
+        "player_id": "12482",
+        "name": "Savion Williams",
+        "position": "WR",
+        "team": "GB",
+        "week_projection": 4.65,
+        "ros_projection": 4.65,
+        "scores": {
+          "usage": 0.0,
+          "environment": 0.5484,
+          "projection": 0.938
+        },
+        "board_score": 0.3521,
+        "trending_count": 99267,
+        "facts": [
+          {
+            "id": "W.usage.12482",
+            "text": "Savion Williams played 60% of snaps and took 8 targets last week, down from 64% and 6.",
+            "numbers": [
+              "60",
+              "8",
+              "64",
+              "6"
+            ],
+            "teams": [],
+            "players": [
+              "Savion Williams"
+            ]
+          },
+          {
+            "id": "W.env.12482",
+            "text": "GB runs the 24th fastest offense and passes on 54% of neutral downs.",
+            "numbers": [
+              "54",
+              "24"
+            ],
+            "teams": [],
+            "players": [
+              "Savion Williams"
+            ]
+          },
+          {
+            "id": "WV.trending.12482",
+            "text": "Savion Williams was added in 99267 Sleeper leagues in the last day.",
+            "numbers": [
+              "99267"
+            ],
+            "teams": [],
+            "players": [
+              "Savion Williams"
+            ]
+          },
+          {
+            "id": "WV.research.12482.1",
+            "text": "RotoBaller says Savion Williams caught 6 of 8 targets for 105 yards and a touchdown against the Bears, and has now had 60+ yards in back-to-back games. Source: RotoBaller, https://www.rotoballer.com/wr-waiver-wire-pickups-fantasy-football-week-17-2026/2032833",
+            "numbers": [
+              "6",
+              "8",
+              "105",
+              "60"
+            ],
+            "teams": [],
+            "players": [
+              "Savion Williams"
+            ]
+          },
+          {
+            "id": "WV.research.12482.2",
+            "text": "RotoBaller calls Williams, who is 1% rostered, the most interesting deep-league add because he plays in a pass-heavy Packers offense, and notes a Texans matchup for the fantasy final. Source: RotoBaller, https://www.rotoballer.com/wr-waiver-wire-pickups-fantasy-football-week-17-2026/2032833",
+            "numbers": [
+              "1"
+            ],
+            "teams": [],
+            "players": [
+              "Savion Williams"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 2,
+          "fact": {
+            "id": "waiver_price_12482",
+            "text": "Bid $2 to win Savion Williams. The top bid of another manager is about $1.27, from The Blue Tent with $30 left. The last winning WR claim in the last 3 weeks is $0.",
+            "numbers": [
+              "2",
+              "1.27",
+              "30",
+              "3",
+              "0"
+            ],
+            "teams": [
+              "The Blue Tent"
+            ],
+            "players": [
+              "Savion Williams"
+            ]
+          },
+          "last_like": {
+            "player_id": "13317",
+            "name": "Ted Hurst III",
+            "roster_id": 7,
+            "team": "Immaculate Concepcion",
+            "week": 14,
+            "bid": 0
+          },
+          "outbid": {
+            "0": 7,
+            "3": 6,
+            "5": 6,
+            "9": 6,
+            "20": 6,
+            "21": 6,
+            "30": 6
+          }
+        },
+        "drop": null,
+        "reason": "trending",
+        "bye": 11,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "RotoBaller says Savion Williams caught 6 of 8 targets for 105 yards and a touchdown against the Bears, and has now had 60+ yards in back-to-back games.",
+            "url": "https://www.rotoballer.com/wr-waiver-wire-pickups-fantasy-football-week-17-2026/2032833",
+            "source": "RotoBaller",
+            "date": "2026-12-29",
+            "stance": "backs"
+          },
+          {
+            "text": "RotoBaller calls Williams, who is 1% rostered, the most interesting deep-league add because he plays in a pass-heavy Packers offense, and notes a Texans matchup for the fantasy final.",
+            "url": "https://www.rotoballer.com/wr-waiver-wire-pickups-fantasy-football-week-17-2026/2032833",
+            "source": "RotoBaller",
+            "date": "2026-12-29",
+            "stance": "backs"
+          }
+        ]
+      },
+      {
+        "player_id": "13289",
+        "name": "Drew Allar",
+        "position": "QB",
+        "team": "PIT",
+        "week_projection": 14.32,
+        "ros_projection": 14.32,
+        "scores": {
+          "usage": 0.0,
+          "environment": 0.5645,
+          "projection": 0.94
+        },
+        "board_score": 0.3574,
+        "trending_count": 73926,
+        "facts": [
+          {
+            "id": "W.env.13289",
+            "text": "PIT runs the 18th fastest offense and passes on 52% of neutral downs.",
+            "numbers": [
+              "52",
+              "18"
+            ],
+            "teams": [],
+            "players": [
+              "Drew Allar"
+            ]
+          },
+          {
+            "id": "WV.trending.13289",
+            "text": "Drew Allar was added in 73926 Sleeper leagues in the last day.",
+            "numbers": [
+              "73926"
+            ],
+            "teams": [],
+            "players": [
+              "Drew Allar"
+            ]
+          },
+          {
+            "id": "WV.research.13289.1",
+            "text": "NBC Sports reports that Steelers head coach Mike McCarthy said Drew Allar will start at quarterback against the Titans in Week 17. Source: NBC Sports, https://www.nbcsports.com/fantasy/football/player-news/2026-12-27/mike-mccarthy-names-drew-allar-starter-for-week-17",
+            "numbers": [
+              "17"
+            ],
+            "teams": [],
+            "players": [
+              "Drew Allar"
+            ]
+          },
+          {
+            "id": "WV.research.13289.2",
+            "text": "NFL.com reports that the rookie Allar will be Pittsburgh's third starting quarterback in 3 games, after the team lost 16-6 to the Panthers. Source: NFL.com, https://www.nfl.com/news/steelers-to-start-qb-drew-allar-in-week-17-vs-titans",
+            "numbers": [
+              "3",
+              "16-6",
+              "16",
+              "6"
+            ],
+            "teams": [],
+            "players": [
+              "Drew Allar"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 3,
+          "fact": {
+            "id": "waiver_price_13289",
+            "text": "Bid $3 to win Drew Allar. The top bid of another manager is about $1.29, from The Blue Tent with $30 left. The last winning QB claim in the last 3 weeks is $2.",
+            "numbers": [
+              "3",
+              "1.29",
+              "30",
+              "3",
+              "2"
+            ],
+            "teams": [
+              "The Blue Tent"
+            ],
+            "players": [
+              "Drew Allar"
+            ]
+          },
+          "last_like": {
+            "player_id": "9229",
+            "name": "Anthony Richardson Sr.",
+            "roster_id": 6,
+            "team": "Bo Girds",
+            "week": 14,
+            "bid": 2
+          },
+          "outbid": {
+            "0": 7,
+            "3": 5,
+            "5": 4,
+            "9": 4,
+            "20": 4,
+            "21": 4,
+            "30": 4
+          }
+        },
+        "drop": null,
+        "reason": "trending",
+        "bye": 9,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "NBC Sports reports that Steelers head coach Mike McCarthy said Drew Allar will start at quarterback against the Titans in Week 17.",
+            "url": "https://www.nbcsports.com/fantasy/football/player-news/2026-12-27/mike-mccarthy-names-drew-allar-starter-for-week-17",
+            "source": "NBC Sports",
+            "date": "2026-12-27",
+            "stance": "news"
+          },
+          {
+            "text": "NFL.com reports that the rookie Allar will be Pittsburgh's third starting quarterback in 3 games, after the team lost 16-6 to the Panthers.",
+            "url": "https://www.nfl.com/news/steelers-to-start-qb-drew-allar-in-week-17-vs-titans",
+            "source": "NFL.com",
+            "date": "2026-12-28",
+            "stance": "news"
+          }
+        ]
+      },
+      {
+        "player_id": "11729",
+        "name": "Sione Vaki",
+        "position": "RB",
+        "team": "DET",
+        "week_projection": 2.32,
+        "ros_projection": 2.32,
+        "scores": {
+          "usage": 0.0,
+          "environment": 0.871,
+          "projection": 0.8872
+        },
+        "board_score": 0.4387,
+        "trending_count": 38822,
+        "facts": [
+          {
+            "id": "W.env.11729",
+            "text": "DET runs the 8th fastest offense and succeeds on 47% of runs.",
+            "numbers": [
+              "47",
+              "8"
+            ],
+            "teams": [],
+            "players": [
+              "Sione Vaki"
+            ]
+          },
+          {
+            "id": "WV.trending.11729",
+            "text": "Sione Vaki was added in 38822 Sleeper leagues in the last day.",
+            "numbers": [
+              "38822"
+            ],
+            "teams": [],
+            "players": [
+              "Sione Vaki"
+            ]
+          },
+          {
+            "id": "WV.research.11729.1",
+            "text": "Lions coach Dan Campbell said Sione Vaki has cleared the concussion protocol, so he can go back to his backup role behind Jahmyr Gibbs. Source: RotoBaller, https://www.rotoballer.com/player-news/sione-vaki-cleared-concussion-protocol/2028341",
+            "numbers": [],
+            "teams": [],
+            "players": [
+              "Sione Vaki"
+            ]
+          },
+          {
+            "id": "WV.research.11729.2",
+            "text": "FFToday says Vaki practiced in full all week while Isiah Pacheco is questionable with an ankle injury, and suggests watching whether Vaki takes on a bigger role in the backfield if Pacheco sits. Source: FFToday, https://www.fftoday.com/articles/woods/26-touch-transfer-wk17.html",
+            "numbers": [],
+            "teams": [],
+            "players": [
+              "Sione Vaki"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 2,
+          "fact": {
+            "id": "waiver_price_11729",
+            "text": "Bid $2 to win Sione Vaki. The top bid of another manager is about $1.58, from The Blue Tent with $30 left. The last winning RB claim in the last 3 weeks is $0.",
+            "numbers": [
+              "2",
+              "1.58",
+              "30",
+              "3",
+              "0"
+            ],
+            "teams": [
+              "The Blue Tent"
+            ],
+            "players": [
+              "Sione Vaki"
+            ]
+          },
+          "last_like": {
+            "player_id": "12529",
+            "name": "TreVeyon Henderson",
+            "roster_id": 9,
+            "team": "Chili's Baby Back Gibbs",
+            "week": 14,
+            "bid": 0
+          },
+          "outbid": {
+            "0": 7,
+            "3": 6,
+            "5": 6,
+            "9": 6,
+            "20": 6,
+            "21": 6,
+            "30": 6
+          }
+        },
+        "drop": null,
+        "reason": "trending",
+        "bye": 6,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "Lions coach Dan Campbell said Sione Vaki has cleared the concussion protocol, so he can go back to his backup role behind Jahmyr Gibbs.",
+            "url": "https://www.rotoballer.com/player-news/sione-vaki-cleared-concussion-protocol/2028341",
+            "source": "RotoBaller",
+            "date": "2026-12-23",
+            "stance": "news"
+          },
+          {
+            "text": "FFToday says Vaki practiced in full all week while Isiah Pacheco is questionable with an ankle injury, and suggests watching whether Vaki takes on a bigger role in the backfield if Pacheco sits.",
+            "url": "https://www.fftoday.com/articles/woods/26-touch-transfer-wk17.html",
+            "source": "FFToday",
+            "date": "2026-12-29",
+            "stance": "news"
+          }
+        ]
+      },
+      {
+        "player_id": "13285",
+        "name": "Malachi Fields",
+        "position": "WR",
+        "team": "NYG",
+        "week_projection": 7.7,
+        "ros_projection": 7.7,
+        "scores": {
+          "usage": 0.5,
+          "environment": 0.5,
+          "projection": 1.0
+        },
+        "board_score": 0.6,
+        "trending_count": 26735,
+        "facts": [
+          {
+            "id": "W.usage.13285",
+            "text": "Malachi Fields played 86% of snaps and took 4 targets last week, up from 81% and 2.",
+            "numbers": [
+              "86",
+              "4",
+              "81",
+              "2"
+            ],
+            "teams": [],
+            "players": [
+              "Malachi Fields"
+            ]
+          },
+          {
+            "id": "W.env.13285",
+            "text": "NYG runs the 15th fastest offense and passes on 49% of neutral downs.",
+            "numbers": [
+              "49",
+              "15"
+            ],
+            "teams": [],
+            "players": [
+              "Malachi Fields"
+            ]
+          },
+          {
+            "id": "WV.trending.13285",
+            "text": "Malachi Fields was added in 26735 Sleeper leagues in the last day.",
+            "numbers": [
+              "26735"
+            ],
+            "teams": [],
+            "players": [
+              "Malachi Fields"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 3,
+          "fact": {
+            "id": "waiver_price_13285",
+            "text": "Bid $3 to win Malachi Fields. The top bid of another manager is about $2.16, from The Blue Tent with $30 left. The last winning WR claim in the last 3 weeks is $0.",
+            "numbers": [
+              "3",
+              "2.16",
+              "30",
+              "3",
+              "0"
+            ],
+            "teams": [
+              "The Blue Tent"
+            ],
+            "players": [
+              "Malachi Fields"
+            ]
+          },
+          "last_like": {
+            "player_id": "13317",
+            "name": "Ted Hurst III",
+            "roster_id": 7,
+            "team": "Immaculate Concepcion",
+            "week": 14,
+            "bid": 0
+          },
+          "outbid": {
+            "0": 7,
+            "3": 5,
+            "5": 4,
+            "9": 4,
+            "20": 4,
+            "21": 4,
+            "30": 4
+          }
+        },
+        "drop": null,
+        "reason": "trending",
+        "bye": 8,
+        "injury_status": null,
+        "return_week": null,
+        "research": []
+      },
+      {
+        "player_id": "11783",
+        "name": "Ryan Flournoy",
+        "position": "WR",
+        "team": "DAL",
+        "week_projection": 6.81,
+        "ros_projection": 6.81,
+        "scores": {
+          "usage": 0.0,
+          "environment": 0.7581,
+          "projection": 0.9884
+        },
+        "board_score": 0.4251,
+        "trending_count": 25984,
+        "facts": [
+          {
+            "id": "W.usage.11783",
+            "text": "Ryan Flournoy played 68% of snaps and took 2 targets last week, down from 74% and 6.",
+            "numbers": [
+              "68",
+              "2",
+              "74",
+              "6"
+            ],
+            "teams": [],
+            "players": [
+              "Ryan Flournoy"
+            ]
+          },
+          {
+            "id": "W.env.11783",
+            "text": "DAL runs the 5th fastest offense and passes on 51% of neutral downs.",
+            "numbers": [
+              "51",
+              "5"
+            ],
+            "teams": [],
+            "players": [
+              "Ryan Flournoy"
+            ]
+          },
+          {
+            "id": "WV.trending.11783",
+            "text": "Ryan Flournoy was added in 25984 Sleeper leagues in the last day.",
+            "numbers": [
+              "25984"
+            ],
+            "teams": [],
+            "players": [
+              "Ryan Flournoy"
+            ]
+          },
+          {
+            "id": "WV.research.11783.1",
+            "text": "In his Week 17 Yahoo waiver column, Justin Boone lists Ryan Flournoy among his top 10 pickups and says Flournoy would be the next man up in the Cowboys receiver room. Source: Yahoo Fantasy, https://sports.yahoo.com/fantasy/article/week-17-fantasy-football-waiver-wire-justice-hill-and-antonio-williams-lead-top-pickups-for-title-matchups-184247061.html",
+            "numbers": [
+              "17",
+              "10"
+            ],
+            "teams": [],
+            "players": [
+              "Ryan Flournoy"
+            ]
+          },
+          {
+            "id": "WV.research.11783.2",
+            "text": "Pat Fitzmaurice of FantasyPros says CeeDee Lamb is in the concussion protocol, so Flournoy is a usable Week 17 option at home against the Giants and could see more targets if Lamb sits. Source: FantasyPros, https://www.fantasypros.com/2026/12/fantasy-football-waiver-wire-advice-players-to-add-drop-week-17-2026/",
+            "numbers": [
+              "17"
+            ],
+            "teams": [],
+            "players": [
+              "Ryan Flournoy"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 2,
+          "fact": {
+            "id": "waiver_price_11783",
+            "text": "Bid $2 to win Ryan Flournoy. The top bid of another manager is about $1.53, from The Blue Tent with $30 left. The last winning WR claim in the last 3 weeks is $0.",
+            "numbers": [
+              "2",
+              "1.53",
+              "30",
+              "3",
+              "0"
+            ],
+            "teams": [
+              "The Blue Tent"
+            ],
+            "players": [
+              "Ryan Flournoy"
+            ]
+          },
+          "last_like": {
+            "player_id": "13317",
+            "name": "Ted Hurst III",
+            "roster_id": 7,
+            "team": "Immaculate Concepcion",
+            "week": 14,
+            "bid": 0
+          },
+          "outbid": {
+            "0": 7,
+            "3": 6,
+            "5": 6,
+            "9": 6,
+            "20": 6,
+            "21": 6,
+            "30": 6
+          }
+        },
+        "drop": null,
+        "reason": "trending",
+        "bye": 14,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "In his Week 17 Yahoo waiver column, Justin Boone lists Ryan Flournoy among his top 10 pickups and says Flournoy would be the next man up in the Cowboys receiver room.",
+            "url": "https://sports.yahoo.com/fantasy/article/week-17-fantasy-football-waiver-wire-justice-hill-and-antonio-williams-lead-top-pickups-for-title-matchups-184247061.html",
+            "source": "Yahoo Fantasy",
+            "date": "2026-12-29",
+            "stance": "news"
+          },
+          {
+            "text": "Pat Fitzmaurice of FantasyPros says CeeDee Lamb is in the concussion protocol, so Flournoy is a usable Week 17 option at home against the Giants and could see more targets if Lamb sits.",
+            "url": "https://www.fantasypros.com/2026/12/fantasy-football-waiver-wire-advice-players-to-add-drop-week-17-2026/",
+            "source": "FantasyPros",
+            "date": "2026-12-28",
+            "stance": "news"
+          }
+        ]
+      },
+      {
+        "player_id": "9480",
+        "name": "Brenton Strange",
+        "position": "TE",
+        "team": "JAX",
+        "week_projection": 7.82,
+        "ros_projection": 7.82,
+        "scores": {
+          "usage": 0.1282,
+          "environment": 0.3871,
+          "projection": 1.0
+        },
+        "board_score": 0.3802,
+        "trending_count": 16065,
+        "facts": [
+          {
+            "id": "W.usage.9480",
+            "text": "Brenton Strange played 68% of snaps and took 5 targets last week, down from 78% and 2.",
+            "numbers": [
+              "68",
+              "5",
+              "78",
+              "2"
+            ],
+            "teams": [],
+            "players": [
+              "Brenton Strange"
+            ]
+          },
+          {
+            "id": "W.env.9480",
+            "text": "JAX runs the 17th fastest offense and passes on 48% of neutral downs.",
+            "numbers": [
+              "48",
+              "17"
+            ],
+            "teams": [],
+            "players": [
+              "Brenton Strange"
+            ]
+          },
+          {
+            "id": "WV.trending.9480",
+            "text": "Brenton Strange was added in 16065 Sleeper leagues in the last day.",
+            "numbers": [
+              "16065"
+            ],
+            "teams": [],
+            "players": [
+              "Brenton Strange"
+            ]
+          },
+          {
+            "id": "WV.research.9480.1",
+            "text": "In his Week 17 waiver column, Justin Boone ranks Brenton Strange as the No. 2 tight end to add, behind Juwan Johnson, and notes that he is 56% rostered. Source: Yahoo Fantasy, https://sports.yahoo.com/fantasy/article/week-17-fantasy-football-waiver-wire-justice-hill-and-antonio-williams-lead-top-pickups-for-title-matchups-184247061.html",
+            "numbers": [
+              "17",
+              "2",
+              "56"
+            ],
+            "teams": [],
+            "players": [
+              "Brenton Strange"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 2,
+          "fact": {
+            "id": "waiver_price_9480",
+            "text": "Bid $2 to win Brenton Strange. The top bid of another manager is about $1.37, from The Blue Tent with $30 left.",
+            "numbers": [
+              "2",
+              "1.37",
+              "30"
+            ],
+            "teams": [
+              "The Blue Tent"
+            ],
+            "players": [
+              "Brenton Strange"
+            ]
+          },
+          "last_like": {
+            "player_id": "2505",
+            "name": "Darren Waller",
+            "roster_id": 2,
+            "team": "Bengals Buddies",
+            "week": 13,
+            "bid": 4
+          },
+          "outbid": {
+            "0": 7,
+            "3": 6,
+            "5": 6,
+            "9": 6,
+            "20": 6,
+            "21": 6,
+            "30": 6
+          }
+        },
+        "drop": null,
+        "reason": "trending",
+        "bye": 7,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "In his Week 17 waiver column, Justin Boone ranks Brenton Strange as the No. 2 tight end to add, behind Juwan Johnson, and notes that he is 56% rostered.",
+            "url": "https://sports.yahoo.com/fantasy/article/week-17-fantasy-football-waiver-wire-justice-hill-and-antonio-williams-lead-top-pickups-for-title-matchups-184247061.html",
+            "source": "Yahoo Fantasy",
+            "date": "2026-12-29",
+            "stance": "backs"
+          }
+        ]
+      }
+    ],
+    "sneaky": [
+      {
+        "player_id": "4602",
+        "name": "Robert Tonyan",
+        "position": "TE",
+        "team": "PIT",
+        "week_projection": 0.07,
+        "ros_projection": 0.07,
+        "scores": {
+          "usage": 0.8718,
+          "environment": 0.5645,
+          "projection": 0.4815
+        },
+        "board_score": 0.7016,
+        "trending_count": 0,
+        "facts": [
+          {
+            "id": "W.usage.4602",
+            "text": "Robert Tonyan played 37% of snaps and took 2 targets last week, up from 11% and 1.",
+            "numbers": [
+              "37",
+              "2",
+              "11",
+              "1"
+            ],
+            "teams": [],
+            "players": [
+              "Robert Tonyan"
+            ]
+          },
+          {
+            "id": "W.env.4602",
+            "text": "PIT runs the 18th fastest offense and passes on 52% of neutral downs.",
+            "numbers": [
+              "52",
+              "18"
+            ],
+            "teams": [],
+            "players": [
+              "Robert Tonyan"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 3,
+          "fact": {
+            "id": "waiver_price_4602",
+            "text": "Bid $3 to win Robert Tonyan. The top bid of another manager is about $2.53, from The Blue Tent with $30 left.",
+            "numbers": [
+              "3",
+              "2.53",
+              "30"
+            ],
+            "teams": [
+              "The Blue Tent"
+            ],
+            "players": [
+              "Robert Tonyan"
+            ]
+          },
+          "last_like": {
+            "player_id": "2505",
+            "name": "Darren Waller",
+            "roster_id": 2,
+            "team": "Bengals Buddies",
+            "week": 13,
+            "bid": 4
+          },
+          "outbid": {
+            "0": 7,
+            "3": 5,
+            "5": 4,
+            "9": 4,
+            "20": 4,
+            "21": 4,
+            "30": 4
+          }
+        },
+        "drop": null,
+        "reason": "usage_rise",
+        "bye": 9,
+        "injury_status": null,
+        "return_week": null,
+        "research": []
+      },
+      {
+        "player_id": "13303",
+        "name": "Cade Klubnik",
+        "position": "QB",
+        "team": "NYJ",
+        "week_projection": 11.38,
+        "ros_projection": 11.38,
+        "scores": {
+          "usage": 0.75,
+          "environment": 0.3387,
+          "projection": 0.91
+        },
+        "board_score": 0.6586,
+        "trending_count": 160398,
+        "facts": [
+          {
+            "id": "W.usage.13303",
+            "text": "Cade Klubnik played 88% of snaps and took 0 carries last week, up from 6% and 0.",
+            "numbers": [
+              "88",
+              "0",
+              "6",
+              "0"
+            ],
+            "teams": [],
+            "players": [
+              "Cade Klubnik"
+            ]
+          },
+          {
+            "id": "W.env.13303",
+            "text": "NYJ runs the 16th fastest offense and passes on 45% of neutral downs.",
+            "numbers": [
+              "45",
+              "16"
+            ],
+            "teams": [],
+            "players": [
+              "Cade Klubnik"
+            ]
+          },
+          {
+            "id": "WV.trending.13303",
+            "text": "Cade Klubnik was added in 160398 Sleeper leagues in the last day.",
+            "numbers": [
+              "160398"
+            ],
+            "teams": [],
+            "players": [
+              "Cade Klubnik"
+            ]
+          },
+          {
+            "id": "WV.story.13303",
+            "text": "Geno Smith is out, and Cade Klubnik is next on the depth chart.",
+            "numbers": [],
+            "teams": [],
+            "players": [
+              "Cade Klubnik",
+              "Geno Smith"
+            ]
+          },
+          {
+            "id": "WV.research.13303.1",
+            "text": "In his Week 17 waiver column, Justin Boone lists Cade Klubnik, 0% rostered, as a desperation streaming option against MIN if the starter is out. Source: Yahoo Fantasy, https://sports.yahoo.com/fantasy/article/week-17-fantasy-football-waiver-wire-justice-hill-and-antonio-williams-lead-top-pickups-for-title-matchups-184247061.html",
+            "numbers": [
+              "17",
+              "0"
+            ],
+            "teams": [],
+            "players": [
+              "Cade Klubnik"
+            ]
+          },
+          {
+            "id": "WV.research.13303.2",
+            "text": "Yahoo Sports says Klubnik may take over in New York after Geno Smith left with an ankle injury, and that he went 18 of 27 for 260 yards and 2 touchdowns with 1 rush for 7 yards. Source: Yahoo Fantasy, https://sports.yahoo.com/fantasy/articles/ranking-top-10-waiver-wire-044527181.html",
+            "numbers": [
+              "18",
+              "27",
+              "260",
+              "2",
+              "1",
+              "7"
+            ],
+            "teams": [],
+            "players": [
+              "Cade Klubnik"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 3,
+          "fact": {
+            "id": "waiver_price_13303",
+            "text": "Bid $3 to win Cade Klubnik. The top bid of another manager is about $2.37, from The Blue Tent with $30 left. The last winning QB claim in the last 3 weeks is $2.",
+            "numbers": [
+              "3",
+              "2.37",
+              "30",
+              "3",
+              "2"
+            ],
+            "teams": [
+              "The Blue Tent"
+            ],
+            "players": [
+              "Cade Klubnik"
+            ]
+          },
+          "last_like": {
+            "player_id": "9229",
+            "name": "Anthony Richardson Sr.",
+            "roster_id": 6,
+            "team": "Bo Girds",
+            "week": 14,
+            "bid": 2
+          },
+          "outbid": {
+            "0": 7,
+            "3": 5,
+            "5": 4,
+            "9": 4,
+            "20": 4,
+            "21": 4,
+            "30": 4
+          }
+        },
+        "drop": null,
+        "reason": "behind_injury",
+        "bye": 13,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "In his Week 17 waiver column, Justin Boone lists Cade Klubnik, 0% rostered, as a desperation streaming option against MIN if the starter is out.",
+            "url": "https://sports.yahoo.com/fantasy/article/week-17-fantasy-football-waiver-wire-justice-hill-and-antonio-williams-lead-top-pickups-for-title-matchups-184247061.html",
+            "source": "Yahoo Fantasy",
+            "date": "2026-12-29",
+            "stance": "news"
+          },
+          {
+            "text": "Yahoo Sports says Klubnik may take over in New York after Geno Smith left with an ankle injury, and that he went 18 of 27 for 260 yards and 2 touchdowns with 1 rush for 7 yards.",
+            "url": "https://sports.yahoo.com/fantasy/articles/ranking-top-10-waiver-wire-044527181.html",
+            "source": "Yahoo Fantasy",
+            "date": "2026-12-28",
+            "stance": "disputes"
+          }
+        ]
+      },
+      {
+        "player_id": "9479",
+        "name": "Darnell Washington",
+        "position": "TE",
+        "team": "PIT",
+        "week_projection": 3.44,
+        "ros_projection": 3.44,
+        "scores": {
+          "usage": 0.5897,
+          "environment": 0.5645,
+          "projection": 0.8677
+        },
+        "board_score": 0.6377,
+        "trending_count": 0,
+        "facts": [
+          {
+            "id": "W.usage.9479",
+            "text": "Darnell Washington played 70% of snaps and took 3 targets last week, up from 64% and 2.",
+            "numbers": [
+              "70",
+              "3",
+              "64",
+              "2"
+            ],
+            "teams": [],
+            "players": [
+              "Darnell Washington"
+            ]
+          },
+          {
+            "id": "W.env.9479",
+            "text": "PIT runs the 18th fastest offense and passes on 52% of neutral downs.",
+            "numbers": [
+              "52",
+              "18"
+            ],
+            "teams": [],
+            "players": [
+              "Darnell Washington"
+            ]
+          },
+          {
+            "id": "WV.story.9479",
+            "text": "Pat Freiermuth is out, and Darnell Washington is next on the depth chart.",
+            "numbers": [],
+            "teams": [],
+            "players": [
+              "Darnell Washington",
+              "Pat Freiermuth"
+            ]
+          },
+          {
+            "id": "WV.research.9479.1",
+            "text": "Justin Boone lists Darnell Washington, who is 3% rostered, as a risky Week 17 streaming option at TEN, and only if the starting tight end is out. Source: Yahoo Fantasy, https://sports.yahoo.com/fantasy/article/week-17-fantasy-football-waiver-wire-justice-hill-and-antonio-williams-lead-top-pickups-for-title-matchups-184247061.html",
+            "numbers": [
+              "3",
+              "17"
+            ],
+            "teams": [],
+            "players": [
+              "Darnell Washington"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 3,
+          "fact": {
+            "id": "waiver_price_9479",
+            "text": "Bid $3 to win Darnell Washington. The top bid of another manager is about $2.3, from The Blue Tent with $30 left.",
+            "numbers": [
+              "3",
+              "2.3",
+              "30"
+            ],
+            "teams": [
+              "The Blue Tent"
+            ],
+            "players": [
+              "Darnell Washington"
+            ]
+          },
+          "last_like": {
+            "player_id": "2505",
+            "name": "Darren Waller",
+            "roster_id": 2,
+            "team": "Bengals Buddies",
+            "week": 13,
+            "bid": 4
+          },
+          "outbid": {
+            "0": 7,
+            "3": 5,
+            "5": 4,
+            "9": 4,
+            "20": 4,
+            "21": 4,
+            "30": 4
+          }
+        },
+        "drop": null,
+        "reason": "behind_injury",
+        "bye": 9,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "Justin Boone lists Darnell Washington, who is 3% rostered, as a risky Week 17 streaming option at TEN, and only if the starting tight end is out.",
+            "url": "https://sports.yahoo.com/fantasy/article/week-17-fantasy-football-waiver-wire-justice-hill-and-antonio-williams-lead-top-pickups-for-title-matchups-184247061.html",
+            "source": "Yahoo Fantasy",
+            "date": "2026-12-29",
+            "stance": "backs"
+          }
+        ]
+      },
+      {
+        "player_id": "11562",
+        "name": "Spencer Rattler",
+        "position": "QB",
+        "team": "NO",
+        "week_projection": 16.38,
+        "ros_projection": 16.38,
+        "scores": {
+          "usage": 0.0,
+          "environment": 0.8387,
+          "projection": 0.99
+        },
+        "board_score": 0.4496,
+        "trending_count": 114360,
+        "facts": [
+          {
+            "id": "W.usage.11562",
+            "text": "Spencer Rattler played 100% of snaps and took 0 carries last week, level with 100% and 1.",
+            "numbers": [
+              "100",
+              "0",
+              "100",
+              "1"
+            ],
+            "teams": [],
+            "players": [
+              "Spencer Rattler"
+            ]
+          },
+          {
+            "id": "W.env.11562",
+            "text": "NO runs the 2nd fastest offense and passes on 52% of neutral downs.",
+            "numbers": [
+              "52",
+              "2"
+            ],
+            "teams": [],
+            "players": [
+              "Spencer Rattler"
+            ]
+          },
+          {
+            "id": "WV.trending.11562",
+            "text": "Spencer Rattler was added in 114360 Sleeper leagues in the last day.",
+            "numbers": [
+              "114360"
+            ],
+            "teams": [],
+            "players": [
+              "Spencer Rattler"
+            ]
+          },
+          {
+            "id": "WV.story.11562",
+            "text": "Tyler Shough is out, and Spencer Rattler is next on the depth chart.",
+            "numbers": [],
+            "teams": [],
+            "players": [
+              "Spencer Rattler",
+              "Tyler Shough"
+            ]
+          },
+          {
+            "id": "WV.research.11562.1",
+            "text": "Athlon Sports lists Rattler as a Week 17 waiver target available in 87% of leagues after he passed for 293 yards and 3 touchdowns against Arizona, with a good matchup next against Atlanta. Source: Athlon Sports, https://athlonsports.com/fantasy/fantasy-football-waiver-wire-2026-nfl-week17-free-agents",
+            "numbers": [
+              "17",
+              "87",
+              "293",
+              "3"
+            ],
+            "teams": [],
+            "players": [
+              "Spencer Rattler"
+            ]
+          },
+          {
+            "id": "WV.research.11562.2",
+            "text": "RotoBaller's Waiver Wire Express names Rattler a streaming option after a top-5 fantasy day, with an easier matchup against Atlanta next. Source: RotoBaller, https://www.rotoballer.com/waiver-wire-express-week-17-fantasy-football-pickups-adds-2026/2032446",
+            "numbers": [
+              "-5",
+              "5"
+            ],
+            "teams": [],
+            "players": [
+              "Spencer Rattler"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 3,
+          "fact": {
+            "id": "waiver_price_11562",
+            "text": "Bid $3 to win Spencer Rattler. The top bid of another manager is about $1.62, from The Blue Tent with $30 left. The last winning QB claim in the last 3 weeks is $2.",
+            "numbers": [
+              "3",
+              "1.62",
+              "30",
+              "3",
+              "2"
+            ],
+            "teams": [
+              "The Blue Tent"
+            ],
+            "players": [
+              "Spencer Rattler"
+            ]
+          },
+          "last_like": {
+            "player_id": "9229",
+            "name": "Anthony Richardson Sr.",
+            "roster_id": 6,
+            "team": "Bo Girds",
+            "week": 14,
+            "bid": 2
+          },
+          "outbid": {
+            "0": 7,
+            "3": 5,
+            "5": 4,
+            "9": 4,
+            "20": 4,
+            "21": 4,
+            "30": 4
+          }
+        },
+        "drop": null,
+        "reason": "behind_injury",
+        "bye": 8,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "Athlon Sports lists Rattler as a Week 17 waiver target available in 87% of leagues after he passed for 293 yards and 3 touchdowns against Arizona, with a good matchup next against Atlanta.",
+            "url": "https://athlonsports.com/fantasy/fantasy-football-waiver-wire-2026-nfl-week17-free-agents",
+            "source": "Athlon Sports",
+            "date": "2026-12-29",
+            "stance": "news"
+          },
+          {
+            "text": "RotoBaller's Waiver Wire Express names Rattler a streaming option after a top-5 fantasy day, with an easier matchup against Atlanta next.",
+            "url": "https://www.rotoballer.com/waiver-wire-express-week-17-fantasy-football-pickups-adds-2026/2032446",
+            "source": "RotoBaller",
+            "date": "2026-12-29",
+            "stance": "news"
+          }
+        ]
+      }
+    ],
+    "stashes": [
+      {
+        "player_id": "12469",
+        "name": "Dylan Sampson",
+        "position": "RB",
+        "team": "CLE",
+        "week_projection": 8.03,
+        "ros_projection": 8.03,
+        "scores": {
+          "usage": 0.6875,
+          "environment": 0.4355,
+          "projection": 1.0
+        },
+        "board_score": 0.6744,
+        "trending_count": 0,
+        "facts": [
+          {
+            "id": "W.usage.12469",
+            "text": "Dylan Sampson played 69% of snaps and took 8 carries last week, up from 55% and 9.",
+            "numbers": [
+              "69",
+              "8",
+              "55",
+              "9"
+            ],
+            "teams": [],
+            "players": [
+              "Dylan Sampson"
+            ]
+          },
+          {
+            "id": "W.env.12469",
+            "text": "CLE runs the 14th fastest offense and succeeds on 41% of runs.",
+            "numbers": [
+              "41",
+              "14"
+            ],
+            "teams": [],
+            "players": [
+              "Dylan Sampson"
+            ]
+          },
+          {
+            "id": "WV.research.12469.1",
+            "text": "Justin Boone notes Dylan Sampson is 54% rostered and ranks him as the No. 9 running back add for Week 17, behind Perine, Hill, Estime, Bigsby, Black, Robinson, Dobbins and Tracy. Source: Yahoo Fantasy, https://sports.yahoo.com/fantasy/article/week-17-fantasy-football-waiver-wire-justice-hill-and-antonio-williams-lead-top-pickups-for-title-matchups-184247061.html",
+            "numbers": [
+              "54",
+              "9",
+              "17"
+            ],
+            "teams": [],
+            "players": [
+              "Dylan Sampson"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 3,
+          "fact": {
+            "id": "waiver_price_12469",
+            "text": "Bid $3 to win Dylan Sampson. The top bid of another manager is about $2.43, from The Blue Tent with $30 left. The last winning RB claim in the last 3 weeks is $0.",
+            "numbers": [
+              "3",
+              "2.43",
+              "30",
+              "3",
+              "0"
+            ],
+            "teams": [
+              "The Blue Tent"
+            ],
+            "players": [
+              "Dylan Sampson"
+            ]
+          },
+          "last_like": {
+            "player_id": "12529",
+            "name": "TreVeyon Henderson",
+            "roster_id": 9,
+            "team": "Chili's Baby Back Gibbs",
+            "week": 14,
+            "bid": 0
+          },
+          "outbid": {
+            "0": 7,
+            "3": 5,
+            "5": 4,
+            "9": 4,
+            "20": 4,
+            "21": 4,
+            "30": 4
+          }
+        },
+        "drop": null,
+        "reason": "handcuff",
+        "bye": 11,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "Justin Boone notes Dylan Sampson is 54% rostered and ranks him as the No. 9 running back add for Week 17, behind Perine, Hill, Estime, Bigsby, Black, Robinson, Dobbins and Tracy.",
+            "url": "https://sports.yahoo.com/fantasy/article/week-17-fantasy-football-waiver-wire-justice-hill-and-antonio-williams-lead-top-pickups-for-title-matchups-184247061.html",
+            "source": "Yahoo Fantasy",
+            "date": "2026-12-28",
+            "stance": "news"
+          }
+        ]
+      },
+      {
+        "player_id": "11199",
+        "name": "Emari Demercado",
+        "position": "RB",
+        "team": "HOU",
+        "week_projection": 6.41,
+        "ros_projection": 6.41,
+        "scores": {
+          "usage": 1.0,
+          "environment": 0.4194,
+          "projection": 0.9925
+        },
+        "board_score": 0.8243,
+        "trending_count": 0,
+        "facts": [
+          {
+            "id": "W.usage.11199",
+            "text": "Emari Demercado played 49% of snaps and took 14 carries last week, up from 0% and 0.",
+            "numbers": [
+              "49",
+              "14",
+              "0",
+              "0"
+            ],
+            "teams": [],
+            "players": [
+              "Emari Demercado"
+            ]
+          },
+          {
+            "id": "W.env.11199",
+            "text": "HOU runs the 7th fastest offense and succeeds on 35% of runs.",
+            "numbers": [
+              "35",
+              "7"
+            ],
+            "teams": [],
+            "players": [
+              "Emari Demercado"
+            ]
+          },
+          {
+            "id": "WV.research.11199.1",
+            "text": "USA TODAY Sports reports Emari Demercado took 14 carries against the Eagles after Woody Marks hurt his ankle, and he had 15 total touches to 19 for Marks. Source: Yahoo Sports (USA TODAY Sports), https://sports.yahoo.com/nfl/articles/emari-demercado-racked-14-carries-025151454.html",
+            "numbers": [
+              "14",
+              "15",
+              "19"
+            ],
+            "teams": [],
+            "players": [
+              "Emari Demercado"
+            ]
+          },
+          {
+            "id": "WV.research.11199.2",
+            "text": "Woody Marks left the Thursday game against the Eagles with an ankle injury and was listed as questionable to return, so Demercado's role depends on Marks' health. Source: Yahoo Sports, https://sports.yahoo.com/nfl/articles/texans-rb-woody-marks-leaves-041502062.html",
+            "numbers": [],
+            "teams": [],
+            "players": [
+              "Emari Demercado"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 3,
+          "fact": {
+            "id": "waiver_price_11199",
+            "text": "Bid $3 to win Emari Demercado. The top bid of another manager is about $2.97, from The Blue Tent with $30 left. The last winning RB claim in the last 3 weeks is $0.",
+            "numbers": [
+              "3",
+              "2.97",
+              "30",
+              "3",
+              "0"
+            ],
+            "teams": [
+              "The Blue Tent"
+            ],
+            "players": [
+              "Emari Demercado"
+            ]
+          },
+          "last_like": {
+            "player_id": "12529",
+            "name": "TreVeyon Henderson",
+            "roster_id": 9,
+            "team": "Chili's Baby Back Gibbs",
+            "week": 14,
+            "bid": 0
+          },
+          "outbid": {
+            "0": 7,
+            "3": 5,
+            "5": 4,
+            "9": 4,
+            "20": 4,
+            "21": 4,
+            "30": 4
+          }
+        },
+        "drop": null,
+        "reason": "handcuff",
+        "bye": 8,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "USA TODAY Sports reports Emari Demercado took 14 carries against the Eagles after Woody Marks hurt his ankle, and he had 15 total touches to 19 for Marks.",
+            "url": "https://sports.yahoo.com/nfl/articles/emari-demercado-racked-14-carries-025151454.html",
+            "source": "Yahoo Sports (USA TODAY Sports)",
+            "date": "2026-12-29",
+            "stance": "backs"
+          },
+          {
+            "text": "Woody Marks left the Thursday game against the Eagles with an ankle injury and was listed as questionable to return, so Demercado's role depends on Marks' health.",
+            "url": "https://sports.yahoo.com/nfl/articles/texans-rb-woody-marks-leaves-041502062.html",
+            "source": "Yahoo Sports",
+            "date": "2026-12-25",
+            "stance": "news"
+          }
+        ]
+      },
+      {
+        "player_id": "13424",
+        "name": "Seth McGowan",
+        "position": "RB",
+        "team": "IND",
+        "week_projection": 5.3,
+        "ros_projection": 5.3,
+        "scores": {
+          "usage": 0.8125,
+          "environment": 0.7742,
+          "projection": 0.985
+        },
+        "board_score": 0.8355,
+        "trending_count": 0,
+        "facts": [
+          {
+            "id": "W.usage.13424",
+            "text": "Seth McGowan played 32% of snaps and took 5 carries last week, up from 16% and 4.",
+            "numbers": [
+              "32",
+              "5",
+              "16",
+              "4"
+            ],
+            "teams": [],
+            "players": [
+              "Seth McGowan"
+            ]
+          },
+          {
+            "id": "W.env.13424",
+            "text": "IND runs the 10th fastest offense and succeeds on 46% of runs.",
+            "numbers": [
+              "46",
+              "10"
+            ],
+            "teams": [],
+            "players": [
+              "Seth McGowan"
+            ]
+          },
+          {
+            "id": "WV.research.13424.1",
+            "text": "RotoBaller says Seth McGowan played 32.4% of the snaps against Cincinnati and calls him an RB3 flex option if Jonathan Taylor's workload is reduced at Cleveland in Week 17. Source: RotoBaller, https://www.rotoballer.com/running-back-waiver-wire-pickups-fantasy-football-week-17-2026/2028738",
+            "numbers": [
+              "32.4",
+              "3",
+              "17"
+            ],
+            "teams": [],
+            "players": [
+              "Seth McGowan"
+            ]
+          },
+          {
+            "id": "WV.research.13424.2",
+            "text": "RotoBaller notes McGowan missed Weeks 12-14 with a hamstring injury and has played 24.8% of snaps since he came back in Week 15. Source: RotoBaller, https://www.rotoballer.com/running-back-waiver-wire-pickups-fantasy-football-week-17-2026/2028738",
+            "numbers": [
+              "12-14",
+              "12",
+              "14",
+              "24.8",
+              "15"
+            ],
+            "teams": [],
+            "players": [
+              "Seth McGowan"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 4,
+          "fact": {
+            "id": "waiver_price_13424",
+            "text": "Bid $4 to win Seth McGowan. The top bid of another manager is about $3.01, from The Blue Tent with $30 left. The last winning RB claim in the last 3 weeks is $0.",
+            "numbers": [
+              "4",
+              "3.01",
+              "30",
+              "3",
+              "0"
+            ],
+            "teams": [
+              "The Blue Tent"
+            ],
+            "players": [
+              "Seth McGowan"
+            ]
+          },
+          "last_like": {
+            "player_id": "12529",
+            "name": "TreVeyon Henderson",
+            "roster_id": 9,
+            "team": "Chili's Baby Back Gibbs",
+            "week": 14,
+            "bid": 0
+          },
+          "outbid": {
+            "0": 7,
+            "3": 5,
+            "5": 4,
+            "9": 4,
+            "20": 4,
+            "21": 4,
+            "30": 4
+          }
+        },
+        "drop": null,
+        "reason": "handcuff",
+        "bye": 13,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "RotoBaller says Seth McGowan played 32.4% of the snaps against Cincinnati and calls him an RB3 flex option if Jonathan Taylor's workload is reduced at Cleveland in Week 17.",
+            "url": "https://www.rotoballer.com/running-back-waiver-wire-pickups-fantasy-football-week-17-2026/2028738",
+            "source": "RotoBaller",
+            "date": "2026-12-29",
+            "stance": "backs"
+          },
+          {
+            "text": "RotoBaller notes McGowan missed Weeks 12-14 with a hamstring injury and has played 24.8% of snaps since he came back in Week 15.",
+            "url": "https://www.rotoballer.com/running-back-waiver-wire-pickups-fantasy-football-week-17-2026/2028738",
+            "source": "RotoBaller",
+            "date": "2026-12-29",
+            "stance": "news"
+          }
+        ]
+      }
+    ],
+    "drops": []
+  },
+  "budgets": [
+    {
+      "roster_id": 1,
+      "budget_left": 30,
+      "waiver_order": 5
+    },
+    {
+      "roster_id": 2,
+      "budget_left": 3,
+      "waiver_order": 4
+    },
+    {
+      "roster_id": 3,
+      "budget_left": 21,
+      "waiver_order": 3
+    },
+    {
+      "roster_id": 4,
+      "budget_left": 0,
+      "waiver_order": 8
+    },
+    {
+      "roster_id": 5,
+      "budget_left": 0,
+      "waiver_order": 1
+    },
+    {
+      "roster_id": 6,
+      "budget_left": 0,
+      "waiver_order": 9
+    },
+    {
+      "roster_id": 7,
+      "budget_left": 3,
+      "waiver_order": 11
+    },
+    {
+      "roster_id": 8,
+      "budget_left": 0,
+      "waiver_order": 7
+    },
+    {
+      "roster_id": 9,
+      "budget_left": 0,
+      "waiver_order": 12
+    },
+    {
+      "roster_id": 10,
+      "budget_left": 9,
+      "waiver_order": 6
+    },
+    {
+      "roster_id": 11,
+      "budget_left": 5,
+      "waiver_order": 10
+    },
+    {
+      "roster_id": 12,
+      "budget_left": 20,
+      "waiver_order": 2
+    }
+  ],
+  "experts_missing": false
+}
