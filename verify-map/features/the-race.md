@@ -1,6 +1,6 @@
 # The Race
 
-The Race shows the playoff path of one team: its odds of each seed by final record, the score to beat next week, the league board, and a sim of the next week. A reader with no kept team picks one first. The smoke run drives this recipe as `The Race`.
+The Race shows the playoff path of one team: its odds of the chosen goal by final record, where the goal is a playoff spot, a bye, or one seed, the score to beat next week, the league board, and a sim of the next week. A reader with no kept team picks one first. The smoke run drives this recipe as `The Race`.
 
 ## Sub-features
 
@@ -13,7 +13,7 @@ The Race shows the playoff path of one team: its odds of each seed by final reco
 - Choose `Open the menu`, then the link `The Race Your path to the playoffs`.
 - Open the route `/<season>/sim/`.
 - Choose the tile `The Race` of the season page `/<season>/`.
-- Choose the link `Open The Race` in the chapter "The Race" of a week report.
+- Choose the link `Open The Race` in the chapter "The Race" of the report of a week with a sim file. A playoff week has none.
 
 ## Driving it with verify
 
@@ -22,7 +22,7 @@ Preconditions:
 - An instance of `cpc` is live, and `bin/verify doctor` passes each check.
 - No browser session is open, so the browser has no kept team.
 - The client sets `page = true` under `[values.sim]` of `client.toml`. `cpc` and `norcal` set `page = false`, so no client reaches this recipe now.
-- The latest week is a regular week, so the page shows the button "Sim week <n>".
+- The latest week is before the last regular week, so the page shows the button "Sim week <n>".
 
 - **Start on another page.** Open the power rankings on a phone. Run `bin/verify browser open /rankings/ --size phone`. The page "Power Rankings" opens.
 - **Open the page (phone, tablet).** Choose the link of the menu sheet. Run `bin/verify browser click --role button --name "Open the menu"`, `bin/verify browser click --role link --name "The Race Your path to the playoffs"`, and `bin/verify browser expect --role heading --name "Pick your team"`. The page asks for a team, with the list "Teams".
@@ -43,5 +43,5 @@ Preconditions:
 - With `page = false`, the build has no route `/<season>/sim/`, no menu link, no season tile, and no week chapter. The route shows "Page not found". Record the path with `bin/verify browser note --unreachable`.
 - The button of the sim names the next week, and a publish changes it. No placeholder names the next week, so its handle is a selector on the start of its name.
 - After the last regular week, each team gets the playoff view. It has no heading "The Race", no League board, and no button "Sim week <n>". Only "Sim the season" shows. The data of `cpc` is in that view now, since its latest week is the last regular week or later.
-- The seed buttons and the board rows name odds that change each week.
+- The rows of the final records and the rows of the League board name odds that change each week. A seed button names only its seed.
 - A set result calls the What-if route of the API with the season of the build. The API answers 422 "The season <n> is not the current season." for another season.
