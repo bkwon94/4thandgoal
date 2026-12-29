@@ -18,6 +18,8 @@ const FLOOR_SPECS = [
   "wrapped-home-chromium.spec.ts",
 ];
 
+const REFUSE_OUTSIDE_HOSTS = { server: "http://127.0.0.1:9", bypass: "127.0.0.1,localhost" };
+
 export default defineConfig({
   testDir: "e2e",
   workers: process.env.CI ? 4 : 2,
@@ -27,6 +29,7 @@ export default defineConfig({
   reporter: [["list"], ["./scripts/playwright-shard-reporter.mjs"]],
   use: {
     ...devices["Desktop Chrome"],
+    proxy: REFUSE_OUTSIDE_HOSTS,
     reducedMotion: "reduce",
     screenshot: "only-on-failure",
     trace: "retain-on-failure",
