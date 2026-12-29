@@ -6,6 +6,7 @@ import {
   keptRosterId,
   leftByLink,
   reloadKeeps,
+  reloadSettles,
   showsMoreThanOneDialog,
   showsOtherTeam,
   shownTeams,
@@ -171,6 +172,40 @@ describe("reloadKeeps", () => {
     expect(reloadKeeps(state({}), state({ team: team({ shown: ["Your team Lil Fridge"] }) }))).toBe(
       true,
     );
+  });
+});
+
+describe("reloadSettles", () => {
+  const before = state({ team: team({ kept: "1", shown: ["Your team The Blue Tent"] }) });
+  const undrawn = state({ team: team({ kept: "1" }) });
+  const scroll = { ScrollDown: { origin: { x: 195, y: 330 }, distance: 330 } };
+
+  it("ends the wait when the driver clicks a link before the page draws the team", () => {
+    const window = [
+      [undrawn, "Reload"],
+      [undrawn, linkClick],
+      [undrawn, linkClick],
+    ] as const;
+    expect(window.some(([after, action]) => reloadSettles(before, after, action))).toBe(true);
+  });
+
+  it("ends the wait when the driver leaves by Back or Forward", () => {
+    expect(reloadSettles(before, undrawn, "Back")).toBe(true);
+    expect(reloadSettles(before, undrawn, "Forward")).toBe(true);
+  });
+
+  it("holds the wait on a second reload", () => {
+    expect(reloadSettles(before, undrawn, "Reload")).toBe(false);
+  });
+
+  it("fails a reload that draws another team or no team with no link, Back, or Forward", () => {
+    const window = [
+      [undrawn, "Reload"],
+      [undrawn, scroll],
+      [state({ team: team({ kept: "1", shown: ["Your team Lil Fridge"] }) }), scroll],
+      [undrawn, scroll],
+    ] as const;
+    expect(window.some(([after, action]) => reloadSettles(before, after, action))).toBe(false);
   });
 });
 
