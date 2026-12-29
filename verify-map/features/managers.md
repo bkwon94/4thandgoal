@@ -1,10 +1,10 @@
 # Managers
 
-The managers index lists each team with its playoff odds. A tap on a row opens its card with the record, the grade, and a link to the manager page, which shows the Season So Far, the roster, and the moves of that team. After the final, the manager page also plays the Wrapped deck of its team. The smoke run drives this recipe as `Managers`.
+The managers index lists each team with its playoff odds, or with its final seed in the playoffs. A tap on a row opens its card with the record, the grade, and a link to the manager page, which shows the Season So Far, the roster, the best adds, the top performers, and the moves of that team. After the final, the manager page also plays the Wrapped deck of its team. The smoke run drives this recipe as `Managers`.
 
 ## Sub-features
 
-- `managers-index` lists each team with its odds, from the menu.
+- `managers-index` lists each team with its odds or its final seed, from the menu.
 - `managers-card` opens the card of one row with its grade dial.
 - `managers-page` opens the manager page of one team.
 - `managers-wrapped` plays the Wrapped deck of the team from the button "Your <season> Fantasy Season Wrapped" of its manager page, when the current season has its Wrapped file.
@@ -14,8 +14,10 @@ The managers index lists each team with its playoff odds. A tap on a row opens i
 - Choose `Open the menu`, then the link `Managers Grades and records`.
 - Open the route `/<season>/managers/`.
 - Choose the tile `Managers` of the season page `/<season>/`.
-- Choose a row of the list "Standings" of a week report, which opens the manager page of that team.
-- Choose the link `Manager page` on the hero card of the power rankings.
+- Choose a row of the list "Standings" of the report of a regular week, which opens the manager page of that team. A playoff week has no such list.
+- Open a game of the chapter "Every game" of a regular week, then choose its link `Manager page`.
+- Choose the link `Manager page` on the hero card or on an open row of the power rankings.
+- Choose the name of another team in the chapter "Moves" of a manager page.
 - Choose `Open the menu`, then the link `Managers Grades and records`, on the Wrapped home after the final.
 
 ## Driving it with verify
@@ -37,7 +39,8 @@ Preconditions:
 
 ## Gotchas
 
-- The name of each row spells the team name with a space between the letters, such as "1 L i l F r i d g e 100%". Use the list as the handle, not the name.
+- The name of each row spells the team name with a space between the letters, such as "1 T e a m 100%", or "1 T e a m Seed 1" in the playoffs. Use the list as the handle, not the name.
+- The first number of a row is the rank of the power rankings, not the seed. The seeds of the list can be out of order.
 - The link of a card has the name "Manager page Manager page of" and the team name. Scope each handle of the card to the list "Index List".
 - From 1024 px, a stage beside the list shows the staged row with its own list "Grade Dial" and its own link "Manager page", before any tap. An unscoped handle can match the stage.
 - A phone and an upright tablet show the button "Open the menu". From 1024 px, the banner shows the navigation "Site menu" in its place, with the link "Managers".
