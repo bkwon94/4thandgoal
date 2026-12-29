@@ -30,8 +30,13 @@ describe("the fixed wait rule", () => {
     expect(status).not.toBe(0);
   });
 
-  it("fails the waitForTimeout of AT-5 and a promise sleep by setTimeout, each with the fix", () => {
-    expect(placesOf("bad.spec.ts")).toEqual(["bad.spec.ts:6", "bad.spec.ts:9"]);
+  it("fails a waitForTimeout, a promise sleep by setTimeout, and a waitForFunction on the page clock, each with the fix", () => {
+    expect(placesOf("bad.spec.ts")).toEqual([
+      "bad.spec.ts:6",
+      "bad.spec.ts:9",
+      "bad.spec.ts:15",
+      "bad.spec.ts:16",
+    ]);
     for (const report of reports.filter((report) => report.place.startsWith("bad."))) {
       expect(report.text).toContain(FIX);
     }

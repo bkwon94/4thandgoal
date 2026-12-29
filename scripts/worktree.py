@@ -12,6 +12,8 @@ keeps the branches, refuses work that no commit holds unless --force is set, and
 
 A new worktree has no node_modules and no .venv, and the hook installs nothing, so the first commit fails without the
 installs. The script runs pnpm install --frozen-lockfile and uv sync --all-packages when the lock file of each exists.
+pnpm runs in apps/site, because its package.json pins the pnpm version. An install by another version makes the first
+pnpm script install again, under the tests that run.
 
 A branch that exists keeps its commits: the script reuses its worktree, or adds one on it. A new branch starts from the
 base. Exit code 0 means the worktree is ready or removed, and the last line of an add is its path. Exit code 1 means
@@ -28,7 +30,8 @@ from pathlib import Path
 # WARNING: git sparse-checkout reads the patterns in order with the last match winning, and only the non-cone mode accepts a "!" pattern.
 DROP_EVIDENCE = ["/*", "!/.scratch/*/evidence/", "!/.scratch/*/pr-*/evidence/"]
 RUN_SUFFIX = re.compile(r"-(\d{2}|fix-[a-z]|flags|pr-\d+)$")
-INSTALLS = (("pnpm-lock.yaml", ["pnpm", "install", "--frozen-lockfile"]), ("uv.lock", ["uv", "sync", "--all-packages"]))
+INSTALLS = (("pnpm-lock.yaml", "apps/site", ["pnpm", "install", "--frozen-lockfile"]),
+            ("uv.lock", ".", ["uv", "sync", "--all-packages"]))
 
 
 def git(*args: str) -> subprocess.CompletedProcess:
@@ -113,12 +116,12 @@ def remove(run: str, force: bool) -> int:
 
 
 def install(tree: Path) -> int:
-    for lock, command in INSTALLS:
+    for lock, folder, command in INSTALLS:
         if not (tree / lock).exists():
             continue
         print("Run: " + " ".join(command), flush=True)
-        if subprocess.run(command, cwd=tree).returncode != 0:
-            print(f"{' '.join(command)} failed in {tree}. Fix the error above, then run this script again.")
+        if subprocess.run(command, cwd=tree / folder).returncode != 0:
+            print(f"{' '.join(command)} failed in {tree / folder}. Fix the error above, then run this script again.")
             return 1
     return 0
 

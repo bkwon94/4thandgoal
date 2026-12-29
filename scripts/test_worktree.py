@@ -4,6 +4,7 @@ in a temp folder and runs the script in this process, from the main checkout or 
 """
 import contextlib
 import io
+import json
 import os
 import subprocess
 import sys
@@ -74,6 +75,15 @@ class WorktreeTest(unittest.TestCase):
         tree = self.main / ".claude/worktrees/demo"
         self.assertEqual(code, 0, out)
         self.assertNotEqual(git(tree, "rev-parse", "HEAD"), git(self.main, "rev-parse", "HEAD"))
+
+
+class InstallTest(unittest.TestCase):
+    def test_pnpm_installs_in_the_folder_that_pins_its_version(self) -> None:
+        root = Path(__file__).resolve().parent.parent
+        folders = [root / folder for _, folder, command in worktree.INSTALLS if command[0] == "pnpm"]
+        self.assertEqual(len(folders), 1)
+        package = json.loads((folders[0] / "package.json").read_text())
+        self.assertRegex(package["packageManager"], r"^pnpm@\d+\.\d+\.\d+$")
 
 
 if __name__ == "__main__":
