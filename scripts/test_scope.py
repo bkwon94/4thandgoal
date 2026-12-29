@@ -1,6 +1,6 @@
 """
-Tests scripts/scope.py: which heavy checks a diff selects. Each case builds a real git repo in a temp folder,
-commits files, and runs the script on the diff of one commit.
+Tests scripts/scope.py: which heavy checks a diff selects. Each case of TheScope builds a real git repo in a temp
+folder, commits files, and runs the script on the diff of one commit. TheSelection needs no repo.
 """
 import subprocess
 import tempfile
@@ -8,6 +8,7 @@ import unittest
 from pathlib import Path
 
 from git_env import clean_env
+from scope import select
 
 HERE = Path(__file__).resolve().parent
 SCOPE = HERE / "scope.py"
@@ -42,25 +43,23 @@ class TheScope(unittest.TestCase):
         self.commit({".scratch/f/MAP.md": "x\n", "docs/adr/0001-a.md": "x\n", "GLOSSARY.md": "x\n"})
         self.assertEqual(self.scope(), ["records only", "selects: none"])
 
-    def test_a_diff_of_the_pipeline_selects_the_rebuild(self):
-        self.commit({"apps/pipeline/src/grade.py": "x = 1\n"})
-        self.assertEqual(self.scope(), ["change of code", "selects: rebuild"])
-
-    def test_a_diff_of_the_site_selects_the_smoke_run(self):
-        self.commit({"apps/site/src/page.tsx": "x\n"})
-        self.assertEqual(self.scope(), ["change of code", "selects: smoke"])
-
     def test_a_diff_of_both_apps_selects_each_check(self):
         self.commit({"apps/site/src/page.tsx": "x\n", "apps/pipeline/src/grade.py": "x = 1\n"})
         self.assertEqual(self.scope(), ["change of code", "selects: smoke rebuild"])
 
+
+class TheSelection(unittest.TestCase):
+    def test_a_file_of_the_pipeline_selects_the_rebuild(self):
+        self.assertEqual(select(["apps/pipeline/src/grade.py"]), ("change of code", ["rebuild"]))
+
+    def test_a_file_of_the_site_selects_the_smoke_run(self):
+        self.assertEqual(select(["apps/site/src/page.tsx"]), ("change of code", ["smoke"]))
+
     def test_a_root_file_of_code_selects_each_check(self):
-        self.commit({"Makefile": "all:\n"})
-        self.assertEqual(self.scope(), ["change of code", "selects: smoke rebuild"])
+        self.assertEqual(select(["Makefile"]), ("change of code", ["smoke", "rebuild"]))
 
     def test_a_markdown_file_in_an_app_is_code(self):
-        self.commit({"apps/site/README.md": "x\n"})
-        self.assertEqual(self.scope()[0], "change of code")
+        self.assertEqual(select(["apps/site/README.md"])[0], "change of code")
 
 
 if __name__ == "__main__":

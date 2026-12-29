@@ -537,6 +537,19 @@ export async function scanAxe(page: Page, scope?: string): Promise<AxeScan> {
   };
 }
 
+const ROSTER_IDS = Array.from({ length: 32 }, (_, index) => index + 1);
+
+export async function renameTeams(page: Page, name: string): Promise<void> {
+  const answers = {
+    rosters: ROSTER_IDS.map((id) => ({ roster_id: id, owner_id: String(id) })),
+    users: ROSTER_IDS.map((id) => ({ user_id: String(id), display_name: name })),
+  };
+  for (const [path, json] of Object.entries(answers))
+    await page.route(`https://api.sleeper.app/v1/league/*/${path}`, (route) =>
+      route.fulfill({ json, headers: { "access-control-allow-origin": "*" } }),
+    );
+}
+
 const ANIMATION_WAIT_CAP_MS = 5_000;
 
 export async function openPage(page: Page, url: string, theme: Theme): Promise<void> {
