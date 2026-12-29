@@ -1,10 +1,10 @@
 # Power rankings
 
-The power rankings rank each team of the league for the latest week, with a hero card for the leader, a ladder of the other teams, and one tab for each past week. The smoke run drives this recipe as `Power rankings`.
+The power rankings rank each team of the league for the latest ranked week, with a hero card for the leader, a ladder of the other teams, and one tab for each past week. The smoke run drives this recipe as `Power rankings`.
 
 ## Sub-features
 
-- `ladder-open` shows the hero card of rank 1 and the ladder of the latest week.
+- `ladder-open` shows the hero card of rank 1 and the ladder of the latest ranked week.
 - `ladder-week` switches the ladder to a past week with its tab.
 - `ladder-details` opens the details of one row of the ladder.
 - `ladder-menu` opens the page from the menu of any page.
@@ -13,6 +13,7 @@ The power rankings rank each team of the league for the latest week, with a hero
 
 - Open the route `/rankings/`.
 - Open the route `/<season>/rankings/`, the rankings of one season.
+- Open the route `/rankings/#week-<n>`, which selects the tab of that week. A week with no tab, such as a playoff week, selects the last tab.
 - Choose the tile `Power Rankings` of the season page `/<season>/`.
 - Choose `Open the menu`, then the link `Power Rankings The league, ranked`.
 
@@ -37,9 +38,10 @@ Preconditions:
 
 - The recipe names no week. The tabs of the list "Week" run from the oldest week to the newest, so a step picks a tab by its place in the list. The eyebrow names the week of the selected tab in capitals, such as "WEEK <n> // POWER RANKINGS". A selector cannot compare two texts, so the snapshot proves that the eyebrow, the selected tab, and the panel name the same week.
 - The ladder ends with the regular season. `<week>` names the newest published week, also in the playoffs, so no step of this recipe uses it.
-- `/rankings/` shows the current season (ADR 0045). Each season with a rankings file also has `/<season>/rankings/`. With `--season-state two-seasons`, the rankings route of the season before shows the latest week of that season, and `/rankings/` shows the next season.
+- `/rankings/` shows the current season (ADR 0045). Each season with a rankings file also has `/<season>/rankings/`. With `--season-state two-seasons`, the rankings route of the season before shows the latest ranked week of that season, and `/rankings/` shows the next season.
 - The names of the rows hold team names and records, which change each week. Use the tab, the heading, and the details button as handles.
 - The hero card is rank 1, so the ladder list starts at rank 2.
 - Once the newest week of the season is a playoff week, the last week of the ladder is final. Its hero shows the tile "Ranking" with "Final" in place of the odds, a line says "The ranking ends with the regular season.", and its cards show no playoff odds. An earlier tab keeps its odds. With `--season-state playoff-15`, `playoff-16`, or `playoff-17`, the last tab is the last regular week, not the newest published week.
+- The menu of a site with the Wrapped home has no link "Power Rankings", so the steps of the menu entry fail there. The state `playoff-17` shows it.
 - The recipe sets no `--theme` flag, so the shot is in the light theme.
 - A phone and an upright tablet show the button "Open the menu". From 1024 px, the banner shows the navigation "Site menu" in its place, with the link "Power Rankings".

@@ -1,6 +1,6 @@
 # Week report
 
-The week report is the page of one published week: the Matchup of the Week, the numbers, each game with its recap, the awards, the standings, and next week. A playoff week is the playoff edition: it opens with the winners bracket, or with the champion in the last week, and has the toilet bowl, each game of the week with its recap in place, and the final places in the last week. It has no Matchup of the Week, no numbers, no median game, no Standings, and no Trades. A reader reaches the latest week from the menu, and each past week from the menu, the season page, or the page. The smoke run drives this recipe as `Week report`.
+The week report is the page of one published week: the Matchup of the Week, the numbers, each game with its recap, the awards, the standings, and next week. A playoff week is the playoff edition: it opens with the name of the round, or with the champion in the last week. Then it has the winners bracket and the toilet bowl, each with the recaps of its games in place, the Game Changer, the awards, the Position leaders, and next week. The last week has the final places. The edition has no Matchup of the Week, no numbers, no median game, no Standings, and no Trades. A reader reaches the latest week from the menu, and each past week from the menu, the season page, or the page. The smoke run drives this recipe as `Week report`.
 
 ## Sub-features
 
@@ -10,7 +10,7 @@ The week report is the page of one published week: the Matchup of the Week, the 
 - `week-leaders` switches the Position leaders to another position with its tab.
 - `week-recap` opens the recap of one game in place.
 - `week-past` opens a past week from the menu list "Past weeks".
-- `week-previous` opens the week before from the link at the end of the page.
+- `week-previous` opens the week before from the link at the end of the page. The link `Next` beside it opens the week after, on each week but the latest.
 - `week-first` opens the oldest published week of the season from the season page.
 - `week-playoff` opens the latest week of a season in the playoffs, with the winners bracket, the toilet bowl, and no Matchup of the Week and no Standings.
 
@@ -19,9 +19,9 @@ The week report is the page of one published week: the Matchup of the Week, the 
 - Choose `Open the menu`, then the link of the latest week, such as the link that ends with `Scores and recaps`.
 - Choose `Open the menu`, then `Past weeks`, then the chip of a past week.
 - Open the season page `/<season>/`, then the last row of "Weekly Reports", the oldest published week of the season.
-- Choose the link `Previous` at the end of a week report.
+- Choose the link `Previous` or `Next` at the end of a week report.
 - Open the route of one week under `/<season>/`.
-- On the season state `playoff-15`, `playoff-16`, or `playoff-17`, open the latest week from the menu.
+- In the playoffs, open the latest week from the menu for the playoff edition. The season states `playoff-15`, `playoff-16`, and `playoff-17` show it at any time of the year.
 
 ## Driving it with verify
 
@@ -55,4 +55,4 @@ Preconditions:
 - The name of the link `Previous` holds the dates of the week, so its handle is a selector inside the navigation "Weeks".
 - "Past weeks" lists only the weeks of the season of the page, newest first. A page with no season, such as `/`, lists the current season.
 - On a page of a past season, the week row names the season year and the week, with a dot between them. With `--season-state two-seasons`, the menu adds the link of the season before under "Past weeks". The data of `cpc` has one season, so it shows no season link.
-- A playoff week shows only after `bin/verify launch --client cpc --season-state playoff-15`, or `playoff-16` or `playoff-17`. Each text of those weeks is the fallback text. Those states hold one season from its last regular week, so the oldest published week of that season is a regular week.
+- The default launch shows a playoff week when the latest published week of `cpc` is one. For a fixed round, run `bin/verify launch --client cpc --season-state playoff-15`, or `playoff-16` or `playoff-17`. Each text of the weeks of those states is the fallback text. Those states hold one season from its last regular week, so the oldest published week of that season is a regular week.
