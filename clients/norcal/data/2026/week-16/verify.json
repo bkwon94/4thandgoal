@@ -1,0 +1,581 @@
+{
+  "build": {
+    "started": "2026-12-29T11:44:39.514849-05:00",
+    "sources": {
+      "history": true,
+      "nflverse_pbp": false,
+      "nflverse_ftn": false,
+      "nflverse_injuries": true,
+      "ffverse": true,
+      "nflverse_snaps": true,
+      "ffopportunity": true,
+      "nflverse_stats_player": true
+    },
+    "fetched": "2026-12-29T11:44:36.832910-05:00"
+  },
+  "chapters": {
+    "recap_3": [
+      {
+        "chapter": "recap_3",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "M3.lead shows puurdygood led at every checkpoint from Thursday through Monday and the lead never changed; M3.result gives the score and the trip to the final."
+          },
+          {
+            "index": 1,
+            "supported": true,
+            "reason": "Diggs scored 1.7 per M3.starter.6.2449, Mitseeker5000 averages 131.65 per H.6.avg, and M3.result shows the semifinal loss; the rest is tone."
+          },
+          {
+            "index": 2,
+            "supported": true,
+            "reason": "M3.inj.13346 and M3.inj.4983 list both players as Questionable on Sleeper as of the Tuesday after the games, and M3.result has puurdygood advancing to the final."
+          }
+        ],
+        "passed": true,
+        "sentences": [
+          "puurdygood never trailed, led from Thursday through Monday, and beat Mitseeker5000 116.94 to 89.8 to reach the final.",
+          "Stefon Diggs posted 1.7 for a side that averages 131.65 a week, which is one way to exit a semifinal.",
+          "On the winning roster, Denzel Boston and DJ Moore are now listed Questionable with a final still to play."
+        ],
+        "jev": {
+          "model": "jev-1.14.0",
+          "answers": [
+            {
+              "index": 0,
+              "yes": 0.97
+            },
+            {
+              "index": 1,
+              "yes": 0.85
+            },
+            {
+              "index": 2,
+              "yes": 0.91
+            }
+          ],
+          "input_tokens": 4360,
+          "error": null
+        }
+      }
+    ],
+    "recap_4": [
+      {
+        "chapter": "recap_4",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "S.2 gives kaiedmonds a round 1 bye, M4.lead shows BobBuckstein led at every checkpoint from Friday to Monday, and M4.result says BobBuckstein goes on to the final."
+          },
+          {
+            "index": 1,
+            "supported": true,
+            "reason": "M4.swing.4984 makes Allen a swing player with 32.14 over the 31.98 margin, so the 'without him, a loss' phrasing is allowed."
+          },
+          {
+            "index": 2,
+            "supported": true,
+            "reason": "M4.move.13670 makes Wallace a recent add with 9 points for the loser, M4.starter.3.4147 gives Perine 31.6, and M4.inj.4147 is cited for the Questionable (Knee) status."
+          }
+        ],
+        "passed": true,
+        "sentences": [
+          "kaiedmonds rested through a first-round bye just to trail from Friday to Monday against BobBuckstein, who goes on to the final.",
+          "Josh Allen posted 32.14 and outscored the margin on his own, so without him that is a loss.",
+          "The new pickup Harrison Wallace III gave the losing side just 9, while Samaje Perine put up 31.6 on the other side and is now listed Questionable (Knee)."
+        ],
+        "jev": {
+          "model": "jev-1.14.0",
+          "answers": [
+            {
+              "index": 0,
+              "yes": 0.64
+            },
+            {
+              "index": 1,
+              "yes": 0.95
+            },
+            {
+              "index": 2,
+              "yes": 0.93
+            }
+          ],
+          "input_tokens": 4402,
+          "error": null
+        }
+      }
+    ],
+    "recap_5": [
+      {
+        "chapter": "recap_5",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "M5.lead shows Davlionman led after the early Sunday games and Hock Tua led after the late Sunday games; M5.result confirms the 5th-place win; M5.move.11783 confirms Flournoy is a recent add who scored 0."
+          },
+          {
+            "index": 1,
+            "supported": true,
+            "reason": "Davlionman lost per M5.result; I.8112.pregame and M5.inj.8112 support both Out statuses; M5.regret.9754 supports London's 0, Johnston's 15.4 on the bench, and the flipped result."
+          },
+          {
+            "index": 2,
+            "supported": true,
+            "reason": "M5.move.12502 supports Helm as a recent add for Davlionman who scored 1.7 on an 8.47 projection; M5.hurt.6786 places Lamb's injury in the 4th quarter with 3:10 left; M5.inj facts list Lamb and Gibbs as Questionable."
+          }
+        ],
+        "passed": true,
+        "sentences": [
+          "Hock Tua 💦 came from behind in the late Sunday games to beat Davlionman for 5th place, even with new pickup Ryan Flournoy putting up a 0.",
+          "The losing side started Drake London, listed Out before his game and now listed Out (Concussion), for a 0 while Quentin Johnston's 15.4 sat on the bench, a swap that would have flipped the result.",
+          "Recent add Gunnar Helm fizzled for them too, and CeeDee Lamb, hurt late in his game, is now listed Questionable alongside Jahmyr Gibbs."
+        ],
+        "jev": null
+      }
+    ],
+    "recap_103": [
+      {
+        "chapter": "recap_103",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "The lead fact shows The Mean Machine led only after Thursday, with 1 lead change, and the result gives the 87.74 to 153.8 score and the path toward last place."
+          },
+          {
+            "index": 1,
+            "supported": true,
+            "reason": "Burks was listed Out on the final pre-game report, scored 0, and is listed Out on Sleeper as of Tuesday."
+          },
+          {
+            "index": 2,
+            "supported": true,
+            "reason": "Breece Mode is safe per the result fact; Wilson is listed Questionable (Hand) and scored 25.6 on a 14.14 projection, 11.46 over."
+          }
+        ],
+        "passed": true,
+        "sentences": [
+          "The Mean Machine's only lead came after Thursday, and now it goes on toward last place after Breece Mode posted 153.8 to its 87.74.",
+          "Starting Treylon Burks after he was listed Out on the final report before his game bought exactly 0, and he is now listed Out on Sleeper too.",
+          "On the safe side, Garrett Wilson is now listed Questionable with a hand injury after a big day well over his projection."
+        ],
+        "jev": {
+          "model": "jev-1.14.0",
+          "answers": [
+            {
+              "index": 0,
+              "yes": 0.82
+            },
+            {
+              "index": 1,
+              "yes": 0.76
+            },
+            {
+              "index": 2,
+              "yes": 0.81
+            }
+          ],
+          "input_tokens": 4286,
+          "error": null
+        }
+      }
+    ],
+    "recap_104": [
+      {
+        "chapter": "recap_104",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "M104.lead shows The Dart Side led by 16.1 after late Sunday and VarsityBlue2 led after Sunday night; the score and the toilet bowl outcome match M104.result."
+          },
+          {
+            "index": 1,
+            "supported": true,
+            "reason": "I.11557.pregame lists Milton Out on the final report, and M104.starter.12.11557 shows he started at QB for The Dart Side and scored 0."
+          },
+          {
+            "index": 2,
+            "supported": true,
+            "reason": "M104.inj.9224 and M104.inj.9484 give Brown's Out and Kraft's IR status as of Tuesday; the starter facts show both started and scored 0."
+          }
+        ],
+        "passed": true,
+        "sentences": [
+          "The Dart Side led after the late Sunday games, lost the lead by Sunday night, and finished 84.5 to 106.08, so they go on toward last place while VarsityBlue2 is safe.",
+          "This side started Joe Milton at quarterback after he was listed Out on the final report before his game, and he gave them a 0.",
+          "Chase Brown, now listed Out, and Tucker Kraft, now listed IR, also gave them nothing."
+        ],
+        "jev": {
+          "model": "jev-1.14.0",
+          "answers": [
+            {
+              "index": 0,
+              "yes": 0.91
+            },
+            {
+              "index": 1,
+              "yes": 0.86
+            },
+            {
+              "index": 2,
+              "yes": 0.94
+            }
+          ],
+          "input_tokens": 4548,
+          "error": null
+        }
+      }
+    ],
+    "recap_105": [
+      {
+        "chapter": "recap_105",
+        "code_failures": [
+          "[0] the sentence holds 3 numbers; the limit is 2"
+        ],
+        "verdicts": [],
+        "passed": false,
+        "sentences": [
+          "Skol Daddy led by 92.88 after Saturday, then trailed Bo Girds by 1.86 after Monday and settles into 8th place.",
+          "Emanuel Wilson sat on the bench with 13.9 while Jaylen Warren started and posted 4.1, a swap that would have flipped the place game.",
+          "Woody Marks, also in that lineup, is now listed Questionable with an ankle injury."
+        ],
+        "jev": null
+      },
+      {
+        "chapter": "recap_105",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "M105.lead gives the 92.88 lead after Saturday and Bo Girds leading after Monday; M105.result gives Skol Daddy finishing 8th in the toilet bowl game."
+          },
+          {
+            "index": 1,
+            "supported": true,
+            "reason": "M105.regret.11435 states Wilson's 13.9 on the bench behind Warren's 4.1 and that the swap would have flipped the result."
+          },
+          {
+            "index": 2,
+            "supported": true,
+            "reason": "M105.inj.12474 lists Marks as Questionable (Ankle) on Sleeper now, and M105.starter.5.12474 shows he started for Skol Daddy."
+          }
+        ],
+        "passed": true,
+        "sentences": [
+          "Skol Daddy led Bo Girds by 92.88 after Saturday and still let it slip away into Monday, finishing 8th in the toilet bowl place game.",
+          "Emanuel Wilson sat on the bench with 13.9 while Jaylen Warren started and managed 4.1, a swap that would have flipped the result.",
+          "Woody Marks, also in that lineup, is now listed Questionable with an ankle injury."
+        ],
+        "jev": {
+          "model": "jev-1.14.0",
+          "answers": [
+            {
+              "index": 0,
+              "yes": 0.62
+            },
+            {
+              "index": 1,
+              "yes": 0.89
+            },
+            {
+              "index": 2,
+              "yes": 0.89
+            }
+          ],
+          "input_tokens": 5528,
+          "error": null
+        }
+      }
+    ],
+    "game_changer": [
+      {
+        "chapter": "game_changer",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "31.3 points, 16.15 over projection stated in cited facts."
+          },
+          {
+            "index": 1,
+            "supported": true,
+            "reason": "RANK.8137 says he ranked 1 of 43 among started WRs this week, so none scored more."
+          },
+          {
+            "index": 2,
+            "supported": true,
+            "reason": "Pickens is a swing player, so 'without X, that is a loss' is allowed; M5.result confirms 5th place by beating Davlionman."
+          },
+          {
+            "index": 3,
+            "supported": true,
+            "reason": "M5.swing.8137 says 31.3 exceeded the margin of 8.08."
+          },
+          {
+            "index": 4,
+            "supported": true,
+            "reason": "Pickens is a margin driver on the winning side; 'won it' is the plain phrase."
+          }
+        ],
+        "passed": true,
+        "sentences": [
+          "George Pickens gave Hock Tua 💦 31.3 points, 16.15 over his projection.",
+          "No started receiver in the league scored more, as he finished 1st of 43 at the position.",
+          "Without Pickens, that is a loss, and instead this side took 5th place by beating Davlionman.",
+          "He outscored the 8.08-point margin on his own.",
+          "Pickens won it, plain and simple."
+        ],
+        "jev": {
+          "model": "jev-1.14.0",
+          "answers": [
+            {
+              "index": 0,
+              "yes": 0.92
+            },
+            {
+              "index": 1,
+              "yes": 0.82
+            },
+            {
+              "index": 2,
+              "yes": 0.93
+            },
+            {
+              "index": 3,
+              "yes": 0.96
+            },
+            {
+              "index": 4,
+              "yes": 0.87
+            }
+          ],
+          "input_tokens": 3151,
+          "error": null
+        }
+      }
+    ],
+    "awards": [
+      {
+        "chapter": "awards",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "AW.game_changer and AW.overachiever both name Pickens, and RANK.8137 ranks him 1 of 43 among started WRs; 'swept' here means he won both named awards, not every award."
+          },
+          {
+            "index": 1,
+            "supported": true,
+            "reason": "AW.unlucky gives 4.64 points on 19.22 expected, and M103.result says The Mean Machine goes on toward last place."
+          },
+          {
+            "index": 2,
+            "supported": true,
+            "reason": "AW.lucky gives Wilson 25.6 points on 15.03 expected for Breece Mode, and W.injured lists him as Questionable."
+          },
+          {
+            "index": 3,
+            "supported": true,
+            "reason": "W.adds lists Flournoy as a week 16 free agent add for Hock Tua 💦 who scored 0 on an 8.46 projection."
+          }
+        ],
+        "passed": true,
+        "sentences": [
+          "George Pickens swept Game Changer and Overachiever and finished as the top started WR of the week.",
+          "Brock Purdy took the Unlucky award: 4.64 points from a stat line that usually scores about 19.22, a fitting send-off for The Mean Machine on its way toward last place.",
+          "Garrett Wilson took the Lucky award for Breece Mode: 25.6 points from a stat line that usually scores about 15.03, and he is now listed Questionable.",
+          "Ryan Flournoy, the new pickup for Hock Tua 💦, scored 0 on an 8.46 projection."
+        ],
+        "jev": {
+          "model": "jev-1.14.0",
+          "answers": [
+            {
+              "index": 0,
+              "yes": 0.87
+            },
+            {
+              "index": 1,
+              "yes": 0.85
+            },
+            {
+              "index": 2,
+              "yes": 0.96
+            },
+            {
+              "index": 3,
+              "yes": 0.97
+            }
+          ],
+          "input_tokens": 4046,
+          "error": null
+        }
+      }
+    ],
+    "position_leaders": [
+      {
+        "chapter": "position_leaders",
+        "code_failures": [
+          "[0] number word 'two' is not in the cited facts",
+          "[2] player DeVonta Smith is not on a team in this chapter",
+          "[2] player Geno Smith is not on a team in this chapter"
+        ],
+        "verdicts": [],
+        "passed": false,
+        "sentences": [
+          "BobBuckstein owned two positions outright, with Josh Allen at 32.14 topping all started QBs and Samaje Perine at 31.6 topping all started RBs.",
+          "George Pickens led the receivers with 31.3 for Hock Tua 💦.",
+          "Breece Mode stacked Jaxon Smith-Njigba, Pat Bryant, and Garrett Wilson right behind him, and Smith-Njigba had the biggest share of his team's targets and air yards among started WRs.",
+          "Isaiah Likely topped the tight ends at 22.6 for Bo Girds."
+        ],
+        "jev": null
+      },
+      {
+        "chapter": "position_leaders",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "LEAD.QB.1 and LEAD.RB.1 put Allen (32.14) and Perine (31.6) 1st at QB and RB, both for BobBuckstein."
+          },
+          {
+            "index": 1,
+            "supported": true,
+            "reason": "LEAD.WR.3 has Bryant 3rd among started WRs and LEAD.TE.2 has Warren 2nd among started TEs, both for Breece Mode."
+          },
+          {
+            "index": 2,
+            "supported": true,
+            "reason": "LEAD.WR.1 has Pickens 1st of 43 started WRs with 31.3 for Hock Tua 💦."
+          },
+          {
+            "index": 3,
+            "supported": true,
+            "reason": "LEAD.TE.1 has Likely 1st among TEs for Bo Girds, and LEAD.TE.1.volume ranks him 1st in passing volume among started TEs, matching the plain phrase."
+          }
+        ],
+        "passed": true,
+        "sentences": [
+          "BobBuckstein owned the top of the QB and RB boards at once, with Josh Allen at 32.14 and Samaje Perine at 31.6.",
+          "Breece Mode stacked the pass catchers, with Pat Bryant 3rd among started WRs and Tyler Warren 2nd among started TEs.",
+          "George Pickens still led every started receiver for Hock Tua 💦 with 31.3.",
+          "Isaiah Likely topped the tight ends for Bo Girds and also drew the biggest share of his team's targets and air yards among them."
+        ],
+        "jev": {
+          "model": "jev-1.14.0",
+          "answers": [
+            {
+              "index": 0,
+              "yes": 0.96
+            },
+            {
+              "index": 1,
+              "yes": 0.86
+            },
+            {
+              "index": 2,
+              "yes": 0.53
+            },
+            {
+              "index": 3,
+              "yes": 0.7
+            }
+          ],
+          "input_tokens": 4234,
+          "error": null
+        }
+      }
+    ],
+    "next_week": [
+      {
+        "chapter": "next_week",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "NX.6 states puurdygood (1 seed) plays BobBuckstein (6 seed) for the title."
+          },
+          {
+            "index": 1,
+            "supported": true,
+            "reason": "NX.7 states kaiedmonds plays Mitseeker5000 for 3rd place."
+          },
+          {
+            "index": 2,
+            "supported": true,
+            "reason": "S.11 and S.12 give the 4-10 and 3-11 records and say both missed the playoffs; NX.106 states they meet in the toilet bowl final."
+          },
+          {
+            "index": 3,
+            "supported": true,
+            "reason": "NX.106 states the lower score finishes 12th."
+          },
+          {
+            "index": 4,
+            "supported": true,
+            "reason": "S.9 and S.10 give the 6-8 and 5-9 records and say both missed the playoffs; NX.107 states they play a toilet bowl game for 9th place."
+          },
+          {
+            "index": 5,
+            "supported": true,
+            "reason": "NX.shootout.BALvCIN calls BAL at CIN a shootout and lists Burrow and Chase as Skol Daddy starters; NX.none.5 says Skol Daddy has no game next week. 'To watch' reads as opinion, not a stated rank."
+          }
+        ],
+        "passed": true,
+        "sentences": [
+          "puurdygood, the 1 seed, plays BobBuckstein, the 6 seed, for the title.",
+          "kaiedmonds and Mitseeker5000 settle 3rd place.",
+          "The Dart Side at 4-10 and The Mean Machine at 3-11 both missed the playoffs and meet in the toilet bowl final.",
+          "The lower score finishes 12th.",
+          "Breece Mode at 6-8 and VarsityBlue2 at 5-9 missed the playoffs too, and they play their own toilet bowl game for place.",
+          "The shootout to watch is BAL at CIN, where Joe Burrow and Ja'Marr Chase sit in the lineup of Skol Daddy, a team with no game next week."
+        ],
+        "jev": {
+          "model": "jev-1.14.0",
+          "answers": [
+            {
+              "index": 0,
+              "yes": 0.98
+            },
+            {
+              "index": 1,
+              "yes": 0.89
+            },
+            {
+              "index": 2,
+              "yes": 0.97
+            },
+            {
+              "index": 3,
+              "yes": 0.96
+            },
+            {
+              "index": 4,
+              "yes": 0.92
+            },
+            {
+              "index": 5,
+              "yes": 0.84
+            }
+          ],
+          "input_tokens": 4040,
+          "error": null
+        }
+      }
+    ]
+  }
+}
