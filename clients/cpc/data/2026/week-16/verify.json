@@ -1,0 +1,616 @@
+{
+  "build": {
+    "started": "2026-12-29T08:00:09.307455-05:00",
+    "sources": {
+      "history": true,
+      "nflverse_pbp": false,
+      "nflverse_ftn": false,
+      "nflverse_injuries": true,
+      "ffverse": true,
+      "nflverse_snaps": true,
+      "ffopportunity": false,
+      "nflverse_stats_player": true
+    },
+    "fetched": "2026-12-29T08:00:06.915640-05:00"
+  },
+  "chapters": {
+    "recap_3": [
+      {
+        "chapter": "recap_3",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "M3.turn says Lil Fridge led after Sunday night and The Blue Tent took the lead Monday and won. M3.lead shows The Blue Tent led earlier, so 'back' holds. M3.result confirms the win and the trip to the final."
+          },
+          {
+            "index": 1,
+            "supported": true,
+            "reason": "M3.regret.8132 states that Lil Fridge, the losing side, left Allgeier's 14.5 behind Henry's 0.4 and that the swap would have flipped the result."
+          },
+          {
+            "index": 2,
+            "supported": true,
+            "reason": "M3.move.CAR and M3.move.LAC both call the defenses recent adds and give 15.15 and 13.25; 'traded blows' is tone, not a claim."
+          }
+        ],
+        "passed": true,
+        "sentences": [
+          "The Blue Tent trailed after Sunday night, took the lead back on Monday, and edged Lil Fridge to reach the final.",
+          "The losing side left Tyler Allgeier's 14.5 on the bench behind Derrick Henry's 0.4, a swap that would have flipped the result.",
+          "The recent adds on defense traded blows, with the Carolina Panthers putting up 15.15 and the Los Angeles Chargers answering with 13.25."
+        ],
+        "jev": {
+          "model": "jev-1.14.0",
+          "answers": [
+            {
+              "index": 0,
+              "yes": 0.96
+            },
+            {
+              "index": 1,
+              "yes": 0.98
+            },
+            {
+              "index": 2,
+              "yes": 0.8
+            }
+          ],
+          "input_tokens": 5830,
+          "error": null
+        }
+      }
+    ],
+    "recap_4": [
+      {
+        "chapter": "recap_4",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "M4.lead and M4.turn give the 28.29 lead after Sunday night and the Monday lead change, and M4.result confirms the semifinal win and trip to the final."
+          },
+          {
+            "index": 1,
+            "supported": true,
+            "reason": "M4.regret.12514 states Egbuka was left on the bench behind Metcalf and that the swap would have flipped the result. 'All along' reads as flavor, not a new claim."
+          },
+          {
+            "index": 2,
+            "supported": true,
+            "reason": "M4.move.12499 names Ayomanor a recent add who scored 5.7 for the winners, and M4.inj.4983 lists Moore as Questionable (Knee) as of Tuesday."
+          }
+        ],
+        "passed": true,
+        "sentences": [
+          "Teez Nuts led by 28.29 after Sunday night and still lost the semifinal, with Chili's Baby Back Gibbs taking the lead on Monday to reach the final.",
+          "Emeka Egbuka sat on the bench behind DK Metcalf all along, a swap that would have flipped the result.",
+          "The winners got just 5.7 from recent add Elic Ayomanor, and DJ Moore on the losing side is now listed Questionable with a knee."
+        ],
+        "jev": {
+          "model": "jev-1.14.0",
+          "answers": [
+            {
+              "index": 0,
+              "yes": 0.97
+            },
+            {
+              "index": 1,
+              "yes": 0.88
+            },
+            {
+              "index": 2,
+              "yes": 0.89
+            }
+          ],
+          "input_tokens": 4644,
+          "error": null
+        }
+      }
+    ],
+    "recap_5": [
+      {
+        "chapter": "recap_5",
+        "code_failures": [
+          "[0] every sentence has a number (sentences 0, 1, 2); write at least one sentence with no number"
+        ],
+        "verdicts": [],
+        "passed": false,
+        "sentences": [
+          "Down 22.1 after Friday, Bengals Buddies came back to take the game for 5th place over 💿 🐑 anyway, and did it with a season low.",
+          "CeeDee Lamb was hurt late in the 4th quarter of his game and is now listed Questionable with a shoulder injury, while Dalton Kincaid sat on the bench with 14.6 in a swap that would have flipped the result.",
+          "The new pickup Rico Dowdle gave the winners just 3.6, and they still took the game."
+        ],
+        "jev": null
+      },
+      {
+        "chapter": "recap_5",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "M5.result gives Bengals Buddies 5th place and M5.move.7021 names Dowdle a recent add who scored 3.6."
+          },
+          {
+            "index": 1,
+            "supported": true,
+            "reason": "Warren is a margin driver on the losing side, so 'blew it' fits; M5.regret.10236 says Kincaid's 14.6 on the bench would have flipped the result."
+          },
+          {
+            "index": 2,
+            "supported": true,
+            "reason": "M5.hurt.6786 puts the injury in the 4th quarter of JAX at DAL with 3:10 left, and M5.inj.6786 lists him Questionable (Shoulder)."
+          }
+        ],
+        "passed": true,
+        "sentences": [
+          "Bengals Buddies took 5th place even with the new pickup Rico Dowdle stuck at 3.6.",
+          "Jaylen Warren blew it for 💿 🐑 at 3.6, while Dalton Kincaid sat on the bench with 14.6 that would have flipped the result.",
+          "CeeDee Lamb was hurt late in the Jaguars game and is now listed Questionable with a shoulder injury."
+        ],
+        "jev": null
+      }
+    ],
+    "recap_103": [
+      {
+        "chapter": "recap_103",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "M103.result, H.11.high and FEE.12 state the score, the season high, safety, the road toward last place and the at-least-$25 fee."
+          },
+          {
+            "index": 1,
+            "supported": true,
+            "reason": "Per M103.lead, Omarion Himpton led by 6.35 after the late Sunday games, then Unsolicited Dak Picks led by 27.19 after Sunday night, so this side trailed by 27.19."
+          },
+          {
+            "index": 2,
+            "supported": true,
+            "reason": "Both players are listed Questionable on Sleeper as of Tuesday, and FEE.12 says their team, Omarion Himpton, plays in the toilet bowl final."
+          }
+        ],
+        "passed": true,
+        "sentences": [
+          "Unsolicited Dak Picks picked the toilet bowl to post a season high of 133.18 and is safe, while Omarion Himpton goes on toward last place and owes at least $25.",
+          "This side led by 6.35 after the late Sunday games, then trailed by 27.19 after Sunday night.",
+          "Garrett Wilson and Amon-Ra St. Brown are both now listed Questionable heading into the toilet bowl final."
+        ],
+        "jev": {
+          "model": "jev-1.14.0",
+          "answers": [
+            {
+              "index": 0,
+              "yes": 0.84
+            },
+            {
+              "index": 1,
+              "yes": 0.07
+            },
+            {
+              "index": 2,
+              "yes": 0.84
+            }
+          ],
+          "input_tokens": 4783,
+          "error": null
+        }
+      }
+    ],
+    "recap_104": [
+      {
+        "chapter": "recap_104",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "M104.lead shows Nico Collinsizer led by 35.54 after Friday before NFC Least won, H.4.high gives the 133.9 season high, and M104.result states safe and toward last place."
+          },
+          {
+            "index": 1,
+            "supported": true,
+            "reason": "Nico Collins scored 2.8 for the team named after him, and M104.move.NE states the Patriots were a free agent recent add who scored -1.9."
+          },
+          {
+            "index": 2,
+            "supported": true,
+            "reason": "M104.hurt.12534 says he was hurt in the 4th quarter with 3:08 left, and M104.inj.12534 says he is now listed Out (Knee)."
+          }
+        ],
+        "passed": true,
+        "sentences": [
+          "NFC Least came back from 35.54 down after Friday to post a season-high 133.9 and is safe, while Nico Collinsizer goes on toward last place.",
+          "Nico Collins gave his namesake 2.8, and the recent add New England Patriots defense, picked up off free agency, chipped in -1.9.",
+          "Kyle Monangai was hurt late in this game and is now listed Out with a knee injury."
+        ],
+        "jev": {
+          "model": "jev-1.14.0",
+          "answers": [
+            {
+              "index": 0,
+              "yes": 0.81
+            },
+            {
+              "index": 1,
+              "yes": 0.85
+            },
+            {
+              "index": 2,
+              "yes": 0.89
+            }
+          ],
+          "input_tokens": 4660,
+          "error": null
+        }
+      }
+    ],
+    "recap_105": [
+      {
+        "chapter": "recap_105",
+        "code_failures": [
+          "[0] every sentence has a number (sentences 0, 1, 2); write at least one sentence with no number"
+        ],
+        "verdicts": [],
+        "passed": false,
+        "sentences": [
+          "Antonio Williams, the new pickup, put up 18.8 for Bo Girds, who led by 39.45 after Friday.",
+          "The lead flipped in the early Sunday games, and Samaje Perine outscored the margin on his own with 30.1 as Immaculate Concepcion took 7th.",
+          "Their recent adds, the New Orleans Saints and Zachariah Branch, chipped in too, while Parker Washington barely registered for the side stuck with 8th."
+        ],
+        "jev": null
+      },
+      {
+        "chapter": "recap_105",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "M105.lead gives the 39.45 lead after Friday, M105.move.13301 gives the 18.8 from the recent add Williams, and M105.result shows Bo Girds lost and finished 8th, the lower spot."
+          },
+          {
+            "index": 1,
+            "supported": true,
+            "reason": "M105.move.13320 gives Branch as a recent add with 5.9, and M105.move.NO gives the Saints as a week 15 waiver add with 12.9."
+          },
+          {
+            "index": 2,
+            "supported": true,
+            "reason": "M105.swing.4147 makes Perine a swing player, and M105.starter.6.9487 shows Washington scored 0.9 for Bo Girds, the other side."
+          }
+        ],
+        "passed": true,
+        "sentences": [
+          "Bo Girds led by 39.45 after Friday, got 18.8 from the new pickup Antonio Williams, and still took the lower spot in this place game.",
+          "Immaculate Concepcion got 5.9 from recent add Zachariah Branch and 12.9 from the waiver-add Saints defense.",
+          "Samaje Perine outscored the margin on his own, and Parker Washington gave the other side almost nothing."
+        ],
+        "jev": {
+          "model": "jev-1.14.0",
+          "answers": [
+            {
+              "index": 0,
+              "yes": 0.93
+            },
+            {
+              "index": 1,
+              "yes": 0.97
+            },
+            {
+              "index": 2,
+              "yes": 0.82
+            }
+          ],
+          "input_tokens": 4626,
+          "error": null
+        }
+      }
+    ],
+    "game_changer": [
+      {
+        "chapter": "game_changer",
+        "code_failures": [
+          "[2] the sentence holds 4 numbers; the limit is 2"
+        ],
+        "verdicts": [],
+        "passed": false,
+        "sentences": [
+          "Samaje Perine dropped 30.1 on Immaculate Concepcion's toilet bowl lineup, a full 14.71 over his projection.",
+          "That ranked 1 of 33 among started running backs this week.",
+          "Bo Girds finishes 8th after a 97.59 to 122.44 result, while his side is safe in 7th.",
+          "Perine outscored the 24.85 margin on his own.",
+          "Somebody had to show up."
+        ],
+        "jev": null
+      },
+      {
+        "chapter": "game_changer",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "Score 30.1 on 15.39 projection for Immaculate Concepcion is stated in both cited facts."
+          },
+          {
+            "index": 1,
+            "supported": true,
+            "reason": "The swing fact states his 30.1 exceeded the 24.85 margin, so he is a swing player."
+          },
+          {
+            "index": 2,
+            "supported": true,
+            "reason": "RANK.4147 ranks him 1 of 33 among started RBs this week."
+          },
+          {
+            "index": 3,
+            "supported": true,
+            "reason": "M105.result states Bo Girds finishes 8th and Immaculate Concepcion finishes 7th."
+          },
+          {
+            "index": 4,
+            "supported": true,
+            "reason": "Seventh place is supported by M105.result; 'with style' is tone."
+          }
+        ],
+        "passed": true,
+        "sentences": [
+          "Samaje Perine put up 30.1 on a 15.39 projection for Immaculate Concepcion.",
+          "He outscored the 24.85 margin on his own.",
+          "No started running back in the league topped him this week.",
+          "Bo Girds finishes 8th in this place game, and this side takes 7th.",
+          "Seventh, with style."
+        ],
+        "jev": {
+          "model": "jev-1.14.0",
+          "answers": [
+            {
+              "index": 0,
+              "yes": 0.99
+            },
+            {
+              "index": 1,
+              "yes": 0.94
+            },
+            {
+              "index": 2,
+              "yes": 0.86
+            },
+            {
+              "index": 3,
+              "yes": 0.95
+            },
+            {
+              "index": 4,
+              "yes": 0.88
+            }
+          ],
+          "input_tokens": 3192,
+          "error": null
+        }
+      }
+    ],
+    "awards": [
+      {
+        "chapter": "awards",
+        "code_failures": [
+          "[1] the sentence holds 3 numbers; the limit is 2"
+        ],
+        "verdicts": [],
+        "passed": false,
+        "sentences": [
+          "Samaje Perine went off for 30.1, the most of any starter this week, and took both Top Scorer and Game Changer for Immaculate Concepcion.",
+          "Brock Purdy posted 3.64 and ranked 12th of 12 started QBs, yet The Blue Tent still slipped into the final.",
+          "Somehow still alive.",
+          "Antonio Williams, the new pickup for Bo Girds, scored 18.8 on a 7.36 projection."
+        ],
+        "jev": null
+      },
+      {
+        "chapter": "awards",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "AW.top_scorer gives 30.1 as the most of any starter, and AW.game_changer gives the 24.85 margin in the toilet bowl game."
+          },
+          {
+            "index": 1,
+            "supported": true,
+            "reason": "AW.underperformer gives 3.64 for The Blue Tent, and RANK.8183 gives 12 of 12 among started QBs, which reads as last."
+          },
+          {
+            "index": 2,
+            "supported": true,
+            "reason": "M3.result shows The Blue Tent won 96.25 to 95.45 and goes on to the final; 'squeaked' fits the narrow margin."
+          },
+          {
+            "index": 3,
+            "supported": true,
+            "reason": "W.adds names Antonio Williams as a free agent add for Bo Girds who scored 18.8 on a 7.36 projection."
+          }
+        ],
+        "passed": true,
+        "sentences": [
+          "Samaje Perine posted 30.1 for Immaculate Concepcion, the most of any starter this week, and more than the 24.85 gap in their toilet bowl game.",
+          "Brock Purdy managed 3.64 for The Blue Tent, last among 12 started quarterbacks.",
+          "They still squeaked into the final anyway.",
+          "Antonio Williams, a recent add for Bo Girds, scored 18.8 on a 7.36 projection."
+        ],
+        "jev": {
+          "model": "jev-1.14.0",
+          "answers": [
+            {
+              "index": 0,
+              "yes": 0.9
+            },
+            {
+              "index": 1,
+              "yes": 0.97
+            },
+            {
+              "index": 2,
+              "yes": 0.76
+            },
+            {
+              "index": 3,
+              "yes": 0.98
+            }
+          ],
+          "input_tokens": 3859,
+          "error": null
+        }
+      }
+    ],
+    "position_leaders": [
+      {
+        "chapter": "position_leaders",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "LEAD.RB.1 says Perine scored 30.1 for Immaculate Concepcion, 1st of 33 among started RBs."
+          },
+          {
+            "index": 1,
+            "supported": true,
+            "reason": "LEAD.QB.2 puts Prescott (DAL) 2nd among QBs and LEAD.WR.1 puts Pickens (DAL) 1st of 39 started WRs at 26.3, both for Unsolicited Dak Picks."
+          },
+          {
+            "index": 2,
+            "supported": true,
+            "reason": "LEAD.QB.1 says Allen scored 26.14 for Teez Nuts, 1st of 12 among started QBs."
+          },
+          {
+            "index": 3,
+            "supported": true,
+            "reason": "LEAD.RB.3 and LEAD.TE.1 place Gibbs and Likely on Chili's Baby Back Gibbs, with Likely 1st among TEs; the name line is a joke."
+          }
+        ],
+        "passed": true,
+        "sentences": [
+          "Samaje Perine was the top running back in the league this week, putting up 30.1 for Immaculate Concepcion.",
+          "Unsolicited Dak Picks got a full Dallas package, with Dak Prescott 2nd among quarterbacks and George Pickens first among all receivers at 26.3.",
+          "Josh Allen still topped every started quarterback with 26.14 for Teez Nuts.",
+          "Chili's Baby Back Gibbs got what the name promised from Jahmyr Gibbs, plus the top tight end in Isaiah Likely."
+        ],
+        "jev": {
+          "model": "jev-1.14.0",
+          "answers": [
+            {
+              "index": 0,
+              "yes": 0.97
+            },
+            {
+              "index": 1,
+              "yes": 0.82
+            },
+            {
+              "index": 2,
+              "yes": 0.93
+            },
+            {
+              "index": 3,
+              "yes": 0.85
+            }
+          ],
+          "input_tokens": 4465,
+          "error": null
+        }
+      }
+    ],
+    "next_week": [
+      {
+        "chapter": "next_week",
+        "code_failures": [
+          "[4] the sentence holds 3 numbers; the limit is 2"
+        ],
+        "verdicts": [],
+        "passed": false,
+        "sentences": [
+          "Chili's Baby Back Gibbs, the 2 seed, plays The Blue Tent, the 5 seed, for the title.",
+          "Lil Fridge went 21-7 and still lands in the 3rd-place game against Teez Nuts.",
+          "Omarion Himpton at 14-14 and Nico Collinsizer at 10-18 both missed the playoffs and now meet in the toilet bowl final.",
+          "The lower score finishes last and pays $50, while the higher score still pays $25.",
+          "NFC Least at 7-21 and Unsolicited Dak Picks at 6-22, both out of the playoffs, play a showdown of the awful for 9th place.",
+          "Kansas City at the Chargers shapes up as the shootout to watch, with Patrick Mahomes, Travis Kelce and Ladd McConkey all in it."
+        ],
+        "jev": null
+      },
+      {
+        "chapter": "next_week",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "NX.6 states the final is Chili's Baby Back Gibbs (2 seed) vs The Blue Tent (5 seed)."
+          },
+          {
+            "index": 1,
+            "supported": true,
+            "reason": "S.1 gives Lil Fridge's 21-7 record and NX.7 says it plays Teez Nuts for 3rd place; 'still' is attitude."
+          },
+          {
+            "index": 2,
+            "supported": true,
+            "reason": "NX.106 says the lower score finishes 12th (last) and pays $50."
+          },
+          {
+            "index": 3,
+            "supported": true,
+            "reason": "The records match S.11 and S.12, NX.107 places them in the toilet bowl, and both missed the playoffs; 'awful' is opinion."
+          },
+          {
+            "index": 4,
+            "supported": true,
+            "reason": "NX.shootout.KCvLAC calls it a shootout and lists Mahomes, Kelce and McConkey as league starters in it."
+          }
+        ],
+        "passed": true,
+        "sentences": [
+          "The title game is Chili's Baby Back Gibbs, the 2 seed, against The Blue Tent, the 5 seed.",
+          "Lil Fridge went 21-7 and still ends up playing Teez Nuts for 3rd place.",
+          "Omarion Himpton and Nico Collinsizer meet in the toilet bowl final, where the lower score finishes last and pays $50.",
+          "NFC Least at 7-21 and Unsolicited Dak Picks at 6-22 meet in the toilet bowl, a showdown of the awful below the cut.",
+          "KC at LAC shapes up as a shootout, with Patrick Mahomes, Travis Kelce and Ladd McConkey all starting in it."
+        ],
+        "jev": {
+          "model": "jev-1.14.0",
+          "answers": [
+            {
+              "index": 0,
+              "yes": 0.98
+            },
+            {
+              "index": 1,
+              "yes": 0.8
+            },
+            {
+              "index": 2,
+              "yes": 0.97
+            },
+            {
+              "index": 3,
+              "yes": 0.87
+            },
+            {
+              "index": 4,
+              "yes": 0.93
+            }
+          ],
+          "input_tokens": 4114,
+          "error": null
+        }
+      }
+    ]
+  }
+}

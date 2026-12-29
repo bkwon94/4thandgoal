@@ -1,0 +1,352 @@
+{
+  "recap_3": {
+    "chapter": "recap_3",
+    "sentences": [
+      {
+        "text": "The Blue Tent trailed after Sunday night, took the lead back on Monday, and edged Lil Fridge to reach the final.",
+        "fact_ids": [
+          "M3.turn",
+          "M3.result"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "The losing side left Tyler Allgeier's 14.5 on the bench behind Derrick Henry's 0.4, a swap that would have flipped the result.",
+        "fact_ids": [
+          "M3.regret.8132"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "The recent adds on defense traded blows, with the Carolina Panthers putting up 15.15 and the Los Angeles Chargers answering with 13.25.",
+        "fact_ids": [
+          "M3.move.CAR",
+          "M3.move.LAC"
+        ],
+        "roster_id": null
+      }
+    ],
+    "attempt": 1,
+    "fallback": false
+  },
+  "recap_4": {
+    "chapter": "recap_4",
+    "sentences": [
+      {
+        "text": "Teez Nuts led by 28.29 after Sunday night and still lost the semifinal, with Chili's Baby Back Gibbs taking the lead on Monday to reach the final.",
+        "fact_ids": [
+          "M4.lead",
+          "M4.turn",
+          "M4.result"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Emeka Egbuka sat on the bench behind DK Metcalf all along, a swap that would have flipped the result.",
+        "fact_ids": [
+          "M4.regret.12514"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "The winners got just 5.7 from recent add Elic Ayomanor, and DJ Moore on the losing side is now listed Questionable with a knee.",
+        "fact_ids": [
+          "M4.move.12499",
+          "M4.inj.4983"
+        ],
+        "roster_id": null
+      }
+    ],
+    "attempt": 1,
+    "fallback": false
+  },
+  "recap_5": {
+    "chapter": "recap_5",
+    "sentences": [
+      {
+        "text": "Bengals Buddies took 5th place even with the new pickup Rico Dowdle stuck at 3.6.",
+        "fact_ids": [
+          "M5.result",
+          "M5.move.7021"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Jaylen Warren blew it for 💿 🐑 at 3.6, while Dalton Kincaid sat on the bench with 14.6 that would have flipped the result.",
+        "fact_ids": [
+          "M5.driver.8228",
+          "M5.regret.10236",
+          "M5.result"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "CeeDee Lamb was hurt late in the Jaguars game and is now listed Questionable with a shoulder injury.",
+        "fact_ids": [
+          "M5.hurt.6786",
+          "M5.inj.6786"
+        ],
+        "roster_id": null
+      }
+    ],
+    "attempt": 2,
+    "fallback": false
+  },
+  "recap_103": {
+    "chapter": "recap_103",
+    "sentences": [
+      {
+        "text": "Unsolicited Dak Picks picked the toilet bowl to post a season high of 133.18 and is safe, while Omarion Himpton goes on toward last place and owes at least $25.",
+        "fact_ids": [
+          "M103.result",
+          "H.11.high",
+          "FEE.12"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "This side led by 6.35 after the late Sunday games, then trailed by 27.19 after Sunday night.",
+        "fact_ids": [
+          "M103.lead"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Garrett Wilson and Amon-Ra St. Brown are both now listed Questionable heading into the toilet bowl final.",
+        "fact_ids": [
+          "M103.inj.8146",
+          "M103.inj.7547",
+          "FEE.12"
+        ],
+        "roster_id": null
+      }
+    ],
+    "attempt": 1,
+    "fallback": false
+  },
+  "recap_104": {
+    "chapter": "recap_104",
+    "sentences": [
+      {
+        "text": "NFC Least came back from 35.54 down after Friday to post a season-high 133.9 and is safe, while Nico Collinsizer goes on toward last place.",
+        "fact_ids": [
+          "M104.lead",
+          "H.4.high",
+          "M104.result"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Nico Collins gave his namesake 2.8, and the recent add New England Patriots defense, picked up off free agency, chipped in -1.9.",
+        "fact_ids": [
+          "M104.starter.10.7569",
+          "M104.move.NE"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Kyle Monangai was hurt late in this game and is now listed Out with a knee injury.",
+        "fact_ids": [
+          "M104.hurt.12534",
+          "M104.inj.12534"
+        ],
+        "roster_id": null
+      }
+    ],
+    "attempt": 1,
+    "fallback": false
+  },
+  "recap_105": {
+    "chapter": "recap_105",
+    "sentences": [
+      {
+        "text": "Bo Girds led by 39.45 after Friday, got 18.8 from the new pickup Antonio Williams, and still took the lower spot in this place game.",
+        "fact_ids": [
+          "M105.lead",
+          "M105.move.13301",
+          "M105.result"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Immaculate Concepcion got 5.9 from recent add Zachariah Branch and 12.9 from the waiver-add Saints defense.",
+        "fact_ids": [
+          "M105.move.13320",
+          "M105.move.NO"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Samaje Perine outscored the margin on his own, and Parker Washington gave the other side almost nothing.",
+        "fact_ids": [
+          "M105.swing.4147",
+          "M105.starter.6.9487"
+        ],
+        "roster_id": null
+      }
+    ],
+    "attempt": 2,
+    "fallback": false
+  },
+  "game_changer": {
+    "chapter": "game_changer",
+    "sentences": [
+      {
+        "text": "Samaje Perine put up 30.1 on a 15.39 projection for Immaculate Concepcion.",
+        "fact_ids": [
+          "AW.game_changer",
+          "M105.starter.7.4147"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "He outscored the 24.85 margin on his own.",
+        "fact_ids": [
+          "M105.swing.4147"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "No started running back in the league topped him this week.",
+        "fact_ids": [
+          "RANK.4147"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Bo Girds finishes 8th in this place game, and this side takes 7th.",
+        "fact_ids": [
+          "M105.result"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Seventh, with style.",
+        "fact_ids": [],
+        "roster_id": null
+      }
+    ],
+    "attempt": 2,
+    "fallback": false
+  },
+  "awards": {
+    "chapter": "awards",
+    "sentences": [
+      {
+        "text": "Samaje Perine posted 30.1 for Immaculate Concepcion, the most of any starter this week, and more than the 24.85 gap in their toilet bowl game.",
+        "fact_ids": [
+          "AW.top_scorer",
+          "AW.game_changer"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Brock Purdy managed 3.64 for The Blue Tent, last among 12 started quarterbacks.",
+        "fact_ids": [
+          "AW.underperformer",
+          "RANK.8183"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "They still squeaked into the final anyway.",
+        "fact_ids": [
+          "M3.result"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Antonio Williams, a recent add for Bo Girds, scored 18.8 on a 7.36 projection.",
+        "fact_ids": [
+          "W.adds"
+        ],
+        "roster_id": null
+      }
+    ],
+    "attempt": 2,
+    "fallback": false
+  },
+  "position_leaders": {
+    "chapter": "position_leaders",
+    "sentences": [
+      {
+        "text": "Samaje Perine was the top running back in the league this week, putting up 30.1 for Immaculate Concepcion.",
+        "fact_ids": [
+          "LEAD.RB.1"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Unsolicited Dak Picks got a full Dallas package, with Dak Prescott 2nd among quarterbacks and George Pickens first among all receivers at 26.3.",
+        "fact_ids": [
+          "LEAD.QB.2",
+          "LEAD.WR.1"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Josh Allen still topped every started quarterback with 26.14 for Teez Nuts.",
+        "fact_ids": [
+          "LEAD.QB.1"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Chili's Baby Back Gibbs got what the name promised from Jahmyr Gibbs, plus the top tight end in Isaiah Likely.",
+        "fact_ids": [
+          "LEAD.RB.3",
+          "LEAD.TE.1"
+        ],
+        "roster_id": null
+      }
+    ],
+    "attempt": 1,
+    "fallback": false
+  },
+  "next_week": {
+    "chapter": "next_week",
+    "sentences": [
+      {
+        "text": "The title game is Chili's Baby Back Gibbs, the 2 seed, against The Blue Tent, the 5 seed.",
+        "fact_ids": [
+          "NX.6"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Lil Fridge went 21-7 and still ends up playing Teez Nuts for 3rd place.",
+        "fact_ids": [
+          "NX.7",
+          "S.1"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Omarion Himpton and Nico Collinsizer meet in the toilet bowl final, where the lower score finishes last and pays $50.",
+        "fact_ids": [
+          "NX.106",
+          "FEE.rule"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "NFC Least at 7-21 and Unsolicited Dak Picks at 6-22 meet in the toilet bowl, a showdown of the awful below the cut.",
+        "fact_ids": [
+          "NX.107",
+          "S.11",
+          "S.12"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "KC at LAC shapes up as a shootout, with Patrick Mahomes, Travis Kelce and Ladd McConkey all starting in it.",
+        "fact_ids": [
+          "NX.shootout.KCvLAC"
+        ],
+        "roster_id": null
+      }
+    ],
+    "attempt": 2,
+    "fallback": false
+  }
+}

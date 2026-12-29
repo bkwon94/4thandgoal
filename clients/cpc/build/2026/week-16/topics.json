@@ -1,0 +1,6641 @@
+{
+  "schema_version": 2,
+  "season": 2026,
+  "week": 16,
+  "teams": {
+    "1": [
+      {
+        "topic": "week_recap",
+        "fact": "You scored 96.25, 8th of 12",
+        "stats": [
+          {
+            "label": "Your score",
+            "value": "96.25"
+          },
+          {
+            "label": "Place",
+            "value": "8th of 12"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Top Scorer",
+            "value": "30.1",
+            "note": "Samaje Perine · Immaculate Concepcion",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "MVB · Most Valuable Benchwarmer",
+            "value": "20.7",
+            "note": "Jacory Croskey-Merritt · Bengals Buddies",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Underperformer",
+            "value": "3.64",
+            "note": "Brock Purdy · The Blue Tent",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Overachiever",
+            "value": "22.45",
+            "note": "Cleveland Browns · Omarion Himpton",
+            "roster_id": null,
+            "you": false
+          }
+        ],
+        "text": [],
+        "block": {
+          "kind": "recap",
+          "score": 96.25,
+          "place": 8,
+          "teams": 12,
+          "opponent": "Lil Fridge",
+          "opponent_score": 95.45,
+          "strip": [
+            {
+              "roster_id": 4,
+              "name": "NFC Least",
+              "score": 133.9,
+              "you": false
+            },
+            {
+              "roster_id": 11,
+              "name": "Unsolicited Dak Picks",
+              "score": 133.18,
+              "you": false
+            },
+            {
+              "roster_id": 7,
+              "name": "Immaculate Concepcion",
+              "score": 122.44,
+              "you": false
+            },
+            {
+              "roster_id": 12,
+              "name": "Omarion Himpton",
+              "score": 118.89,
+              "you": false
+            },
+            {
+              "roster_id": 9,
+              "name": "Chili's Baby Back Gibbs",
+              "score": 106.95,
+              "you": false
+            },
+            {
+              "roster_id": 5,
+              "name": "Teez Nuts",
+              "score": 97.74,
+              "you": false
+            },
+            {
+              "roster_id": 6,
+              "name": "Bo Girds",
+              "score": 97.59,
+              "you": false
+            },
+            {
+              "roster_id": 1,
+              "name": "The Blue Tent",
+              "score": 96.25,
+              "you": true
+            },
+            {
+              "roster_id": 3,
+              "name": "Lil Fridge",
+              "score": 95.45,
+              "you": false
+            },
+            {
+              "roster_id": 2,
+              "name": "Bengals Buddies",
+              "score": 81.98,
+              "you": false
+            },
+            {
+              "roster_id": 10,
+              "name": "Nico Collinsizer",
+              "score": 78.24,
+              "you": false
+            },
+            {
+              "roster_id": 8,
+              "name": "💿 🐑",
+              "score": 73.9,
+              "you": false
+            }
+          ],
+          "median": null,
+          "top": {
+            "name": "Pat Bryant",
+            "position": "WR",
+            "points": 22.1,
+            "projection": 12.19
+          },
+          "sentence": "The Blue Tent trailed after Sunday night, took the lead back on Monday, and edged Lil Fridge to reach the final."
+        }
+      },
+      {
+        "topic": "last_matchup",
+        "fact": "Won 96.25 to 95.45",
+        "stats": [],
+        "rows": [
+          {
+            "label": "The Blue Tent",
+            "value": "96.25",
+            "note": "Pat Bryant 22.1",
+            "roster_id": 1,
+            "you": true
+          },
+          {
+            "label": "Lil Fridge",
+            "value": "95.45",
+            "note": "Jaxon Smith-Njigba 22.7",
+            "roster_id": 3,
+            "you": false
+          }
+        ],
+        "text": [
+          "The Blue Tent trailed after Sunday night, took the lead back on Monday, and edged Lil Fridge to reach the final. The losing side left Tyler Allgeier's 14.5 on the bench behind Derrick Henry's 0.4, a swap that would have flipped the result. The recent adds on defense traded blows, with the Carolina Panthers putting up 15.15 and the Los Angeles Chargers answering with 13.25."
+        ],
+        "block": {
+          "kind": "matchup",
+          "final": true,
+          "you": {
+            "roster_id": 1,
+            "name": "The Blue Tent",
+            "score": 96.25
+          },
+          "them": {
+            "roster_id": 3,
+            "name": "Lil Fridge",
+            "score": 95.45
+          },
+          "odds": null,
+          "slots": [
+            {
+              "slot": "QB",
+              "you": {
+                "name": "Brock Purdy",
+                "position": "QB",
+                "nfl_team": "SF",
+                "points": 3.64
+              },
+              "them": {
+                "name": "Caleb Williams",
+                "position": "QB",
+                "nfl_team": "CHI",
+                "points": 7.4
+              }
+            },
+            {
+              "slot": "RB",
+              "you": {
+                "name": "Tank Bigsby",
+                "position": "RB",
+                "nfl_team": "PHI",
+                "points": 12.7
+              },
+              "them": {
+                "name": "Christian McCaffrey",
+                "position": "RB",
+                "nfl_team": "SF",
+                "points": 7.2
+              }
+            },
+            {
+              "slot": "RB",
+              "you": {
+                "name": "RJ Harvey",
+                "position": "RB",
+                "nfl_team": "DEN",
+                "points": 10.7
+              },
+              "them": {
+                "name": "Derrick Henry",
+                "position": "RB",
+                "nfl_team": "BAL",
+                "points": 0.4
+              }
+            },
+            {
+              "slot": "WR",
+              "you": {
+                "name": "Pat Bryant",
+                "position": "WR",
+                "nfl_team": "DEN",
+                "points": 22.1
+              },
+              "them": {
+                "name": "Jaxon Smith-Njigba",
+                "position": "WR",
+                "nfl_team": "SEA",
+                "points": 22.7
+              }
+            },
+            {
+              "slot": "WR",
+              "you": {
+                "name": "Christian Watson",
+                "position": "WR",
+                "nfl_team": "GB",
+                "points": 8.06
+              },
+              "them": {
+                "name": "Khalil Shakir",
+                "position": "WR",
+                "nfl_team": "BUF",
+                "points": 18.8
+              }
+            },
+            {
+              "slot": "TE",
+              "you": {
+                "name": "Brock Bowers",
+                "position": "TE",
+                "nfl_team": "LV",
+                "points": 14.5
+              },
+              "them": {
+                "name": "Travis Kelce",
+                "position": "TE",
+                "nfl_team": "KC",
+                "points": 9.0
+              }
+            },
+            {
+              "slot": "FLEX",
+              "you": {
+                "name": "Travis Etienne Jr.",
+                "position": "RB",
+                "nfl_team": "NO",
+                "points": 6.2
+              },
+              "them": {
+                "name": "Jakobi Meyers",
+                "position": "WR",
+                "nfl_team": "JAX",
+                "points": 13.6
+              }
+            },
+            {
+              "slot": "FLEX",
+              "you": {
+                "name": "Malik Nabers",
+                "position": "WR",
+                "nfl_team": "NYG",
+                "points": 5.1
+              },
+              "them": {
+                "name": "Stefon Diggs",
+                "position": "WR",
+                "nfl_team": "WAS",
+                "points": 1.2
+              }
+            },
+            {
+              "slot": "DEF",
+              "you": {
+                "name": "Los Angeles Chargers",
+                "position": "DEF",
+                "nfl_team": "LAC",
+                "points": 13.25
+              },
+              "them": {
+                "name": "Carolina Panthers",
+                "position": "DEF",
+                "nfl_team": "CAR",
+                "points": 15.15
+              }
+            }
+          ]
+        }
+      },
+      {
+        "topic": "next_matchup",
+        "fact": "Next: Chili's Baby Back Gibbs, 18-10",
+        "stats": [],
+        "rows": [
+          {
+            "label": "The Blue Tent",
+            "value": "17-11",
+            "note": null,
+            "roster_id": 1,
+            "you": true
+          },
+          {
+            "label": "Chili's Baby Back Gibbs",
+            "value": "18-10",
+            "note": null,
+            "roster_id": 9,
+            "you": false
+          }
+        ],
+        "text": [
+          "The title game is Chili's Baby Back Gibbs, the 2 seed, against The Blue Tent, the 5 seed. Lil Fridge went 21-7 and still ends up playing Teez Nuts for 3rd place. Omarion Himpton and Nico Collinsizer meet in the toilet bowl final, where the lower score finishes last and pays $50. NFC Least at 7-21 and Unsolicited Dak Picks at 6-22 meet in the toilet bowl, a showdown of the awful below the cut. KC at LAC shapes up as a shootout, with Patrick Mahomes, Travis Kelce and Ladd McConkey all starting in it."
+        ],
+        "block": null
+      },
+      {
+        "topic": "power_rankings",
+        "fact": "6th at the end of the regular season",
+        "stats": [
+          {
+            "label": "Rank",
+            "value": "6th"
+          },
+          {
+            "label": "Record",
+            "value": "17-11"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Omarion Himpton",
+            "value": "5th",
+            "note": "14-14",
+            "roster_id": 12,
+            "you": false
+          },
+          {
+            "label": "The Blue Tent",
+            "value": "6th",
+            "note": "17-11",
+            "roster_id": 1,
+            "you": true
+          },
+          {
+            "label": "Bengals Buddies",
+            "value": "7th",
+            "note": "17-11",
+            "roster_id": 2,
+            "you": false
+          }
+        ],
+        "text": [
+          "The ranking ends with the regular season.",
+          "The Blue Tent fell to 6th after a 3-point loss. Only 1-2 head-to-head lately, but the playoff spot is already clinched."
+        ],
+        "block": {
+          "kind": "rank_movers",
+          "rows": [
+            {
+              "roster_id": 3,
+              "name": "Lil Fridge",
+              "rank": 1,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 5,
+              "name": "Teez Nuts",
+              "rank": 2,
+              "move": 3,
+              "you": false
+            },
+            {
+              "roster_id": 8,
+              "name": "💿 🐑",
+              "rank": 3,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 9,
+              "name": "Chili's Baby Back Gibbs",
+              "rank": 4,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 12,
+              "name": "Omarion Himpton",
+              "rank": 5,
+              "move": 3,
+              "you": false
+            },
+            {
+              "roster_id": 1,
+              "name": "The Blue Tent",
+              "rank": 6,
+              "move": -2,
+              "you": true
+            },
+            {
+              "roster_id": 2,
+              "name": "Bengals Buddies",
+              "rank": 7,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 6,
+              "name": "Bo Girds",
+              "rank": 8,
+              "move": -2,
+              "you": false
+            },
+            {
+              "roster_id": 4,
+              "name": "NFC Least",
+              "rank": 9,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 10,
+              "name": "Nico Collinsizer",
+              "rank": 10,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 7,
+              "name": "Immaculate Concepcion",
+              "rank": 11,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 11,
+              "name": "Unsolicited Dak Picks",
+              "rank": 12,
+              "move": 0,
+              "you": false
+            }
+          ]
+        }
+      },
+      {
+        "topic": "playoff_race",
+        "fact": "Week 17: final",
+        "stats": [
+          {
+            "label": "Seed",
+            "value": "5"
+          },
+          {
+            "label": "Bracket",
+            "value": "Winners bracket"
+          }
+        ],
+        "rows": [
+          {
+            "label": "The Blue Tent",
+            "value": "Seed 5",
+            "note": null,
+            "roster_id": 1,
+            "you": true
+          },
+          {
+            "label": "Chili's Baby Back Gibbs",
+            "value": "Seed 2",
+            "note": null,
+            "roster_id": 9,
+            "you": false
+          }
+        ],
+        "text": [
+          "The Blue Tent has the 5 seed in the winners bracket. It plays Chili's Baby Back Gibbs in the final of week 17."
+        ],
+        "block": null
+      },
+      {
+        "topic": "your_season",
+        "fact": "17-11, 5th of 12",
+        "stats": [
+          {
+            "label": "Record",
+            "value": "17-11"
+          },
+          {
+            "label": "Standing",
+            "value": "5th of 12"
+          },
+          {
+            "label": "Points",
+            "value": "1502.2"
+          },
+          {
+            "label": "Roster grade",
+            "value": "A"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Brock Purdy",
+            "value": "255.86",
+            "note": "QB · 23.3 a game",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Christian Watson",
+            "value": "204.2",
+            "note": "WR · 15.7 a game",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Bucky Irving",
+            "value": "183.8",
+            "note": "RB · 18.4 a game",
+            "roster_id": null,
+            "you": false
+          }
+        ],
+        "text": [
+          "Strong at QB, WR, and TE. Soft at RB."
+        ],
+        "block": null
+      },
+      {
+        "topic": "leaders_trades",
+        "fact": "Brock Bowers, 3rd at TE",
+        "stats": [],
+        "rows": [],
+        "text": [
+          "- **QB** Josh Allen, 26.14, Teez Nuts\n- **RB** Samaje Perine, 30.1, Immaculate Concepcion\n- **WR** George Pickens, 26.3, Unsolicited Dak Picks\n- **TE** Isaiah Likely, 19.1, Chili's Baby Back Gibbs\n- **DEF** Cleveland Browns, 22.45, Omarion Himpton",
+          "Samaje Perine was the top running back in the league this week, putting up 30.1 for Immaculate Concepcion. Unsolicited Dak Picks got a full Dallas package, with Dak Prescott 2nd among quarterbacks and George Pickens first among all receivers at 26.3. Josh Allen still topped every started quarterback with 26.14 for Teez Nuts. Chili's Baby Back Gibbs got what the name promised from Jahmyr Gibbs, plus the top tight end in Isaiah Likely."
+        ],
+        "block": null
+      }
+    ],
+    "2": [
+      {
+        "topic": "week_recap",
+        "fact": "You scored 81.98, 10th of 12",
+        "stats": [
+          {
+            "label": "Your score",
+            "value": "81.98"
+          },
+          {
+            "label": "Place",
+            "value": "10th of 12"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Top Scorer",
+            "value": "30.1",
+            "note": "Samaje Perine · Immaculate Concepcion",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "MVB · Most Valuable Benchwarmer",
+            "value": "20.7",
+            "note": "Jacory Croskey-Merritt · Bengals Buddies",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Underperformer",
+            "value": "3.64",
+            "note": "Brock Purdy · The Blue Tent",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Overachiever",
+            "value": "22.45",
+            "note": "Cleveland Browns · Omarion Himpton",
+            "roster_id": null,
+            "you": false
+          }
+        ],
+        "text": [],
+        "block": {
+          "kind": "recap",
+          "score": 81.98,
+          "place": 10,
+          "teams": 12,
+          "opponent": "💿 🐑",
+          "opponent_score": 73.9,
+          "strip": [
+            {
+              "roster_id": 4,
+              "name": "NFC Least",
+              "score": 133.9,
+              "you": false
+            },
+            {
+              "roster_id": 11,
+              "name": "Unsolicited Dak Picks",
+              "score": 133.18,
+              "you": false
+            },
+            {
+              "roster_id": 7,
+              "name": "Immaculate Concepcion",
+              "score": 122.44,
+              "you": false
+            },
+            {
+              "roster_id": 12,
+              "name": "Omarion Himpton",
+              "score": 118.89,
+              "you": false
+            },
+            {
+              "roster_id": 9,
+              "name": "Chili's Baby Back Gibbs",
+              "score": 106.95,
+              "you": false
+            },
+            {
+              "roster_id": 5,
+              "name": "Teez Nuts",
+              "score": 97.74,
+              "you": false
+            },
+            {
+              "roster_id": 6,
+              "name": "Bo Girds",
+              "score": 97.59,
+              "you": false
+            },
+            {
+              "roster_id": 1,
+              "name": "The Blue Tent",
+              "score": 96.25,
+              "you": false
+            },
+            {
+              "roster_id": 3,
+              "name": "Lil Fridge",
+              "score": 95.45,
+              "you": false
+            },
+            {
+              "roster_id": 2,
+              "name": "Bengals Buddies",
+              "score": 81.98,
+              "you": true
+            },
+            {
+              "roster_id": 10,
+              "name": "Nico Collinsizer",
+              "score": 78.24,
+              "you": false
+            },
+            {
+              "roster_id": 8,
+              "name": "💿 🐑",
+              "score": 73.9,
+              "you": false
+            }
+          ],
+          "median": null,
+          "top": {
+            "name": "Joe Burrow",
+            "position": "QB",
+            "points": 21.48,
+            "projection": 23.9
+          },
+          "sentence": "Bengals Buddies took 5th place even with the new pickup Rico Dowdle stuck at 3.6."
+        }
+      },
+      {
+        "topic": "last_matchup",
+        "fact": "Won 81.98 to 73.9",
+        "stats": [],
+        "rows": [
+          {
+            "label": "Bengals Buddies",
+            "value": "81.98",
+            "note": "Joe Burrow 21.48",
+            "roster_id": 2,
+            "you": true
+          },
+          {
+            "label": "💿 🐑",
+            "value": "73.9",
+            "note": "Jordan Love 17.2",
+            "roster_id": 8,
+            "you": false
+          }
+        ],
+        "text": [
+          "Bengals Buddies took 5th place even with the new pickup Rico Dowdle stuck at 3.6. Jaylen Warren blew it for 💿 🐑 at 3.6, while Dalton Kincaid sat on the bench with 14.6 that would have flipped the result. CeeDee Lamb was hurt late in the Jaguars game and is now listed Questionable with a shoulder injury."
+        ],
+        "block": {
+          "kind": "matchup",
+          "final": true,
+          "you": {
+            "roster_id": 2,
+            "name": "Bengals Buddies",
+            "score": 81.98
+          },
+          "them": {
+            "roster_id": 8,
+            "name": "💿 🐑",
+            "score": 73.9
+          },
+          "odds": null,
+          "slots": [
+            {
+              "slot": "QB",
+              "you": {
+                "name": "Joe Burrow",
+                "position": "QB",
+                "nfl_team": "CIN",
+                "points": 21.48
+              },
+              "them": {
+                "name": "Jordan Love",
+                "position": "QB",
+                "nfl_team": "GB",
+                "points": 17.2
+              }
+            },
+            {
+              "slot": "RB",
+              "you": {
+                "name": "Aaron Jones Sr.",
+                "position": "RB",
+                "nfl_team": "MIN",
+                "points": 11.0
+              },
+              "them": {
+                "name": "Jordan Mason",
+                "position": "RB",
+                "nfl_team": "MIN",
+                "points": 7.5
+              }
+            },
+            {
+              "slot": "RB",
+              "you": {
+                "name": "Rico Dowdle",
+                "position": "RB",
+                "nfl_team": "PIT",
+                "points": 3.6
+              },
+              "them": {
+                "name": "Jaylen Warren",
+                "position": "RB",
+                "nfl_team": "PIT",
+                "points": 3.6
+              }
+            },
+            {
+              "slot": "WR",
+              "you": {
+                "name": "Chris Olave",
+                "position": "WR",
+                "nfl_team": "NO",
+                "points": 15.4
+              },
+              "them": {
+                "name": "CeeDee Lamb",
+                "position": "WR",
+                "nfl_team": "DAL",
+                "points": 9.2
+              }
+            },
+            {
+              "slot": "WR",
+              "you": {
+                "name": "Ja'Marr Chase",
+                "position": "WR",
+                "nfl_team": "CIN",
+                "points": 11.5
+              },
+              "them": {
+                "name": "Rome Odunze",
+                "position": "WR",
+                "nfl_team": "CHI",
+                "points": 8.6
+              }
+            },
+            {
+              "slot": "TE",
+              "you": {
+                "name": "Colston Loveland",
+                "position": "TE",
+                "nfl_team": "CHI",
+                "points": 3.7
+              },
+              "them": {
+                "name": "T.J. Hockenson",
+                "position": "TE",
+                "nfl_team": "MIN",
+                "points": 6.4
+              }
+            },
+            {
+              "slot": "FLEX",
+              "you": {
+                "name": "Jordan Addison",
+                "position": "WR",
+                "nfl_team": "MIN",
+                "points": 4.7
+              },
+              "them": {
+                "name": "Harrison Wallace III",
+                "position": "WR",
+                "nfl_team": "ARI",
+                "points": 7.0
+              }
+            },
+            {
+              "slot": "FLEX",
+              "you": {
+                "name": "Tre Tucker",
+                "position": "WR",
+                "nfl_team": "LV",
+                "points": 1.3
+              },
+              "them": {
+                "name": "Tyrone Tracy Jr.",
+                "position": "RB",
+                "nfl_team": "NYG",
+                "points": 4.8
+              }
+            },
+            {
+              "slot": "DEF",
+              "you": {
+                "name": "Minnesota Vikings",
+                "position": "DEF",
+                "nfl_team": "MIN",
+                "points": 9.3
+              },
+              "them": {
+                "name": "Tampa Bay Buccaneers",
+                "position": "DEF",
+                "nfl_team": "TB",
+                "points": 9.6
+              }
+            }
+          ]
+        }
+      },
+      {
+        "topic": "next_matchup",
+        "fact": "No game in week 17",
+        "stats": [],
+        "rows": [],
+        "text": [
+          "Bengals Buddies has no game in week 17."
+        ],
+        "block": null
+      },
+      {
+        "topic": "power_rankings",
+        "fact": "7th at the end of the regular season",
+        "stats": [
+          {
+            "label": "Rank",
+            "value": "7th"
+          },
+          {
+            "label": "Record",
+            "value": "17-11"
+          }
+        ],
+        "rows": [
+          {
+            "label": "The Blue Tent",
+            "value": "6th",
+            "note": "17-11",
+            "roster_id": 1,
+            "you": false
+          },
+          {
+            "label": "Bengals Buddies",
+            "value": "7th",
+            "note": "17-11",
+            "roster_id": 2,
+            "you": true
+          },
+          {
+            "label": "Bo Girds",
+            "value": "8th",
+            "note": "13-15",
+            "roster_id": 6,
+            "you": false
+          }
+        ],
+        "text": [
+          "The ranking ends with the regular season.",
+          "Bengals Buddies stay 7th with 3 straight wins. Playoff spot clinched, even with the scoring dipping lately."
+        ],
+        "block": {
+          "kind": "rank_movers",
+          "rows": [
+            {
+              "roster_id": 3,
+              "name": "Lil Fridge",
+              "rank": 1,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 5,
+              "name": "Teez Nuts",
+              "rank": 2,
+              "move": 3,
+              "you": false
+            },
+            {
+              "roster_id": 8,
+              "name": "💿 🐑",
+              "rank": 3,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 9,
+              "name": "Chili's Baby Back Gibbs",
+              "rank": 4,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 12,
+              "name": "Omarion Himpton",
+              "rank": 5,
+              "move": 3,
+              "you": false
+            },
+            {
+              "roster_id": 1,
+              "name": "The Blue Tent",
+              "rank": 6,
+              "move": -2,
+              "you": false
+            },
+            {
+              "roster_id": 2,
+              "name": "Bengals Buddies",
+              "rank": 7,
+              "move": 0,
+              "you": true
+            },
+            {
+              "roster_id": 6,
+              "name": "Bo Girds",
+              "rank": 8,
+              "move": -2,
+              "you": false
+            },
+            {
+              "roster_id": 4,
+              "name": "NFC Least",
+              "rank": 9,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 10,
+              "name": "Nico Collinsizer",
+              "rank": 10,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 7,
+              "name": "Immaculate Concepcion",
+              "rank": 11,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 11,
+              "name": "Unsolicited Dak Picks",
+              "rank": 12,
+              "move": 0,
+              "you": false
+            }
+          ]
+        }
+      },
+      {
+        "topic": "playoff_race",
+        "fact": "Finished 5th",
+        "stats": [
+          {
+            "label": "Seed",
+            "value": "6"
+          },
+          {
+            "label": "Bracket",
+            "value": "Winners bracket"
+          },
+          {
+            "label": "Final place",
+            "value": "5th"
+          }
+        ],
+        "rows": [],
+        "text": [
+          "Bengals Buddies has the 6 seed in the winners bracket. It finished 5th."
+        ],
+        "block": null
+      },
+      {
+        "topic": "your_season",
+        "fact": "17-11, 6th of 12",
+        "stats": [
+          {
+            "label": "Record",
+            "value": "17-11"
+          },
+          {
+            "label": "Standing",
+            "value": "6th of 12"
+          },
+          {
+            "label": "Points",
+            "value": "1471.68"
+          },
+          {
+            "label": "Roster grade",
+            "value": "D"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Joe Burrow",
+            "value": "302.26",
+            "note": "QB · 23.3 a game",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Ja'Marr Chase",
+            "value": "203.1",
+            "note": "WR · 15.6 a game",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Chris Olave",
+            "value": "174.5",
+            "note": "WR · 13.4 a game",
+            "roster_id": null,
+            "you": false
+          }
+        ],
+        "text": [
+          "Strong at QB. Soft at WR and TE."
+        ],
+        "block": null
+      },
+      {
+        "topic": "leaders_trades",
+        "fact": "Joe Burrow, 3rd at QB",
+        "stats": [],
+        "rows": [],
+        "text": [
+          "- **QB** Josh Allen, 26.14, Teez Nuts\n- **RB** Samaje Perine, 30.1, Immaculate Concepcion\n- **WR** George Pickens, 26.3, Unsolicited Dak Picks\n- **TE** Isaiah Likely, 19.1, Chili's Baby Back Gibbs\n- **DEF** Cleveland Browns, 22.45, Omarion Himpton",
+          "Samaje Perine was the top running back in the league this week, putting up 30.1 for Immaculate Concepcion. Unsolicited Dak Picks got a full Dallas package, with Dak Prescott 2nd among quarterbacks and George Pickens first among all receivers at 26.3. Josh Allen still topped every started quarterback with 26.14 for Teez Nuts. Chili's Baby Back Gibbs got what the name promised from Jahmyr Gibbs, plus the top tight end in Isaiah Likely."
+        ],
+        "block": null
+      }
+    ],
+    "3": [
+      {
+        "topic": "week_recap",
+        "fact": "You scored 95.45, 9th of 12",
+        "stats": [
+          {
+            "label": "Your score",
+            "value": "95.45"
+          },
+          {
+            "label": "Place",
+            "value": "9th of 12"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Top Scorer",
+            "value": "30.1",
+            "note": "Samaje Perine · Immaculate Concepcion",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "MVB · Most Valuable Benchwarmer",
+            "value": "20.7",
+            "note": "Jacory Croskey-Merritt · Bengals Buddies",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Underperformer",
+            "value": "3.64",
+            "note": "Brock Purdy · The Blue Tent",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Overachiever",
+            "value": "22.45",
+            "note": "Cleveland Browns · Omarion Himpton",
+            "roster_id": null,
+            "you": false
+          }
+        ],
+        "text": [],
+        "block": {
+          "kind": "recap",
+          "score": 95.45,
+          "place": 9,
+          "teams": 12,
+          "opponent": "The Blue Tent",
+          "opponent_score": 96.25,
+          "strip": [
+            {
+              "roster_id": 4,
+              "name": "NFC Least",
+              "score": 133.9,
+              "you": false
+            },
+            {
+              "roster_id": 11,
+              "name": "Unsolicited Dak Picks",
+              "score": 133.18,
+              "you": false
+            },
+            {
+              "roster_id": 7,
+              "name": "Immaculate Concepcion",
+              "score": 122.44,
+              "you": false
+            },
+            {
+              "roster_id": 12,
+              "name": "Omarion Himpton",
+              "score": 118.89,
+              "you": false
+            },
+            {
+              "roster_id": 9,
+              "name": "Chili's Baby Back Gibbs",
+              "score": 106.95,
+              "you": false
+            },
+            {
+              "roster_id": 5,
+              "name": "Teez Nuts",
+              "score": 97.74,
+              "you": false
+            },
+            {
+              "roster_id": 6,
+              "name": "Bo Girds",
+              "score": 97.59,
+              "you": false
+            },
+            {
+              "roster_id": 1,
+              "name": "The Blue Tent",
+              "score": 96.25,
+              "you": false
+            },
+            {
+              "roster_id": 3,
+              "name": "Lil Fridge",
+              "score": 95.45,
+              "you": true
+            },
+            {
+              "roster_id": 2,
+              "name": "Bengals Buddies",
+              "score": 81.98,
+              "you": false
+            },
+            {
+              "roster_id": 10,
+              "name": "Nico Collinsizer",
+              "score": 78.24,
+              "you": false
+            },
+            {
+              "roster_id": 8,
+              "name": "💿 🐑",
+              "score": 73.9,
+              "you": false
+            }
+          ],
+          "median": null,
+          "top": {
+            "name": "Jaxon Smith-Njigba",
+            "position": "WR",
+            "points": 22.7,
+            "projection": 19.49
+          },
+          "sentence": "The Blue Tent trailed after Sunday night, took the lead back on Monday, and edged Lil Fridge to reach the final."
+        }
+      },
+      {
+        "topic": "last_matchup",
+        "fact": "Lost 95.45 to 96.25",
+        "stats": [],
+        "rows": [
+          {
+            "label": "The Blue Tent",
+            "value": "96.25",
+            "note": "Pat Bryant 22.1",
+            "roster_id": 1,
+            "you": false
+          },
+          {
+            "label": "Lil Fridge",
+            "value": "95.45",
+            "note": "Jaxon Smith-Njigba 22.7",
+            "roster_id": 3,
+            "you": true
+          }
+        ],
+        "text": [
+          "The Blue Tent trailed after Sunday night, took the lead back on Monday, and edged Lil Fridge to reach the final. The losing side left Tyler Allgeier's 14.5 on the bench behind Derrick Henry's 0.4, a swap that would have flipped the result. The recent adds on defense traded blows, with the Carolina Panthers putting up 15.15 and the Los Angeles Chargers answering with 13.25."
+        ],
+        "block": {
+          "kind": "matchup",
+          "final": true,
+          "you": {
+            "roster_id": 3,
+            "name": "Lil Fridge",
+            "score": 95.45
+          },
+          "them": {
+            "roster_id": 1,
+            "name": "The Blue Tent",
+            "score": 96.25
+          },
+          "odds": null,
+          "slots": [
+            {
+              "slot": "QB",
+              "you": {
+                "name": "Caleb Williams",
+                "position": "QB",
+                "nfl_team": "CHI",
+                "points": 7.4
+              },
+              "them": {
+                "name": "Brock Purdy",
+                "position": "QB",
+                "nfl_team": "SF",
+                "points": 3.64
+              }
+            },
+            {
+              "slot": "RB",
+              "you": {
+                "name": "Christian McCaffrey",
+                "position": "RB",
+                "nfl_team": "SF",
+                "points": 7.2
+              },
+              "them": {
+                "name": "Tank Bigsby",
+                "position": "RB",
+                "nfl_team": "PHI",
+                "points": 12.7
+              }
+            },
+            {
+              "slot": "RB",
+              "you": {
+                "name": "Derrick Henry",
+                "position": "RB",
+                "nfl_team": "BAL",
+                "points": 0.4
+              },
+              "them": {
+                "name": "RJ Harvey",
+                "position": "RB",
+                "nfl_team": "DEN",
+                "points": 10.7
+              }
+            },
+            {
+              "slot": "WR",
+              "you": {
+                "name": "Jaxon Smith-Njigba",
+                "position": "WR",
+                "nfl_team": "SEA",
+                "points": 22.7
+              },
+              "them": {
+                "name": "Pat Bryant",
+                "position": "WR",
+                "nfl_team": "DEN",
+                "points": 22.1
+              }
+            },
+            {
+              "slot": "WR",
+              "you": {
+                "name": "Khalil Shakir",
+                "position": "WR",
+                "nfl_team": "BUF",
+                "points": 18.8
+              },
+              "them": {
+                "name": "Christian Watson",
+                "position": "WR",
+                "nfl_team": "GB",
+                "points": 8.06
+              }
+            },
+            {
+              "slot": "TE",
+              "you": {
+                "name": "Travis Kelce",
+                "position": "TE",
+                "nfl_team": "KC",
+                "points": 9.0
+              },
+              "them": {
+                "name": "Brock Bowers",
+                "position": "TE",
+                "nfl_team": "LV",
+                "points": 14.5
+              }
+            },
+            {
+              "slot": "FLEX",
+              "you": {
+                "name": "Jakobi Meyers",
+                "position": "WR",
+                "nfl_team": "JAX",
+                "points": 13.6
+              },
+              "them": {
+                "name": "Travis Etienne Jr.",
+                "position": "RB",
+                "nfl_team": "NO",
+                "points": 6.2
+              }
+            },
+            {
+              "slot": "FLEX",
+              "you": {
+                "name": "Stefon Diggs",
+                "position": "WR",
+                "nfl_team": "WAS",
+                "points": 1.2
+              },
+              "them": {
+                "name": "Malik Nabers",
+                "position": "WR",
+                "nfl_team": "NYG",
+                "points": 5.1
+              }
+            },
+            {
+              "slot": "DEF",
+              "you": {
+                "name": "Carolina Panthers",
+                "position": "DEF",
+                "nfl_team": "CAR",
+                "points": 15.15
+              },
+              "them": {
+                "name": "Los Angeles Chargers",
+                "position": "DEF",
+                "nfl_team": "LAC",
+                "points": 13.25
+              }
+            }
+          ]
+        }
+      },
+      {
+        "topic": "next_matchup",
+        "fact": "Next: Teez Nuts, 18-10",
+        "stats": [],
+        "rows": [
+          {
+            "label": "Lil Fridge",
+            "value": "21-7",
+            "note": null,
+            "roster_id": 3,
+            "you": true
+          },
+          {
+            "label": "Teez Nuts",
+            "value": "18-10",
+            "note": null,
+            "roster_id": 5,
+            "you": false
+          }
+        ],
+        "text": [
+          "The title game is Chili's Baby Back Gibbs, the 2 seed, against The Blue Tent, the 5 seed. Lil Fridge went 21-7 and still ends up playing Teez Nuts for 3rd place. Omarion Himpton and Nico Collinsizer meet in the toilet bowl final, where the lower score finishes last and pays $50. NFC Least at 7-21 and Unsolicited Dak Picks at 6-22 meet in the toilet bowl, a showdown of the awful below the cut. KC at LAC shapes up as a shootout, with Patrick Mahomes, Travis Kelce and Ladd McConkey all starting in it."
+        ],
+        "block": null
+      },
+      {
+        "topic": "power_rankings",
+        "fact": "1st at the end of the regular season",
+        "stats": [
+          {
+            "label": "Rank",
+            "value": "1st"
+          },
+          {
+            "label": "Record",
+            "value": "21-7"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Lil Fridge",
+            "value": "1st",
+            "note": "21-7",
+            "roster_id": 3,
+            "you": true
+          },
+          {
+            "label": "Teez Nuts",
+            "value": "2nd",
+            "note": "18-10",
+            "roster_id": 5,
+            "you": false
+          }
+        ],
+        "text": [
+          "The ranking ends with the regular season.",
+          "Lil Fridge holds 1st again and has now won 6 straight. The 1 seed sits at 21-7 with a first-round bye. Playoff spot clinched, and the scoring is trending up, not down."
+        ],
+        "block": {
+          "kind": "rank_movers",
+          "rows": [
+            {
+              "roster_id": 3,
+              "name": "Lil Fridge",
+              "rank": 1,
+              "move": 0,
+              "you": true
+            },
+            {
+              "roster_id": 5,
+              "name": "Teez Nuts",
+              "rank": 2,
+              "move": 3,
+              "you": false
+            },
+            {
+              "roster_id": 8,
+              "name": "💿 🐑",
+              "rank": 3,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 9,
+              "name": "Chili's Baby Back Gibbs",
+              "rank": 4,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 12,
+              "name": "Omarion Himpton",
+              "rank": 5,
+              "move": 3,
+              "you": false
+            },
+            {
+              "roster_id": 1,
+              "name": "The Blue Tent",
+              "rank": 6,
+              "move": -2,
+              "you": false
+            },
+            {
+              "roster_id": 2,
+              "name": "Bengals Buddies",
+              "rank": 7,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 6,
+              "name": "Bo Girds",
+              "rank": 8,
+              "move": -2,
+              "you": false
+            },
+            {
+              "roster_id": 4,
+              "name": "NFC Least",
+              "rank": 9,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 10,
+              "name": "Nico Collinsizer",
+              "rank": 10,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 7,
+              "name": "Immaculate Concepcion",
+              "rank": 11,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 11,
+              "name": "Unsolicited Dak Picks",
+              "rank": 12,
+              "move": 0,
+              "you": false
+            }
+          ]
+        }
+      },
+      {
+        "topic": "playoff_race",
+        "fact": "Week 17: game for 3rd place",
+        "stats": [
+          {
+            "label": "Seed",
+            "value": "1"
+          },
+          {
+            "label": "Bracket",
+            "value": "Winners bracket"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Lil Fridge",
+            "value": "Seed 1",
+            "note": null,
+            "roster_id": 3,
+            "you": true
+          },
+          {
+            "label": "Teez Nuts",
+            "value": "Seed 3",
+            "note": null,
+            "roster_id": 5,
+            "you": false
+          }
+        ],
+        "text": [
+          "Lil Fridge has the 1 seed in the winners bracket. It plays Teez Nuts in the game for 3rd place of week 17."
+        ],
+        "block": null
+      },
+      {
+        "topic": "your_season",
+        "fact": "21-7, 1st of 12",
+        "stats": [
+          {
+            "label": "Record",
+            "value": "21-7"
+          },
+          {
+            "label": "Standing",
+            "value": "1st of 12"
+          },
+          {
+            "label": "Points",
+            "value": "1615.02"
+          },
+          {
+            "label": "Roster grade",
+            "value": "B"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Jaxon Smith-Njigba",
+            "value": "289.76",
+            "note": "WR · 22.3 a game",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Christian McCaffrey",
+            "value": "257.2",
+            "note": "RB · 19.8 a game",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Travis Kelce",
+            "value": "142.7",
+            "note": "TE · 11 a game",
+            "roster_id": null,
+            "you": false
+          }
+        ],
+        "text": [
+          "Thin at RB and WR."
+        ],
+        "block": null
+      },
+      {
+        "topic": "leaders_trades",
+        "fact": "Jaxon Smith-Njigba, 2nd at WR",
+        "stats": [],
+        "rows": [],
+        "text": [
+          "- **QB** Josh Allen, 26.14, Teez Nuts\n- **RB** Samaje Perine, 30.1, Immaculate Concepcion\n- **WR** George Pickens, 26.3, Unsolicited Dak Picks\n- **TE** Isaiah Likely, 19.1, Chili's Baby Back Gibbs\n- **DEF** Cleveland Browns, 22.45, Omarion Himpton",
+          "Samaje Perine was the top running back in the league this week, putting up 30.1 for Immaculate Concepcion. Unsolicited Dak Picks got a full Dallas package, with Dak Prescott 2nd among quarterbacks and George Pickens first among all receivers at 26.3. Josh Allen still topped every started quarterback with 26.14 for Teez Nuts. Chili's Baby Back Gibbs got what the name promised from Jahmyr Gibbs, plus the top tight end in Isaiah Likely."
+        ],
+        "block": null
+      }
+    ],
+    "4": [
+      {
+        "topic": "week_recap",
+        "fact": "You scored 133.9, 1st of 12",
+        "stats": [
+          {
+            "label": "Your score",
+            "value": "133.9"
+          },
+          {
+            "label": "Place",
+            "value": "1st of 12"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Top Scorer",
+            "value": "30.1",
+            "note": "Samaje Perine · Immaculate Concepcion",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "MVB · Most Valuable Benchwarmer",
+            "value": "20.7",
+            "note": "Jacory Croskey-Merritt · Bengals Buddies",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Underperformer",
+            "value": "3.64",
+            "note": "Brock Purdy · The Blue Tent",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Overachiever",
+            "value": "22.45",
+            "note": "Cleveland Browns · Omarion Himpton",
+            "roster_id": null,
+            "you": false
+          }
+        ],
+        "text": [],
+        "block": {
+          "kind": "recap",
+          "score": 133.9,
+          "place": 1,
+          "teams": 12,
+          "opponent": "Nico Collinsizer",
+          "opponent_score": 78.24,
+          "strip": [
+            {
+              "roster_id": 4,
+              "name": "NFC Least",
+              "score": 133.9,
+              "you": true
+            },
+            {
+              "roster_id": 11,
+              "name": "Unsolicited Dak Picks",
+              "score": 133.18,
+              "you": false
+            },
+            {
+              "roster_id": 7,
+              "name": "Immaculate Concepcion",
+              "score": 122.44,
+              "you": false
+            },
+            {
+              "roster_id": 12,
+              "name": "Omarion Himpton",
+              "score": 118.89,
+              "you": false
+            },
+            {
+              "roster_id": 9,
+              "name": "Chili's Baby Back Gibbs",
+              "score": 106.95,
+              "you": false
+            },
+            {
+              "roster_id": 5,
+              "name": "Teez Nuts",
+              "score": 97.74,
+              "you": false
+            },
+            {
+              "roster_id": 6,
+              "name": "Bo Girds",
+              "score": 97.59,
+              "you": false
+            },
+            {
+              "roster_id": 1,
+              "name": "The Blue Tent",
+              "score": 96.25,
+              "you": false
+            },
+            {
+              "roster_id": 3,
+              "name": "Lil Fridge",
+              "score": 95.45,
+              "you": false
+            },
+            {
+              "roster_id": 2,
+              "name": "Bengals Buddies",
+              "score": 81.98,
+              "you": false
+            },
+            {
+              "roster_id": 10,
+              "name": "Nico Collinsizer",
+              "score": 78.24,
+              "you": false
+            },
+            {
+              "roster_id": 8,
+              "name": "💿 🐑",
+              "score": 73.9,
+              "you": false
+            }
+          ],
+          "median": null,
+          "top": {
+            "name": "Ashton Jeanty",
+            "position": "RB",
+            "points": 22.7,
+            "projection": 15.53
+          },
+          "sentence": "NFC Least came back from 35.54 down after Friday to post a season-high 133.9 and is safe, while Nico Collinsizer goes on toward last place."
+        }
+      },
+      {
+        "topic": "last_matchup",
+        "fact": "Won 133.9 to 78.24",
+        "stats": [],
+        "rows": [
+          {
+            "label": "NFC Least",
+            "value": "133.9",
+            "note": "Ashton Jeanty 22.7",
+            "roster_id": 4,
+            "you": true
+          },
+          {
+            "label": "Nico Collinsizer",
+            "value": "78.24",
+            "note": "Bo Nix 18.44",
+            "roster_id": 10,
+            "you": false
+          }
+        ],
+        "text": [
+          "NFC Least came back from 35.54 down after Friday to post a season-high 133.9 and is safe, while Nico Collinsizer goes on toward last place. Nico Collins gave his namesake 2.8, and the recent add New England Patriots defense, picked up off free agency, chipped in -1.9. Kyle Monangai was hurt late in this game and is now listed Out with a knee injury."
+        ],
+        "block": {
+          "kind": "matchup",
+          "final": true,
+          "you": {
+            "roster_id": 4,
+            "name": "NFC Least",
+            "score": 133.9
+          },
+          "them": {
+            "roster_id": 10,
+            "name": "Nico Collinsizer",
+            "score": 78.24
+          },
+          "odds": null,
+          "slots": [
+            {
+              "slot": "QB",
+              "you": {
+                "name": "Jared Goff",
+                "position": "QB",
+                "nfl_team": "DET",
+                "points": 12.0
+              },
+              "them": {
+                "name": "Bo Nix",
+                "position": "QB",
+                "nfl_team": "DEN",
+                "points": 18.44
+              }
+            },
+            {
+              "slot": "RB",
+              "you": {
+                "name": "Ashton Jeanty",
+                "position": "RB",
+                "nfl_team": "LV",
+                "points": 22.7
+              },
+              "them": {
+                "name": "Kyle Monangai",
+                "position": "RB",
+                "nfl_team": "CHI",
+                "points": 7.3
+              }
+            },
+            {
+              "slot": "RB",
+              "you": {
+                "name": "Audric Estime",
+                "position": "RB",
+                "nfl_team": "NO",
+                "points": 22.2
+              },
+              "them": {
+                "name": "Javonte Williams",
+                "position": "RB",
+                "nfl_team": "DAL",
+                "points": 5.4
+              }
+            },
+            {
+              "slot": "WR",
+              "you": {
+                "name": "Tetairoa McMillan",
+                "position": "WR",
+                "nfl_team": "CAR",
+                "points": 16.7
+              },
+              "them": {
+                "name": "Jahan Dotson",
+                "position": "WR",
+                "nfl_team": "ATL",
+                "points": 10.2
+              }
+            },
+            {
+              "slot": "WR",
+              "you": {
+                "name": "Jameson Williams",
+                "position": "WR",
+                "nfl_team": "DET",
+                "points": 13.0
+              },
+              "them": {
+                "name": "Nico Collins",
+                "position": "WR",
+                "nfl_team": "HOU",
+                "points": 2.8
+              }
+            },
+            {
+              "slot": "TE",
+              "you": {
+                "name": "Tyler Warren",
+                "position": "TE",
+                "nfl_team": "IND",
+                "points": 17.8
+              },
+              "them": {
+                "name": "Juwan Johnson",
+                "position": "TE",
+                "nfl_team": "NO",
+                "points": 10.7
+              }
+            },
+            {
+              "slot": "FLEX",
+              "you": {
+                "name": "Rashee Rice",
+                "position": "WR",
+                "nfl_team": "KC",
+                "points": 15.6
+              },
+              "them": {
+                "name": "Emanuel Wilson",
+                "position": "RB",
+                "nfl_team": "SEA",
+                "points": 12.9
+              }
+            },
+            {
+              "slot": "FLEX",
+              "you": {
+                "name": "DeVonta Smith",
+                "position": "WR",
+                "nfl_team": "PHI",
+                "points": 5.9
+              },
+              "them": {
+                "name": "Quentin Johnston",
+                "position": "WR",
+                "nfl_team": "LAC",
+                "points": 12.4
+              }
+            },
+            {
+              "slot": "DEF",
+              "you": {
+                "name": "Detroit Lions",
+                "position": "DEF",
+                "nfl_team": "DET",
+                "points": 8.0
+              },
+              "them": {
+                "name": "New England Patriots",
+                "position": "DEF",
+                "nfl_team": "NE",
+                "points": -1.9
+              }
+            }
+          ]
+        }
+      },
+      {
+        "topic": "next_matchup",
+        "fact": "Next: Unsolicited Dak Picks, 6-22",
+        "stats": [],
+        "rows": [
+          {
+            "label": "NFC Least",
+            "value": "7-21",
+            "note": null,
+            "roster_id": 4,
+            "you": true
+          },
+          {
+            "label": "Unsolicited Dak Picks",
+            "value": "6-22",
+            "note": null,
+            "roster_id": 11,
+            "you": false
+          }
+        ],
+        "text": [
+          "The title game is Chili's Baby Back Gibbs, the 2 seed, against The Blue Tent, the 5 seed. Lil Fridge went 21-7 and still ends up playing Teez Nuts for 3rd place. Omarion Himpton and Nico Collinsizer meet in the toilet bowl final, where the lower score finishes last and pays $50. NFC Least at 7-21 and Unsolicited Dak Picks at 6-22 meet in the toilet bowl, a showdown of the awful below the cut. KC at LAC shapes up as a shootout, with Patrick Mahomes, Travis Kelce and Ladd McConkey all starting in it."
+        ],
+        "block": null
+      },
+      {
+        "topic": "power_rankings",
+        "fact": "9th at the end of the regular season",
+        "stats": [
+          {
+            "label": "Rank",
+            "value": "9th"
+          },
+          {
+            "label": "Record",
+            "value": "7-21"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Bo Girds",
+            "value": "8th",
+            "note": "13-15",
+            "roster_id": 6,
+            "you": false
+          },
+          {
+            "label": "NFC Least",
+            "value": "9th",
+            "note": "7-21",
+            "roster_id": 4,
+            "you": true
+          },
+          {
+            "label": "Nico Collinsizer",
+            "value": "10th",
+            "note": "10-18",
+            "roster_id": 10,
+            "you": false
+          }
+        ],
+        "text": [
+          "The ranking ends with the regular season.",
+          "NFC Least holds 9th, a name that fits a 7-21 record. To be fair, they have averaged 104.19 lately, well up from the season mark."
+        ],
+        "block": {
+          "kind": "rank_movers",
+          "rows": [
+            {
+              "roster_id": 3,
+              "name": "Lil Fridge",
+              "rank": 1,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 5,
+              "name": "Teez Nuts",
+              "rank": 2,
+              "move": 3,
+              "you": false
+            },
+            {
+              "roster_id": 8,
+              "name": "💿 🐑",
+              "rank": 3,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 9,
+              "name": "Chili's Baby Back Gibbs",
+              "rank": 4,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 12,
+              "name": "Omarion Himpton",
+              "rank": 5,
+              "move": 3,
+              "you": false
+            },
+            {
+              "roster_id": 1,
+              "name": "The Blue Tent",
+              "rank": 6,
+              "move": -2,
+              "you": false
+            },
+            {
+              "roster_id": 2,
+              "name": "Bengals Buddies",
+              "rank": 7,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 6,
+              "name": "Bo Girds",
+              "rank": 8,
+              "move": -2,
+              "you": false
+            },
+            {
+              "roster_id": 4,
+              "name": "NFC Least",
+              "rank": 9,
+              "move": 0,
+              "you": true
+            },
+            {
+              "roster_id": 10,
+              "name": "Nico Collinsizer",
+              "rank": 10,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 7,
+              "name": "Immaculate Concepcion",
+              "rank": 11,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 11,
+              "name": "Unsolicited Dak Picks",
+              "rank": 12,
+              "move": 0,
+              "you": false
+            }
+          ]
+        }
+      },
+      {
+        "topic": "playoff_race",
+        "fact": "Week 17: game for 9th place",
+        "stats": [
+          {
+            "label": "Seed",
+            "value": "11"
+          },
+          {
+            "label": "Bracket",
+            "value": "Toilet bowl"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Unsolicited Dak Picks",
+            "value": "Seed 12",
+            "note": null,
+            "roster_id": 11,
+            "you": false
+          },
+          {
+            "label": "NFC Least",
+            "value": "Seed 11",
+            "note": null,
+            "roster_id": 4,
+            "you": true
+          }
+        ],
+        "text": [
+          "NFC Least has the 11 seed in the toilet bowl. It plays Unsolicited Dak Picks in the game for 9th place of week 17."
+        ],
+        "block": null
+      },
+      {
+        "topic": "your_season",
+        "fact": "7-21, 11th of 12",
+        "stats": [
+          {
+            "label": "Record",
+            "value": "7-21"
+          },
+          {
+            "label": "Standing",
+            "value": "11th of 12"
+          },
+          {
+            "label": "Points",
+            "value": "1313.69"
+          },
+          {
+            "label": "Roster grade",
+            "value": "D"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Jameson Williams",
+            "value": "147.4",
+            "note": "WR · 12.3 a game",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Kirk Cousins",
+            "value": "99.12",
+            "note": "QB · 19.8 a game",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Puka Nacua",
+            "value": "91.1",
+            "note": "WR · 15.2 a game",
+            "roster_id": null,
+            "you": false
+          }
+        ],
+        "text": [
+          "Soft at QB."
+        ],
+        "block": null
+      },
+      {
+        "topic": "leaders_trades",
+        "fact": "Ashton Jeanty, 2nd at RB",
+        "stats": [],
+        "rows": [],
+        "text": [
+          "- **QB** Josh Allen, 26.14, Teez Nuts\n- **RB** Samaje Perine, 30.1, Immaculate Concepcion\n- **WR** George Pickens, 26.3, Unsolicited Dak Picks\n- **TE** Isaiah Likely, 19.1, Chili's Baby Back Gibbs\n- **DEF** Cleveland Browns, 22.45, Omarion Himpton",
+          "Samaje Perine was the top running back in the league this week, putting up 30.1 for Immaculate Concepcion. Unsolicited Dak Picks got a full Dallas package, with Dak Prescott 2nd among quarterbacks and George Pickens first among all receivers at 26.3. Josh Allen still topped every started quarterback with 26.14 for Teez Nuts. Chili's Baby Back Gibbs got what the name promised from Jahmyr Gibbs, plus the top tight end in Isaiah Likely."
+        ],
+        "block": null
+      }
+    ],
+    "5": [
+      {
+        "topic": "week_recap",
+        "fact": "You scored 97.74, 6th of 12",
+        "stats": [
+          {
+            "label": "Your score",
+            "value": "97.74"
+          },
+          {
+            "label": "Place",
+            "value": "6th of 12"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Top Scorer",
+            "value": "30.1",
+            "note": "Samaje Perine · Immaculate Concepcion",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "MVB · Most Valuable Benchwarmer",
+            "value": "20.7",
+            "note": "Jacory Croskey-Merritt · Bengals Buddies",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Underperformer",
+            "value": "3.64",
+            "note": "Brock Purdy · The Blue Tent",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Overachiever",
+            "value": "22.45",
+            "note": "Cleveland Browns · Omarion Himpton",
+            "roster_id": null,
+            "you": false
+          }
+        ],
+        "text": [],
+        "block": {
+          "kind": "recap",
+          "score": 97.74,
+          "place": 6,
+          "teams": 12,
+          "opponent": "Chili's Baby Back Gibbs",
+          "opponent_score": 106.95,
+          "strip": [
+            {
+              "roster_id": 4,
+              "name": "NFC Least",
+              "score": 133.9,
+              "you": false
+            },
+            {
+              "roster_id": 11,
+              "name": "Unsolicited Dak Picks",
+              "score": 133.18,
+              "you": false
+            },
+            {
+              "roster_id": 7,
+              "name": "Immaculate Concepcion",
+              "score": 122.44,
+              "you": false
+            },
+            {
+              "roster_id": 12,
+              "name": "Omarion Himpton",
+              "score": 118.89,
+              "you": false
+            },
+            {
+              "roster_id": 9,
+              "name": "Chili's Baby Back Gibbs",
+              "score": 106.95,
+              "you": false
+            },
+            {
+              "roster_id": 5,
+              "name": "Teez Nuts",
+              "score": 97.74,
+              "you": true
+            },
+            {
+              "roster_id": 6,
+              "name": "Bo Girds",
+              "score": 97.59,
+              "you": false
+            },
+            {
+              "roster_id": 1,
+              "name": "The Blue Tent",
+              "score": 96.25,
+              "you": false
+            },
+            {
+              "roster_id": 3,
+              "name": "Lil Fridge",
+              "score": 95.45,
+              "you": false
+            },
+            {
+              "roster_id": 2,
+              "name": "Bengals Buddies",
+              "score": 81.98,
+              "you": false
+            },
+            {
+              "roster_id": 10,
+              "name": "Nico Collinsizer",
+              "score": 78.24,
+              "you": false
+            },
+            {
+              "roster_id": 8,
+              "name": "💿 🐑",
+              "score": 73.9,
+              "you": false
+            }
+          ],
+          "median": null,
+          "top": {
+            "name": "Josh Allen",
+            "position": "QB",
+            "points": 26.14,
+            "projection": 23.68
+          },
+          "sentence": "Teez Nuts led by 28.29 after Sunday night and still lost the semifinal, with Chili's Baby Back Gibbs taking the lead on Monday to reach the final."
+        }
+      },
+      {
+        "topic": "last_matchup",
+        "fact": "Lost 97.74 to 106.95",
+        "stats": [],
+        "rows": [
+          {
+            "label": "Chili's Baby Back Gibbs",
+            "value": "106.95",
+            "note": "Jahmyr Gibbs 22.4",
+            "roster_id": 9,
+            "you": false
+          },
+          {
+            "label": "Teez Nuts",
+            "value": "97.74",
+            "note": "Josh Allen 26.14",
+            "roster_id": 5,
+            "you": true
+          }
+        ],
+        "text": [
+          "Teez Nuts led by 28.29 after Sunday night and still lost the semifinal, with Chili's Baby Back Gibbs taking the lead on Monday to reach the final. Emeka Egbuka sat on the bench behind DK Metcalf all along, a swap that would have flipped the result. The winners got just 5.7 from recent add Elic Ayomanor, and DJ Moore on the losing side is now listed Questionable with a knee."
+        ],
+        "block": {
+          "kind": "matchup",
+          "final": true,
+          "you": {
+            "roster_id": 5,
+            "name": "Teez Nuts",
+            "score": 97.74
+          },
+          "them": {
+            "roster_id": 9,
+            "name": "Chili's Baby Back Gibbs",
+            "score": 106.95
+          },
+          "odds": null,
+          "slots": [
+            {
+              "slot": "QB",
+              "you": {
+                "name": "Josh Allen",
+                "position": "QB",
+                "nfl_team": "BUF",
+                "points": 26.14
+              },
+              "them": {
+                "name": "Cam Ward",
+                "position": "QB",
+                "nfl_team": "TEN",
+                "points": 7.5
+              }
+            },
+            {
+              "slot": "RB",
+              "you": {
+                "name": "Chuba Hubbard",
+                "position": "RB",
+                "nfl_team": "CAR",
+                "points": 16.7
+              },
+              "them": {
+                "name": "Jahmyr Gibbs",
+                "position": "RB",
+                "nfl_team": "DET",
+                "points": 22.4
+              }
+            },
+            {
+              "slot": "RB",
+              "you": {
+                "name": "Bhayshul Tuten",
+                "position": "RB",
+                "nfl_team": "JAX",
+                "points": 11.5
+              },
+              "them": {
+                "name": "D'Andre Swift",
+                "position": "RB",
+                "nfl_team": "CHI",
+                "points": 21.0
+              }
+            },
+            {
+              "slot": "WR",
+              "you": {
+                "name": "Ladd McConkey",
+                "position": "WR",
+                "nfl_team": "LAC",
+                "points": 7.7
+              },
+              "them": {
+                "name": "Justin Jefferson",
+                "position": "WR",
+                "nfl_team": "MIN",
+                "points": 8.9
+              }
+            },
+            {
+              "slot": "WR",
+              "you": {
+                "name": "Tee Higgins",
+                "position": "WR",
+                "nfl_team": "CIN",
+                "points": 6.8
+              },
+              "them": {
+                "name": "Elic Ayomanor",
+                "position": "WR",
+                "nfl_team": "TEN",
+                "points": 5.7
+              }
+            },
+            {
+              "slot": "TE",
+              "you": {
+                "name": "Sam LaPorta",
+                "position": "TE",
+                "nfl_team": "DET",
+                "points": 4.0
+              },
+              "them": {
+                "name": "Isaiah Likely",
+                "position": "TE",
+                "nfl_team": "NYG",
+                "points": 19.1
+              }
+            },
+            {
+              "slot": "FLEX",
+              "you": {
+                "name": "DJ Moore",
+                "position": "WR",
+                "nfl_team": "BUF",
+                "points": 12.5
+              },
+              "them": {
+                "name": "Keenan Allen",
+                "position": "WR",
+                "nfl_team": "SF",
+                "points": 11.4
+              }
+            },
+            {
+              "slot": "FLEX",
+              "you": {
+                "name": "DK Metcalf",
+                "position": "WR",
+                "nfl_team": "PIT",
+                "points": 6.7
+              },
+              "them": {
+                "name": "Jonah Coleman",
+                "position": "RB",
+                "nfl_team": "DEN",
+                "points": 6.7
+              }
+            },
+            {
+              "slot": "DEF",
+              "you": {
+                "name": "Seattle Seahawks",
+                "position": "DEF",
+                "nfl_team": "SEA",
+                "points": 5.7
+              },
+              "them": {
+                "name": "San Francisco 49ers",
+                "position": "DEF",
+                "nfl_team": "SF",
+                "points": 4.25
+              }
+            }
+          ]
+        }
+      },
+      {
+        "topic": "next_matchup",
+        "fact": "Next: Lil Fridge, 21-7",
+        "stats": [],
+        "rows": [
+          {
+            "label": "Teez Nuts",
+            "value": "18-10",
+            "note": null,
+            "roster_id": 5,
+            "you": true
+          },
+          {
+            "label": "Lil Fridge",
+            "value": "21-7",
+            "note": null,
+            "roster_id": 3,
+            "you": false
+          }
+        ],
+        "text": [
+          "The title game is Chili's Baby Back Gibbs, the 2 seed, against The Blue Tent, the 5 seed. Lil Fridge went 21-7 and still ends up playing Teez Nuts for 3rd place. Omarion Himpton and Nico Collinsizer meet in the toilet bowl final, where the lower score finishes last and pays $50. NFC Least at 7-21 and Unsolicited Dak Picks at 6-22 meet in the toilet bowl, a showdown of the awful below the cut. KC at LAC shapes up as a shootout, with Patrick Mahomes, Travis Kelce and Ladd McConkey all starting in it."
+        ],
+        "block": null
+      },
+      {
+        "topic": "power_rankings",
+        "fact": "2nd at the end of the regular season",
+        "stats": [
+          {
+            "label": "Rank",
+            "value": "2nd"
+          },
+          {
+            "label": "Record",
+            "value": "18-10"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Lil Fridge",
+            "value": "1st",
+            "note": "21-7",
+            "roster_id": 3,
+            "you": false
+          },
+          {
+            "label": "Teez Nuts",
+            "value": "2nd",
+            "note": "18-10",
+            "roster_id": 5,
+            "you": true
+          },
+          {
+            "label": "💿 🐑",
+            "value": "3rd",
+            "note": "18-10",
+            "roster_id": 8,
+            "you": false
+          }
+        ],
+        "text": [
+          "The ranking ends with the regular season.",
+          "Teez Nuts climbed to 2nd after a 37-point blowout. That makes 3 straight wins and a clinched playoff spot."
+        ],
+        "block": {
+          "kind": "rank_movers",
+          "rows": [
+            {
+              "roster_id": 3,
+              "name": "Lil Fridge",
+              "rank": 1,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 5,
+              "name": "Teez Nuts",
+              "rank": 2,
+              "move": 3,
+              "you": true
+            },
+            {
+              "roster_id": 8,
+              "name": "💿 🐑",
+              "rank": 3,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 9,
+              "name": "Chili's Baby Back Gibbs",
+              "rank": 4,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 12,
+              "name": "Omarion Himpton",
+              "rank": 5,
+              "move": 3,
+              "you": false
+            },
+            {
+              "roster_id": 1,
+              "name": "The Blue Tent",
+              "rank": 6,
+              "move": -2,
+              "you": false
+            },
+            {
+              "roster_id": 2,
+              "name": "Bengals Buddies",
+              "rank": 7,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 6,
+              "name": "Bo Girds",
+              "rank": 8,
+              "move": -2,
+              "you": false
+            },
+            {
+              "roster_id": 4,
+              "name": "NFC Least",
+              "rank": 9,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 10,
+              "name": "Nico Collinsizer",
+              "rank": 10,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 7,
+              "name": "Immaculate Concepcion",
+              "rank": 11,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 11,
+              "name": "Unsolicited Dak Picks",
+              "rank": 12,
+              "move": 0,
+              "you": false
+            }
+          ]
+        }
+      },
+      {
+        "topic": "playoff_race",
+        "fact": "Week 17: game for 3rd place",
+        "stats": [
+          {
+            "label": "Seed",
+            "value": "3"
+          },
+          {
+            "label": "Bracket",
+            "value": "Winners bracket"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Lil Fridge",
+            "value": "Seed 1",
+            "note": null,
+            "roster_id": 3,
+            "you": false
+          },
+          {
+            "label": "Teez Nuts",
+            "value": "Seed 3",
+            "note": null,
+            "roster_id": 5,
+            "you": true
+          }
+        ],
+        "text": [
+          "Teez Nuts has the 3 seed in the winners bracket. It plays Lil Fridge in the game for 3rd place of week 17."
+        ],
+        "block": null
+      },
+      {
+        "topic": "your_season",
+        "fact": "18-10, 3rd of 12",
+        "stats": [
+          {
+            "label": "Record",
+            "value": "18-10"
+          },
+          {
+            "label": "Standing",
+            "value": "3rd of 12"
+          },
+          {
+            "label": "Points",
+            "value": "1593.51"
+          },
+          {
+            "label": "Roster grade",
+            "value": "B"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Chuba Hubbard",
+            "value": "282",
+            "note": "RB · 21.7 a game",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "James Cook III",
+            "value": "178.3",
+            "note": "RB · 17.8 a game",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Javonte Williams",
+            "value": "145.6",
+            "note": "RB · 16.2 a game",
+            "roster_id": null,
+            "you": false
+          }
+        ],
+        "text": [
+          "Strong at QB and WR. Soft at RB."
+        ],
+        "block": null
+      },
+      {
+        "topic": "leaders_trades",
+        "fact": "Josh Allen, 1st at QB",
+        "stats": [],
+        "rows": [],
+        "text": [
+          "- **QB** Josh Allen, 26.14, Teez Nuts\n- **RB** Samaje Perine, 30.1, Immaculate Concepcion\n- **WR** George Pickens, 26.3, Unsolicited Dak Picks\n- **TE** Isaiah Likely, 19.1, Chili's Baby Back Gibbs\n- **DEF** Cleveland Browns, 22.45, Omarion Himpton",
+          "Samaje Perine was the top running back in the league this week, putting up 30.1 for Immaculate Concepcion. Unsolicited Dak Picks got a full Dallas package, with Dak Prescott 2nd among quarterbacks and George Pickens first among all receivers at 26.3. Josh Allen still topped every started quarterback with 26.14 for Teez Nuts. Chili's Baby Back Gibbs got what the name promised from Jahmyr Gibbs, plus the top tight end in Isaiah Likely."
+        ],
+        "block": null
+      }
+    ],
+    "6": [
+      {
+        "topic": "week_recap",
+        "fact": "You scored 97.59, 7th of 12",
+        "stats": [
+          {
+            "label": "Your score",
+            "value": "97.59"
+          },
+          {
+            "label": "Place",
+            "value": "7th of 12"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Top Scorer",
+            "value": "30.1",
+            "note": "Samaje Perine · Immaculate Concepcion",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "MVB · Most Valuable Benchwarmer",
+            "value": "20.7",
+            "note": "Jacory Croskey-Merritt · Bengals Buddies",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Underperformer",
+            "value": "3.64",
+            "note": "Brock Purdy · The Blue Tent",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Overachiever",
+            "value": "22.45",
+            "note": "Cleveland Browns · Omarion Himpton",
+            "roster_id": null,
+            "you": false
+          }
+        ],
+        "text": [],
+        "block": {
+          "kind": "recap",
+          "score": 97.59,
+          "place": 7,
+          "teams": 12,
+          "opponent": "Immaculate Concepcion",
+          "opponent_score": 122.44,
+          "strip": [
+            {
+              "roster_id": 4,
+              "name": "NFC Least",
+              "score": 133.9,
+              "you": false
+            },
+            {
+              "roster_id": 11,
+              "name": "Unsolicited Dak Picks",
+              "score": 133.18,
+              "you": false
+            },
+            {
+              "roster_id": 7,
+              "name": "Immaculate Concepcion",
+              "score": 122.44,
+              "you": false
+            },
+            {
+              "roster_id": 12,
+              "name": "Omarion Himpton",
+              "score": 118.89,
+              "you": false
+            },
+            {
+              "roster_id": 9,
+              "name": "Chili's Baby Back Gibbs",
+              "score": 106.95,
+              "you": false
+            },
+            {
+              "roster_id": 5,
+              "name": "Teez Nuts",
+              "score": 97.74,
+              "you": false
+            },
+            {
+              "roster_id": 6,
+              "name": "Bo Girds",
+              "score": 97.59,
+              "you": true
+            },
+            {
+              "roster_id": 1,
+              "name": "The Blue Tent",
+              "score": 96.25,
+              "you": false
+            },
+            {
+              "roster_id": 3,
+              "name": "Lil Fridge",
+              "score": 95.45,
+              "you": false
+            },
+            {
+              "roster_id": 2,
+              "name": "Bengals Buddies",
+              "score": 81.98,
+              "you": false
+            },
+            {
+              "roster_id": 10,
+              "name": "Nico Collinsizer",
+              "score": 78.24,
+              "you": false
+            },
+            {
+              "roster_id": 8,
+              "name": "💿 🐑",
+              "score": 73.9,
+              "you": false
+            }
+          ],
+          "median": null,
+          "top": {
+            "name": "Antonio Williams",
+            "position": "WR",
+            "points": 18.8,
+            "projection": 7.36
+          },
+          "sentence": "Bo Girds led by 39.45 after Friday, got 18.8 from the new pickup Antonio Williams, and still took the lower spot in this place game."
+        }
+      },
+      {
+        "topic": "last_matchup",
+        "fact": "Lost 97.59 to 122.44",
+        "stats": [],
+        "rows": [
+          {
+            "label": "Immaculate Concepcion",
+            "value": "122.44",
+            "note": "Samaje Perine 30.1",
+            "roster_id": 7,
+            "you": false
+          },
+          {
+            "label": "Bo Girds",
+            "value": "97.59",
+            "note": "Antonio Williams 18.8",
+            "roster_id": 6,
+            "you": true
+          }
+        ],
+        "text": [
+          "Bo Girds led by 39.45 after Friday, got 18.8 from the new pickup Antonio Williams, and still took the lower spot in this place game. Immaculate Concepcion got 5.9 from recent add Zachariah Branch and 12.9 from the waiver-add Saints defense. Samaje Perine outscored the margin on his own, and Parker Washington gave the other side almost nothing."
+        ],
+        "block": {
+          "kind": "matchup",
+          "final": true,
+          "you": {
+            "roster_id": 6,
+            "name": "Bo Girds",
+            "score": 97.59
+          },
+          "them": {
+            "roster_id": 7,
+            "name": "Immaculate Concepcion",
+            "score": 122.44
+          },
+          "odds": null,
+          "slots": [
+            {
+              "slot": "QB",
+              "you": {
+                "name": "Fernando Mendoza",
+                "position": "QB",
+                "nfl_team": "LV",
+                "points": 11.24
+              },
+              "them": {
+                "name": "Patrick Mahomes",
+                "position": "QB",
+                "nfl_team": "KC",
+                "points": 14.84
+              }
+            },
+            {
+              "slot": "RB",
+              "you": {
+                "name": "Kenneth Walker III",
+                "position": "RB",
+                "nfl_team": "KC",
+                "points": 15.6
+              },
+              "them": {
+                "name": "Sean Tucker",
+                "position": "RB",
+                "nfl_team": "TB",
+                "points": 20.4
+              }
+            },
+            {
+              "slot": "RB",
+              "you": {
+                "name": "Blake Corum",
+                "position": "RB",
+                "nfl_team": "LAR",
+                "points": 14.0
+              },
+              "them": {
+                "name": "Rhamondre Stevenson",
+                "position": "RB",
+                "nfl_team": "NE",
+                "points": 6.4
+              }
+            },
+            {
+              "slot": "WR",
+              "you": {
+                "name": "Matthew Golden",
+                "position": "WR",
+                "nfl_team": "GB",
+                "points": 14.5
+              },
+              "them": {
+                "name": "Zachariah Branch",
+                "position": "WR",
+                "nfl_team": "ATL",
+                "points": 5.9
+              }
+            },
+            {
+              "slot": "WR",
+              "you": {
+                "name": "Zay Flowers",
+                "position": "WR",
+                "nfl_team": "BAL",
+                "points": 8.4
+              },
+              "them": {
+                "name": "KC Concepcion Jr.",
+                "position": "WR",
+                "nfl_team": "CLE",
+                "points": 4.0
+              }
+            },
+            {
+              "slot": "TE",
+              "you": {
+                "name": "Trey McBride",
+                "position": "TE",
+                "nfl_team": "ARI",
+                "points": 3.2
+              },
+              "them": {
+                "name": "Harold Fannin Jr.",
+                "position": "TE",
+                "nfl_team": "CLE",
+                "points": 8.4
+              }
+            },
+            {
+              "slot": "FLEX",
+              "you": {
+                "name": "Antonio Williams",
+                "position": "WR",
+                "nfl_team": "WAS",
+                "points": 18.8
+              },
+              "them": {
+                "name": "Samaje Perine",
+                "position": "RB",
+                "nfl_team": "CIN",
+                "points": 30.1
+              }
+            },
+            {
+              "slot": "FLEX",
+              "you": {
+                "name": "Parker Washington",
+                "position": "WR",
+                "nfl_team": "JAX",
+                "points": 0.9
+              },
+              "them": {
+                "name": "Braelon Allen",
+                "position": "RB",
+                "nfl_team": "NYJ",
+                "points": 19.5
+              }
+            },
+            {
+              "slot": "DEF",
+              "you": {
+                "name": "Houston Texans",
+                "position": "DEF",
+                "nfl_team": "HOU",
+                "points": 10.95
+              },
+              "them": {
+                "name": "New Orleans Saints",
+                "position": "DEF",
+                "nfl_team": "NO",
+                "points": 12.9
+              }
+            }
+          ]
+        }
+      },
+      {
+        "topic": "next_matchup",
+        "fact": "No game in week 17",
+        "stats": [],
+        "rows": [],
+        "text": [
+          "Bo Girds has no game in week 17."
+        ],
+        "block": null
+      },
+      {
+        "topic": "power_rankings",
+        "fact": "8th at the end of the regular season",
+        "stats": [
+          {
+            "label": "Rank",
+            "value": "8th"
+          },
+          {
+            "label": "Record",
+            "value": "13-15"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Bengals Buddies",
+            "value": "7th",
+            "note": "17-11",
+            "roster_id": 2,
+            "you": false
+          },
+          {
+            "label": "Bo Girds",
+            "value": "8th",
+            "note": "13-15",
+            "roster_id": 6,
+            "you": true
+          },
+          {
+            "label": "NFC Least",
+            "value": "9th",
+            "note": "7-21",
+            "roster_id": 4,
+            "you": false
+          }
+        ],
+        "text": [
+          "The ranking ends with the regular season.",
+          "Bo Girds slipped to 8th after a 34-point loss to the league leader. At 13-15, they are out of the playoff race."
+        ],
+        "block": {
+          "kind": "rank_movers",
+          "rows": [
+            {
+              "roster_id": 3,
+              "name": "Lil Fridge",
+              "rank": 1,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 5,
+              "name": "Teez Nuts",
+              "rank": 2,
+              "move": 3,
+              "you": false
+            },
+            {
+              "roster_id": 8,
+              "name": "💿 🐑",
+              "rank": 3,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 9,
+              "name": "Chili's Baby Back Gibbs",
+              "rank": 4,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 12,
+              "name": "Omarion Himpton",
+              "rank": 5,
+              "move": 3,
+              "you": false
+            },
+            {
+              "roster_id": 1,
+              "name": "The Blue Tent",
+              "rank": 6,
+              "move": -2,
+              "you": false
+            },
+            {
+              "roster_id": 2,
+              "name": "Bengals Buddies",
+              "rank": 7,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 6,
+              "name": "Bo Girds",
+              "rank": 8,
+              "move": -2,
+              "you": true
+            },
+            {
+              "roster_id": 4,
+              "name": "NFC Least",
+              "rank": 9,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 10,
+              "name": "Nico Collinsizer",
+              "rank": 10,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 7,
+              "name": "Immaculate Concepcion",
+              "rank": 11,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 11,
+              "name": "Unsolicited Dak Picks",
+              "rank": 12,
+              "move": 0,
+              "you": false
+            }
+          ]
+        }
+      },
+      {
+        "topic": "playoff_race",
+        "fact": "Finished 8th",
+        "stats": [
+          {
+            "label": "Seed",
+            "value": "8"
+          },
+          {
+            "label": "Bracket",
+            "value": "Toilet bowl"
+          },
+          {
+            "label": "Final place",
+            "value": "8th"
+          }
+        ],
+        "rows": [],
+        "text": [
+          "Bo Girds has the 8 seed in the toilet bowl. It finished 8th."
+        ],
+        "block": null
+      },
+      {
+        "topic": "your_season",
+        "fact": "13-15, 8th of 12",
+        "stats": [
+          {
+            "label": "Record",
+            "value": "13-15"
+          },
+          {
+            "label": "Standing",
+            "value": "8th of 12"
+          },
+          {
+            "label": "Points",
+            "value": "1537.57"
+          },
+          {
+            "label": "Roster grade",
+            "value": "A"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Kenneth Walker III",
+            "value": "209.9",
+            "note": "RB · 21 a game",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Matthew Golden",
+            "value": "197.3",
+            "note": "WR · 15.2 a game",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Zay Flowers",
+            "value": "162.1",
+            "note": "WR · 13.5 a game",
+            "roster_id": null,
+            "you": false
+          }
+        ],
+        "text": [
+          "Strong at RB and TE."
+        ],
+        "block": null
+      },
+      {
+        "topic": "leaders_trades",
+        "fact": "0 trades this week",
+        "stats": [],
+        "rows": [],
+        "text": [
+          "- **QB** Josh Allen, 26.14, Teez Nuts\n- **RB** Samaje Perine, 30.1, Immaculate Concepcion\n- **WR** George Pickens, 26.3, Unsolicited Dak Picks\n- **TE** Isaiah Likely, 19.1, Chili's Baby Back Gibbs\n- **DEF** Cleveland Browns, 22.45, Omarion Himpton",
+          "Samaje Perine was the top running back in the league this week, putting up 30.1 for Immaculate Concepcion. Unsolicited Dak Picks got a full Dallas package, with Dak Prescott 2nd among quarterbacks and George Pickens first among all receivers at 26.3. Josh Allen still topped every started quarterback with 26.14 for Teez Nuts. Chili's Baby Back Gibbs got what the name promised from Jahmyr Gibbs, plus the top tight end in Isaiah Likely."
+        ],
+        "block": null
+      }
+    ],
+    "7": [
+      {
+        "topic": "week_recap",
+        "fact": "You scored 122.44, 3rd of 12",
+        "stats": [
+          {
+            "label": "Your score",
+            "value": "122.44"
+          },
+          {
+            "label": "Place",
+            "value": "3rd of 12"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Top Scorer",
+            "value": "30.1",
+            "note": "Samaje Perine · Immaculate Concepcion",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "MVB · Most Valuable Benchwarmer",
+            "value": "20.7",
+            "note": "Jacory Croskey-Merritt · Bengals Buddies",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Underperformer",
+            "value": "3.64",
+            "note": "Brock Purdy · The Blue Tent",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Overachiever",
+            "value": "22.45",
+            "note": "Cleveland Browns · Omarion Himpton",
+            "roster_id": null,
+            "you": false
+          }
+        ],
+        "text": [],
+        "block": {
+          "kind": "recap",
+          "score": 122.44,
+          "place": 3,
+          "teams": 12,
+          "opponent": "Bo Girds",
+          "opponent_score": 97.59,
+          "strip": [
+            {
+              "roster_id": 4,
+              "name": "NFC Least",
+              "score": 133.9,
+              "you": false
+            },
+            {
+              "roster_id": 11,
+              "name": "Unsolicited Dak Picks",
+              "score": 133.18,
+              "you": false
+            },
+            {
+              "roster_id": 7,
+              "name": "Immaculate Concepcion",
+              "score": 122.44,
+              "you": true
+            },
+            {
+              "roster_id": 12,
+              "name": "Omarion Himpton",
+              "score": 118.89,
+              "you": false
+            },
+            {
+              "roster_id": 9,
+              "name": "Chili's Baby Back Gibbs",
+              "score": 106.95,
+              "you": false
+            },
+            {
+              "roster_id": 5,
+              "name": "Teez Nuts",
+              "score": 97.74,
+              "you": false
+            },
+            {
+              "roster_id": 6,
+              "name": "Bo Girds",
+              "score": 97.59,
+              "you": false
+            },
+            {
+              "roster_id": 1,
+              "name": "The Blue Tent",
+              "score": 96.25,
+              "you": false
+            },
+            {
+              "roster_id": 3,
+              "name": "Lil Fridge",
+              "score": 95.45,
+              "you": false
+            },
+            {
+              "roster_id": 2,
+              "name": "Bengals Buddies",
+              "score": 81.98,
+              "you": false
+            },
+            {
+              "roster_id": 10,
+              "name": "Nico Collinsizer",
+              "score": 78.24,
+              "you": false
+            },
+            {
+              "roster_id": 8,
+              "name": "💿 🐑",
+              "score": 73.9,
+              "you": false
+            }
+          ],
+          "median": null,
+          "top": {
+            "name": "Samaje Perine",
+            "position": "RB",
+            "points": 30.1,
+            "projection": 15.39
+          },
+          "sentence": "Bo Girds led by 39.45 after Friday, got 18.8 from the new pickup Antonio Williams, and still took the lower spot in this place game."
+        }
+      },
+      {
+        "topic": "last_matchup",
+        "fact": "Won 122.44 to 97.59",
+        "stats": [],
+        "rows": [
+          {
+            "label": "Immaculate Concepcion",
+            "value": "122.44",
+            "note": "Samaje Perine 30.1",
+            "roster_id": 7,
+            "you": true
+          },
+          {
+            "label": "Bo Girds",
+            "value": "97.59",
+            "note": "Antonio Williams 18.8",
+            "roster_id": 6,
+            "you": false
+          }
+        ],
+        "text": [
+          "Bo Girds led by 39.45 after Friday, got 18.8 from the new pickup Antonio Williams, and still took the lower spot in this place game. Immaculate Concepcion got 5.9 from recent add Zachariah Branch and 12.9 from the waiver-add Saints defense. Samaje Perine outscored the margin on his own, and Parker Washington gave the other side almost nothing."
+        ],
+        "block": {
+          "kind": "matchup",
+          "final": true,
+          "you": {
+            "roster_id": 7,
+            "name": "Immaculate Concepcion",
+            "score": 122.44
+          },
+          "them": {
+            "roster_id": 6,
+            "name": "Bo Girds",
+            "score": 97.59
+          },
+          "odds": null,
+          "slots": [
+            {
+              "slot": "QB",
+              "you": {
+                "name": "Patrick Mahomes",
+                "position": "QB",
+                "nfl_team": "KC",
+                "points": 14.84
+              },
+              "them": {
+                "name": "Fernando Mendoza",
+                "position": "QB",
+                "nfl_team": "LV",
+                "points": 11.24
+              }
+            },
+            {
+              "slot": "RB",
+              "you": {
+                "name": "Sean Tucker",
+                "position": "RB",
+                "nfl_team": "TB",
+                "points": 20.4
+              },
+              "them": {
+                "name": "Kenneth Walker III",
+                "position": "RB",
+                "nfl_team": "KC",
+                "points": 15.6
+              }
+            },
+            {
+              "slot": "RB",
+              "you": {
+                "name": "Rhamondre Stevenson",
+                "position": "RB",
+                "nfl_team": "NE",
+                "points": 6.4
+              },
+              "them": {
+                "name": "Blake Corum",
+                "position": "RB",
+                "nfl_team": "LAR",
+                "points": 14.0
+              }
+            },
+            {
+              "slot": "WR",
+              "you": {
+                "name": "Zachariah Branch",
+                "position": "WR",
+                "nfl_team": "ATL",
+                "points": 5.9
+              },
+              "them": {
+                "name": "Matthew Golden",
+                "position": "WR",
+                "nfl_team": "GB",
+                "points": 14.5
+              }
+            },
+            {
+              "slot": "WR",
+              "you": {
+                "name": "KC Concepcion Jr.",
+                "position": "WR",
+                "nfl_team": "CLE",
+                "points": 4.0
+              },
+              "them": {
+                "name": "Zay Flowers",
+                "position": "WR",
+                "nfl_team": "BAL",
+                "points": 8.4
+              }
+            },
+            {
+              "slot": "TE",
+              "you": {
+                "name": "Harold Fannin Jr.",
+                "position": "TE",
+                "nfl_team": "CLE",
+                "points": 8.4
+              },
+              "them": {
+                "name": "Trey McBride",
+                "position": "TE",
+                "nfl_team": "ARI",
+                "points": 3.2
+              }
+            },
+            {
+              "slot": "FLEX",
+              "you": {
+                "name": "Samaje Perine",
+                "position": "RB",
+                "nfl_team": "CIN",
+                "points": 30.1
+              },
+              "them": {
+                "name": "Antonio Williams",
+                "position": "WR",
+                "nfl_team": "WAS",
+                "points": 18.8
+              }
+            },
+            {
+              "slot": "FLEX",
+              "you": {
+                "name": "Braelon Allen",
+                "position": "RB",
+                "nfl_team": "NYJ",
+                "points": 19.5
+              },
+              "them": {
+                "name": "Parker Washington",
+                "position": "WR",
+                "nfl_team": "JAX",
+                "points": 0.9
+              }
+            },
+            {
+              "slot": "DEF",
+              "you": {
+                "name": "New Orleans Saints",
+                "position": "DEF",
+                "nfl_team": "NO",
+                "points": 12.9
+              },
+              "them": {
+                "name": "Houston Texans",
+                "position": "DEF",
+                "nfl_team": "HOU",
+                "points": 10.95
+              }
+            }
+          ]
+        }
+      },
+      {
+        "topic": "next_matchup",
+        "fact": "No game in week 17",
+        "stats": [],
+        "rows": [],
+        "text": [
+          "Immaculate Concepcion has no game in week 17."
+        ],
+        "block": null
+      },
+      {
+        "topic": "power_rankings",
+        "fact": "11th at the end of the regular season",
+        "stats": [
+          {
+            "label": "Rank",
+            "value": "11th"
+          },
+          {
+            "label": "Record",
+            "value": "9-19"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Nico Collinsizer",
+            "value": "10th",
+            "note": "10-18",
+            "roster_id": 10,
+            "you": false
+          },
+          {
+            "label": "Immaculate Concepcion",
+            "value": "11th",
+            "note": "9-19",
+            "roster_id": 7,
+            "you": true
+          },
+          {
+            "label": "Unsolicited Dak Picks",
+            "value": "12th",
+            "note": "6-22",
+            "roster_id": 11,
+            "you": false
+          }
+        ],
+        "text": [
+          "The ranking ends with the regular season.",
+          "Immaculate Concepcion is parked at 11th and has lost 4 straight. No miracle here: 9-19 and out of the playoff race."
+        ],
+        "block": {
+          "kind": "rank_movers",
+          "rows": [
+            {
+              "roster_id": 3,
+              "name": "Lil Fridge",
+              "rank": 1,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 5,
+              "name": "Teez Nuts",
+              "rank": 2,
+              "move": 3,
+              "you": false
+            },
+            {
+              "roster_id": 8,
+              "name": "💿 🐑",
+              "rank": 3,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 9,
+              "name": "Chili's Baby Back Gibbs",
+              "rank": 4,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 12,
+              "name": "Omarion Himpton",
+              "rank": 5,
+              "move": 3,
+              "you": false
+            },
+            {
+              "roster_id": 1,
+              "name": "The Blue Tent",
+              "rank": 6,
+              "move": -2,
+              "you": false
+            },
+            {
+              "roster_id": 2,
+              "name": "Bengals Buddies",
+              "rank": 7,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 6,
+              "name": "Bo Girds",
+              "rank": 8,
+              "move": -2,
+              "you": false
+            },
+            {
+              "roster_id": 4,
+              "name": "NFC Least",
+              "rank": 9,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 10,
+              "name": "Nico Collinsizer",
+              "rank": 10,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 7,
+              "name": "Immaculate Concepcion",
+              "rank": 11,
+              "move": 0,
+              "you": true
+            },
+            {
+              "roster_id": 11,
+              "name": "Unsolicited Dak Picks",
+              "rank": 12,
+              "move": 0,
+              "you": false
+            }
+          ]
+        }
+      },
+      {
+        "topic": "playoff_race",
+        "fact": "Finished 7th",
+        "stats": [
+          {
+            "label": "Seed",
+            "value": "10"
+          },
+          {
+            "label": "Bracket",
+            "value": "Toilet bowl"
+          },
+          {
+            "label": "Final place",
+            "value": "7th"
+          }
+        ],
+        "rows": [],
+        "text": [
+          "Immaculate Concepcion has the 10 seed in the toilet bowl. It finished 7th."
+        ],
+        "block": null
+      },
+      {
+        "topic": "your_season",
+        "fact": "9-19, 10th of 12",
+        "stats": [
+          {
+            "label": "Record",
+            "value": "9-19"
+          },
+          {
+            "label": "Standing",
+            "value": "10th of 12"
+          },
+          {
+            "label": "Points",
+            "value": "1300.73"
+          },
+          {
+            "label": "Roster grade",
+            "value": "D"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Patrick Mahomes",
+            "value": "148.06",
+            "note": "QB · 18.5 a game",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Bijan Robinson",
+            "value": "116.5",
+            "note": "RB · 19.4 a game",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Rhamondre Stevenson",
+            "value": "106.5",
+            "note": "RB · 13.3 a game",
+            "roster_id": null,
+            "you": false
+          }
+        ],
+        "text": [
+          "Deep at TE. Soft at WR. Thin at RB."
+        ],
+        "block": null
+      },
+      {
+        "topic": "leaders_trades",
+        "fact": "Samaje Perine, 1st at RB",
+        "stats": [],
+        "rows": [],
+        "text": [
+          "- **QB** Josh Allen, 26.14, Teez Nuts\n- **RB** Samaje Perine, 30.1, Immaculate Concepcion\n- **WR** George Pickens, 26.3, Unsolicited Dak Picks\n- **TE** Isaiah Likely, 19.1, Chili's Baby Back Gibbs\n- **DEF** Cleveland Browns, 22.45, Omarion Himpton",
+          "Samaje Perine was the top running back in the league this week, putting up 30.1 for Immaculate Concepcion. Unsolicited Dak Picks got a full Dallas package, with Dak Prescott 2nd among quarterbacks and George Pickens first among all receivers at 26.3. Josh Allen still topped every started quarterback with 26.14 for Teez Nuts. Chili's Baby Back Gibbs got what the name promised from Jahmyr Gibbs, plus the top tight end in Isaiah Likely."
+        ],
+        "block": null
+      }
+    ],
+    "8": [
+      {
+        "topic": "week_recap",
+        "fact": "You scored 73.9, 12th of 12",
+        "stats": [
+          {
+            "label": "Your score",
+            "value": "73.9"
+          },
+          {
+            "label": "Place",
+            "value": "12th of 12"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Top Scorer",
+            "value": "30.1",
+            "note": "Samaje Perine · Immaculate Concepcion",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "MVB · Most Valuable Benchwarmer",
+            "value": "20.7",
+            "note": "Jacory Croskey-Merritt · Bengals Buddies",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Underperformer",
+            "value": "3.64",
+            "note": "Brock Purdy · The Blue Tent",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Overachiever",
+            "value": "22.45",
+            "note": "Cleveland Browns · Omarion Himpton",
+            "roster_id": null,
+            "you": false
+          }
+        ],
+        "text": [],
+        "block": {
+          "kind": "recap",
+          "score": 73.9,
+          "place": 12,
+          "teams": 12,
+          "opponent": "Bengals Buddies",
+          "opponent_score": 81.98,
+          "strip": [
+            {
+              "roster_id": 4,
+              "name": "NFC Least",
+              "score": 133.9,
+              "you": false
+            },
+            {
+              "roster_id": 11,
+              "name": "Unsolicited Dak Picks",
+              "score": 133.18,
+              "you": false
+            },
+            {
+              "roster_id": 7,
+              "name": "Immaculate Concepcion",
+              "score": 122.44,
+              "you": false
+            },
+            {
+              "roster_id": 12,
+              "name": "Omarion Himpton",
+              "score": 118.89,
+              "you": false
+            },
+            {
+              "roster_id": 9,
+              "name": "Chili's Baby Back Gibbs",
+              "score": 106.95,
+              "you": false
+            },
+            {
+              "roster_id": 5,
+              "name": "Teez Nuts",
+              "score": 97.74,
+              "you": false
+            },
+            {
+              "roster_id": 6,
+              "name": "Bo Girds",
+              "score": 97.59,
+              "you": false
+            },
+            {
+              "roster_id": 1,
+              "name": "The Blue Tent",
+              "score": 96.25,
+              "you": false
+            },
+            {
+              "roster_id": 3,
+              "name": "Lil Fridge",
+              "score": 95.45,
+              "you": false
+            },
+            {
+              "roster_id": 2,
+              "name": "Bengals Buddies",
+              "score": 81.98,
+              "you": false
+            },
+            {
+              "roster_id": 10,
+              "name": "Nico Collinsizer",
+              "score": 78.24,
+              "you": false
+            },
+            {
+              "roster_id": 8,
+              "name": "💿 🐑",
+              "score": 73.9,
+              "you": true
+            }
+          ],
+          "median": null,
+          "top": {
+            "name": "Jordan Love",
+            "position": "QB",
+            "points": 17.2,
+            "projection": 19.04
+          },
+          "sentence": "Bengals Buddies took 5th place even with the new pickup Rico Dowdle stuck at 3.6."
+        }
+      },
+      {
+        "topic": "last_matchup",
+        "fact": "Lost 73.9 to 81.98",
+        "stats": [],
+        "rows": [
+          {
+            "label": "Bengals Buddies",
+            "value": "81.98",
+            "note": "Joe Burrow 21.48",
+            "roster_id": 2,
+            "you": false
+          },
+          {
+            "label": "💿 🐑",
+            "value": "73.9",
+            "note": "Jordan Love 17.2",
+            "roster_id": 8,
+            "you": true
+          }
+        ],
+        "text": [
+          "Bengals Buddies took 5th place even with the new pickup Rico Dowdle stuck at 3.6. Jaylen Warren blew it for 💿 🐑 at 3.6, while Dalton Kincaid sat on the bench with 14.6 that would have flipped the result. CeeDee Lamb was hurt late in the Jaguars game and is now listed Questionable with a shoulder injury."
+        ],
+        "block": {
+          "kind": "matchup",
+          "final": true,
+          "you": {
+            "roster_id": 8,
+            "name": "💿 🐑",
+            "score": 73.9
+          },
+          "them": {
+            "roster_id": 2,
+            "name": "Bengals Buddies",
+            "score": 81.98
+          },
+          "odds": null,
+          "slots": [
+            {
+              "slot": "QB",
+              "you": {
+                "name": "Jordan Love",
+                "position": "QB",
+                "nfl_team": "GB",
+                "points": 17.2
+              },
+              "them": {
+                "name": "Joe Burrow",
+                "position": "QB",
+                "nfl_team": "CIN",
+                "points": 21.48
+              }
+            },
+            {
+              "slot": "RB",
+              "you": {
+                "name": "Jordan Mason",
+                "position": "RB",
+                "nfl_team": "MIN",
+                "points": 7.5
+              },
+              "them": {
+                "name": "Aaron Jones Sr.",
+                "position": "RB",
+                "nfl_team": "MIN",
+                "points": 11.0
+              }
+            },
+            {
+              "slot": "RB",
+              "you": {
+                "name": "Jaylen Warren",
+                "position": "RB",
+                "nfl_team": "PIT",
+                "points": 3.6
+              },
+              "them": {
+                "name": "Rico Dowdle",
+                "position": "RB",
+                "nfl_team": "PIT",
+                "points": 3.6
+              }
+            },
+            {
+              "slot": "WR",
+              "you": {
+                "name": "CeeDee Lamb",
+                "position": "WR",
+                "nfl_team": "DAL",
+                "points": 9.2
+              },
+              "them": {
+                "name": "Chris Olave",
+                "position": "WR",
+                "nfl_team": "NO",
+                "points": 15.4
+              }
+            },
+            {
+              "slot": "WR",
+              "you": {
+                "name": "Rome Odunze",
+                "position": "WR",
+                "nfl_team": "CHI",
+                "points": 8.6
+              },
+              "them": {
+                "name": "Ja'Marr Chase",
+                "position": "WR",
+                "nfl_team": "CIN",
+                "points": 11.5
+              }
+            },
+            {
+              "slot": "TE",
+              "you": {
+                "name": "T.J. Hockenson",
+                "position": "TE",
+                "nfl_team": "MIN",
+                "points": 6.4
+              },
+              "them": {
+                "name": "Colston Loveland",
+                "position": "TE",
+                "nfl_team": "CHI",
+                "points": 3.7
+              }
+            },
+            {
+              "slot": "FLEX",
+              "you": {
+                "name": "Harrison Wallace III",
+                "position": "WR",
+                "nfl_team": "ARI",
+                "points": 7.0
+              },
+              "them": {
+                "name": "Jordan Addison",
+                "position": "WR",
+                "nfl_team": "MIN",
+                "points": 4.7
+              }
+            },
+            {
+              "slot": "FLEX",
+              "you": {
+                "name": "Tyrone Tracy Jr.",
+                "position": "RB",
+                "nfl_team": "NYG",
+                "points": 4.8
+              },
+              "them": {
+                "name": "Tre Tucker",
+                "position": "WR",
+                "nfl_team": "LV",
+                "points": 1.3
+              }
+            },
+            {
+              "slot": "DEF",
+              "you": {
+                "name": "Tampa Bay Buccaneers",
+                "position": "DEF",
+                "nfl_team": "TB",
+                "points": 9.6
+              },
+              "them": {
+                "name": "Minnesota Vikings",
+                "position": "DEF",
+                "nfl_team": "MIN",
+                "points": 9.3
+              }
+            }
+          ]
+        }
+      },
+      {
+        "topic": "next_matchup",
+        "fact": "No game in week 17",
+        "stats": [],
+        "rows": [],
+        "text": [
+          "💿 🐑 has no game in week 17."
+        ],
+        "block": null
+      },
+      {
+        "topic": "power_rankings",
+        "fact": "3rd at the end of the regular season",
+        "stats": [
+          {
+            "label": "Rank",
+            "value": "3rd"
+          },
+          {
+            "label": "Record",
+            "value": "18-10"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Teez Nuts",
+            "value": "2nd",
+            "note": "18-10",
+            "roster_id": 5,
+            "you": false
+          },
+          {
+            "label": "💿 🐑",
+            "value": "3rd",
+            "note": "18-10",
+            "roster_id": 8,
+            "you": true
+          },
+          {
+            "label": "Chili's Baby Back Gibbs",
+            "value": "4th",
+            "note": "18-10",
+            "roster_id": 9,
+            "you": false
+          }
+        ],
+        "text": [
+          "The ranking ends with the regular season.",
+          "💿 🐑 slid to 3rd, on the wrong end of that 37-point beating. Still, the last 3 weeks average 130.37, way above their season mark. Playoff spot already locked."
+        ],
+        "block": {
+          "kind": "rank_movers",
+          "rows": [
+            {
+              "roster_id": 3,
+              "name": "Lil Fridge",
+              "rank": 1,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 5,
+              "name": "Teez Nuts",
+              "rank": 2,
+              "move": 3,
+              "you": false
+            },
+            {
+              "roster_id": 8,
+              "name": "💿 🐑",
+              "rank": 3,
+              "move": -1,
+              "you": true
+            },
+            {
+              "roster_id": 9,
+              "name": "Chili's Baby Back Gibbs",
+              "rank": 4,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 12,
+              "name": "Omarion Himpton",
+              "rank": 5,
+              "move": 3,
+              "you": false
+            },
+            {
+              "roster_id": 1,
+              "name": "The Blue Tent",
+              "rank": 6,
+              "move": -2,
+              "you": false
+            },
+            {
+              "roster_id": 2,
+              "name": "Bengals Buddies",
+              "rank": 7,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 6,
+              "name": "Bo Girds",
+              "rank": 8,
+              "move": -2,
+              "you": false
+            },
+            {
+              "roster_id": 4,
+              "name": "NFC Least",
+              "rank": 9,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 10,
+              "name": "Nico Collinsizer",
+              "rank": 10,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 7,
+              "name": "Immaculate Concepcion",
+              "rank": 11,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 11,
+              "name": "Unsolicited Dak Picks",
+              "rank": 12,
+              "move": 0,
+              "you": false
+            }
+          ]
+        }
+      },
+      {
+        "topic": "playoff_race",
+        "fact": "Finished 6th",
+        "stats": [
+          {
+            "label": "Seed",
+            "value": "4"
+          },
+          {
+            "label": "Bracket",
+            "value": "Winners bracket"
+          },
+          {
+            "label": "Final place",
+            "value": "6th"
+          }
+        ],
+        "rows": [],
+        "text": [
+          "💿 🐑 has the 4 seed in the winners bracket. It finished 6th."
+        ],
+        "block": null
+      },
+      {
+        "topic": "your_season",
+        "fact": "18-10, 4th of 12",
+        "stats": [
+          {
+            "label": "Record",
+            "value": "18-10"
+          },
+          {
+            "label": "Standing",
+            "value": "4th of 12"
+          },
+          {
+            "label": "Points",
+            "value": "1542.62"
+          },
+          {
+            "label": "Roster grade",
+            "value": "A"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Jordan Love",
+            "value": "174.36",
+            "note": "QB · 21.8 a game",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Jaylen Warren",
+            "value": "110.3",
+            "note": "RB · 12.3 a game",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Bijan Robinson",
+            "value": "110.1",
+            "note": "RB · 15.7 a game",
+            "roster_id": null,
+            "you": false
+          }
+        ],
+        "text": [
+          "Strong at WR. Deep at TE."
+        ],
+        "block": null
+      },
+      {
+        "topic": "leaders_trades",
+        "fact": "Jordan Love, 5th at QB",
+        "stats": [],
+        "rows": [],
+        "text": [
+          "- **QB** Josh Allen, 26.14, Teez Nuts\n- **RB** Samaje Perine, 30.1, Immaculate Concepcion\n- **WR** George Pickens, 26.3, Unsolicited Dak Picks\n- **TE** Isaiah Likely, 19.1, Chili's Baby Back Gibbs\n- **DEF** Cleveland Browns, 22.45, Omarion Himpton",
+          "Samaje Perine was the top running back in the league this week, putting up 30.1 for Immaculate Concepcion. Unsolicited Dak Picks got a full Dallas package, with Dak Prescott 2nd among quarterbacks and George Pickens first among all receivers at 26.3. Josh Allen still topped every started quarterback with 26.14 for Teez Nuts. Chili's Baby Back Gibbs got what the name promised from Jahmyr Gibbs, plus the top tight end in Isaiah Likely."
+        ],
+        "block": null
+      }
+    ],
+    "9": [
+      {
+        "topic": "week_recap",
+        "fact": "You scored 106.95, 5th of 12",
+        "stats": [
+          {
+            "label": "Your score",
+            "value": "106.95"
+          },
+          {
+            "label": "Place",
+            "value": "5th of 12"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Top Scorer",
+            "value": "30.1",
+            "note": "Samaje Perine · Immaculate Concepcion",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "MVB · Most Valuable Benchwarmer",
+            "value": "20.7",
+            "note": "Jacory Croskey-Merritt · Bengals Buddies",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Underperformer",
+            "value": "3.64",
+            "note": "Brock Purdy · The Blue Tent",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Overachiever",
+            "value": "22.45",
+            "note": "Cleveland Browns · Omarion Himpton",
+            "roster_id": null,
+            "you": false
+          }
+        ],
+        "text": [],
+        "block": {
+          "kind": "recap",
+          "score": 106.95,
+          "place": 5,
+          "teams": 12,
+          "opponent": "Teez Nuts",
+          "opponent_score": 97.74,
+          "strip": [
+            {
+              "roster_id": 4,
+              "name": "NFC Least",
+              "score": 133.9,
+              "you": false
+            },
+            {
+              "roster_id": 11,
+              "name": "Unsolicited Dak Picks",
+              "score": 133.18,
+              "you": false
+            },
+            {
+              "roster_id": 7,
+              "name": "Immaculate Concepcion",
+              "score": 122.44,
+              "you": false
+            },
+            {
+              "roster_id": 12,
+              "name": "Omarion Himpton",
+              "score": 118.89,
+              "you": false
+            },
+            {
+              "roster_id": 9,
+              "name": "Chili's Baby Back Gibbs",
+              "score": 106.95,
+              "you": true
+            },
+            {
+              "roster_id": 5,
+              "name": "Teez Nuts",
+              "score": 97.74,
+              "you": false
+            },
+            {
+              "roster_id": 6,
+              "name": "Bo Girds",
+              "score": 97.59,
+              "you": false
+            },
+            {
+              "roster_id": 1,
+              "name": "The Blue Tent",
+              "score": 96.25,
+              "you": false
+            },
+            {
+              "roster_id": 3,
+              "name": "Lil Fridge",
+              "score": 95.45,
+              "you": false
+            },
+            {
+              "roster_id": 2,
+              "name": "Bengals Buddies",
+              "score": 81.98,
+              "you": false
+            },
+            {
+              "roster_id": 10,
+              "name": "Nico Collinsizer",
+              "score": 78.24,
+              "you": false
+            },
+            {
+              "roster_id": 8,
+              "name": "💿 🐑",
+              "score": 73.9,
+              "you": false
+            }
+          ],
+          "median": null,
+          "top": {
+            "name": "Jahmyr Gibbs",
+            "position": "RB",
+            "points": 22.4,
+            "projection": 25.14
+          },
+          "sentence": "Teez Nuts led by 28.29 after Sunday night and still lost the semifinal, with Chili's Baby Back Gibbs taking the lead on Monday to reach the final."
+        }
+      },
+      {
+        "topic": "last_matchup",
+        "fact": "Won 106.95 to 97.74",
+        "stats": [],
+        "rows": [
+          {
+            "label": "Chili's Baby Back Gibbs",
+            "value": "106.95",
+            "note": "Jahmyr Gibbs 22.4",
+            "roster_id": 9,
+            "you": true
+          },
+          {
+            "label": "Teez Nuts",
+            "value": "97.74",
+            "note": "Josh Allen 26.14",
+            "roster_id": 5,
+            "you": false
+          }
+        ],
+        "text": [
+          "Teez Nuts led by 28.29 after Sunday night and still lost the semifinal, with Chili's Baby Back Gibbs taking the lead on Monday to reach the final. Emeka Egbuka sat on the bench behind DK Metcalf all along, a swap that would have flipped the result. The winners got just 5.7 from recent add Elic Ayomanor, and DJ Moore on the losing side is now listed Questionable with a knee."
+        ],
+        "block": {
+          "kind": "matchup",
+          "final": true,
+          "you": {
+            "roster_id": 9,
+            "name": "Chili's Baby Back Gibbs",
+            "score": 106.95
+          },
+          "them": {
+            "roster_id": 5,
+            "name": "Teez Nuts",
+            "score": 97.74
+          },
+          "odds": null,
+          "slots": [
+            {
+              "slot": "QB",
+              "you": {
+                "name": "Cam Ward",
+                "position": "QB",
+                "nfl_team": "TEN",
+                "points": 7.5
+              },
+              "them": {
+                "name": "Josh Allen",
+                "position": "QB",
+                "nfl_team": "BUF",
+                "points": 26.14
+              }
+            },
+            {
+              "slot": "RB",
+              "you": {
+                "name": "Jahmyr Gibbs",
+                "position": "RB",
+                "nfl_team": "DET",
+                "points": 22.4
+              },
+              "them": {
+                "name": "Chuba Hubbard",
+                "position": "RB",
+                "nfl_team": "CAR",
+                "points": 16.7
+              }
+            },
+            {
+              "slot": "RB",
+              "you": {
+                "name": "D'Andre Swift",
+                "position": "RB",
+                "nfl_team": "CHI",
+                "points": 21.0
+              },
+              "them": {
+                "name": "Bhayshul Tuten",
+                "position": "RB",
+                "nfl_team": "JAX",
+                "points": 11.5
+              }
+            },
+            {
+              "slot": "WR",
+              "you": {
+                "name": "Justin Jefferson",
+                "position": "WR",
+                "nfl_team": "MIN",
+                "points": 8.9
+              },
+              "them": {
+                "name": "Ladd McConkey",
+                "position": "WR",
+                "nfl_team": "LAC",
+                "points": 7.7
+              }
+            },
+            {
+              "slot": "WR",
+              "you": {
+                "name": "Elic Ayomanor",
+                "position": "WR",
+                "nfl_team": "TEN",
+                "points": 5.7
+              },
+              "them": {
+                "name": "Tee Higgins",
+                "position": "WR",
+                "nfl_team": "CIN",
+                "points": 6.8
+              }
+            },
+            {
+              "slot": "TE",
+              "you": {
+                "name": "Isaiah Likely",
+                "position": "TE",
+                "nfl_team": "NYG",
+                "points": 19.1
+              },
+              "them": {
+                "name": "Sam LaPorta",
+                "position": "TE",
+                "nfl_team": "DET",
+                "points": 4.0
+              }
+            },
+            {
+              "slot": "FLEX",
+              "you": {
+                "name": "Keenan Allen",
+                "position": "WR",
+                "nfl_team": "SF",
+                "points": 11.4
+              },
+              "them": {
+                "name": "DJ Moore",
+                "position": "WR",
+                "nfl_team": "BUF",
+                "points": 12.5
+              }
+            },
+            {
+              "slot": "FLEX",
+              "you": {
+                "name": "Jonah Coleman",
+                "position": "RB",
+                "nfl_team": "DEN",
+                "points": 6.7
+              },
+              "them": {
+                "name": "DK Metcalf",
+                "position": "WR",
+                "nfl_team": "PIT",
+                "points": 6.7
+              }
+            },
+            {
+              "slot": "DEF",
+              "you": {
+                "name": "San Francisco 49ers",
+                "position": "DEF",
+                "nfl_team": "SF",
+                "points": 4.25
+              },
+              "them": {
+                "name": "Seattle Seahawks",
+                "position": "DEF",
+                "nfl_team": "SEA",
+                "points": 5.7
+              }
+            }
+          ]
+        }
+      },
+      {
+        "topic": "next_matchup",
+        "fact": "Next: The Blue Tent, 17-11",
+        "stats": [],
+        "rows": [
+          {
+            "label": "Chili's Baby Back Gibbs",
+            "value": "18-10",
+            "note": null,
+            "roster_id": 9,
+            "you": true
+          },
+          {
+            "label": "The Blue Tent",
+            "value": "17-11",
+            "note": null,
+            "roster_id": 1,
+            "you": false
+          }
+        ],
+        "text": [
+          "The title game is Chili's Baby Back Gibbs, the 2 seed, against The Blue Tent, the 5 seed. Lil Fridge went 21-7 and still ends up playing Teez Nuts for 3rd place. Omarion Himpton and Nico Collinsizer meet in the toilet bowl final, where the lower score finishes last and pays $50. NFC Least at 7-21 and Unsolicited Dak Picks at 6-22 meet in the toilet bowl, a showdown of the awful below the cut. KC at LAC shapes up as a shootout, with Patrick Mahomes, Travis Kelce and Ladd McConkey all starting in it."
+        ],
+        "block": null
+      },
+      {
+        "topic": "power_rankings",
+        "fact": "4th at the end of the regular season",
+        "stats": [
+          {
+            "label": "Rank",
+            "value": "4th"
+          },
+          {
+            "label": "Record",
+            "value": "18-10"
+          }
+        ],
+        "rows": [
+          {
+            "label": "💿 🐑",
+            "value": "3rd",
+            "note": "18-10",
+            "roster_id": 8,
+            "you": false
+          },
+          {
+            "label": "Chili's Baby Back Gibbs",
+            "value": "4th",
+            "note": "18-10",
+            "roster_id": 9,
+            "you": true
+          },
+          {
+            "label": "Omarion Himpton",
+            "value": "5th",
+            "note": "14-14",
+            "roster_id": 12,
+            "you": false
+          }
+        ],
+        "text": [
+          "The ranking ends with the regular season.",
+          "Chili's Baby Back Gibbs dropped to 4th despite a narrow win over the 9th-place team. Odd spot for the 2 seed, holder of a first-round bye and the top scoring rank."
+        ],
+        "block": {
+          "kind": "rank_movers",
+          "rows": [
+            {
+              "roster_id": 3,
+              "name": "Lil Fridge",
+              "rank": 1,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 5,
+              "name": "Teez Nuts",
+              "rank": 2,
+              "move": 3,
+              "you": false
+            },
+            {
+              "roster_id": 8,
+              "name": "💿 🐑",
+              "rank": 3,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 9,
+              "name": "Chili's Baby Back Gibbs",
+              "rank": 4,
+              "move": -1,
+              "you": true
+            },
+            {
+              "roster_id": 12,
+              "name": "Omarion Himpton",
+              "rank": 5,
+              "move": 3,
+              "you": false
+            },
+            {
+              "roster_id": 1,
+              "name": "The Blue Tent",
+              "rank": 6,
+              "move": -2,
+              "you": false
+            },
+            {
+              "roster_id": 2,
+              "name": "Bengals Buddies",
+              "rank": 7,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 6,
+              "name": "Bo Girds",
+              "rank": 8,
+              "move": -2,
+              "you": false
+            },
+            {
+              "roster_id": 4,
+              "name": "NFC Least",
+              "rank": 9,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 10,
+              "name": "Nico Collinsizer",
+              "rank": 10,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 7,
+              "name": "Immaculate Concepcion",
+              "rank": 11,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 11,
+              "name": "Unsolicited Dak Picks",
+              "rank": 12,
+              "move": 0,
+              "you": false
+            }
+          ]
+        }
+      },
+      {
+        "topic": "playoff_race",
+        "fact": "Week 17: final",
+        "stats": [
+          {
+            "label": "Seed",
+            "value": "2"
+          },
+          {
+            "label": "Bracket",
+            "value": "Winners bracket"
+          }
+        ],
+        "rows": [
+          {
+            "label": "The Blue Tent",
+            "value": "Seed 5",
+            "note": null,
+            "roster_id": 1,
+            "you": false
+          },
+          {
+            "label": "Chili's Baby Back Gibbs",
+            "value": "Seed 2",
+            "note": null,
+            "roster_id": 9,
+            "you": true
+          }
+        ],
+        "text": [
+          "Chili's Baby Back Gibbs has the 2 seed in the winners bracket. It plays The Blue Tent in the final of week 17."
+        ],
+        "block": null
+      },
+      {
+        "topic": "your_season",
+        "fact": "18-10, 2nd of 12",
+        "stats": [
+          {
+            "label": "Record",
+            "value": "18-10"
+          },
+          {
+            "label": "Standing",
+            "value": "2nd of 12"
+          },
+          {
+            "label": "Points",
+            "value": "1635.94"
+          },
+          {
+            "label": "Roster grade",
+            "value": "B"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Jahmyr Gibbs",
+            "value": "325.4",
+            "note": "RB · 27.1 a game",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "D'Andre Swift",
+            "value": "181.9",
+            "note": "RB · 15.2 a game",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Isaiah Likely",
+            "value": "165.8",
+            "note": "TE · 12.8 a game",
+            "roster_id": null,
+            "you": false
+          }
+        ],
+        "text": [
+          "Soft at QB and WR. Thin at RB."
+        ],
+        "block": null
+      },
+      {
+        "topic": "leaders_trades",
+        "fact": "Isaiah Likely, 1st at TE",
+        "stats": [],
+        "rows": [],
+        "text": [
+          "- **QB** Josh Allen, 26.14, Teez Nuts\n- **RB** Samaje Perine, 30.1, Immaculate Concepcion\n- **WR** George Pickens, 26.3, Unsolicited Dak Picks\n- **TE** Isaiah Likely, 19.1, Chili's Baby Back Gibbs\n- **DEF** Cleveland Browns, 22.45, Omarion Himpton",
+          "Samaje Perine was the top running back in the league this week, putting up 30.1 for Immaculate Concepcion. Unsolicited Dak Picks got a full Dallas package, with Dak Prescott 2nd among quarterbacks and George Pickens first among all receivers at 26.3. Josh Allen still topped every started quarterback with 26.14 for Teez Nuts. Chili's Baby Back Gibbs got what the name promised from Jahmyr Gibbs, plus the top tight end in Isaiah Likely."
+        ],
+        "block": null
+      }
+    ],
+    "10": [
+      {
+        "topic": "week_recap",
+        "fact": "You scored 78.24, 11th of 12",
+        "stats": [
+          {
+            "label": "Your score",
+            "value": "78.24"
+          },
+          {
+            "label": "Place",
+            "value": "11th of 12"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Top Scorer",
+            "value": "30.1",
+            "note": "Samaje Perine · Immaculate Concepcion",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "MVB · Most Valuable Benchwarmer",
+            "value": "20.7",
+            "note": "Jacory Croskey-Merritt · Bengals Buddies",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Underperformer",
+            "value": "3.64",
+            "note": "Brock Purdy · The Blue Tent",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Overachiever",
+            "value": "22.45",
+            "note": "Cleveland Browns · Omarion Himpton",
+            "roster_id": null,
+            "you": false
+          }
+        ],
+        "text": [],
+        "block": {
+          "kind": "recap",
+          "score": 78.24,
+          "place": 11,
+          "teams": 12,
+          "opponent": "NFC Least",
+          "opponent_score": 133.9,
+          "strip": [
+            {
+              "roster_id": 4,
+              "name": "NFC Least",
+              "score": 133.9,
+              "you": false
+            },
+            {
+              "roster_id": 11,
+              "name": "Unsolicited Dak Picks",
+              "score": 133.18,
+              "you": false
+            },
+            {
+              "roster_id": 7,
+              "name": "Immaculate Concepcion",
+              "score": 122.44,
+              "you": false
+            },
+            {
+              "roster_id": 12,
+              "name": "Omarion Himpton",
+              "score": 118.89,
+              "you": false
+            },
+            {
+              "roster_id": 9,
+              "name": "Chili's Baby Back Gibbs",
+              "score": 106.95,
+              "you": false
+            },
+            {
+              "roster_id": 5,
+              "name": "Teez Nuts",
+              "score": 97.74,
+              "you": false
+            },
+            {
+              "roster_id": 6,
+              "name": "Bo Girds",
+              "score": 97.59,
+              "you": false
+            },
+            {
+              "roster_id": 1,
+              "name": "The Blue Tent",
+              "score": 96.25,
+              "you": false
+            },
+            {
+              "roster_id": 3,
+              "name": "Lil Fridge",
+              "score": 95.45,
+              "you": false
+            },
+            {
+              "roster_id": 2,
+              "name": "Bengals Buddies",
+              "score": 81.98,
+              "you": false
+            },
+            {
+              "roster_id": 10,
+              "name": "Nico Collinsizer",
+              "score": 78.24,
+              "you": true
+            },
+            {
+              "roster_id": 8,
+              "name": "💿 🐑",
+              "score": 73.9,
+              "you": false
+            }
+          ],
+          "median": null,
+          "top": {
+            "name": "Bo Nix",
+            "position": "QB",
+            "points": 18.44,
+            "projection": 16.35
+          },
+          "sentence": "NFC Least came back from 35.54 down after Friday to post a season-high 133.9 and is safe, while Nico Collinsizer goes on toward last place."
+        }
+      },
+      {
+        "topic": "last_matchup",
+        "fact": "Lost 78.24 to 133.9",
+        "stats": [],
+        "rows": [
+          {
+            "label": "NFC Least",
+            "value": "133.9",
+            "note": "Ashton Jeanty 22.7",
+            "roster_id": 4,
+            "you": false
+          },
+          {
+            "label": "Nico Collinsizer",
+            "value": "78.24",
+            "note": "Bo Nix 18.44",
+            "roster_id": 10,
+            "you": true
+          }
+        ],
+        "text": [
+          "NFC Least came back from 35.54 down after Friday to post a season-high 133.9 and is safe, while Nico Collinsizer goes on toward last place. Nico Collins gave his namesake 2.8, and the recent add New England Patriots defense, picked up off free agency, chipped in -1.9. Kyle Monangai was hurt late in this game and is now listed Out with a knee injury."
+        ],
+        "block": {
+          "kind": "matchup",
+          "final": true,
+          "you": {
+            "roster_id": 10,
+            "name": "Nico Collinsizer",
+            "score": 78.24
+          },
+          "them": {
+            "roster_id": 4,
+            "name": "NFC Least",
+            "score": 133.9
+          },
+          "odds": null,
+          "slots": [
+            {
+              "slot": "QB",
+              "you": {
+                "name": "Bo Nix",
+                "position": "QB",
+                "nfl_team": "DEN",
+                "points": 18.44
+              },
+              "them": {
+                "name": "Jared Goff",
+                "position": "QB",
+                "nfl_team": "DET",
+                "points": 12.0
+              }
+            },
+            {
+              "slot": "RB",
+              "you": {
+                "name": "Kyle Monangai",
+                "position": "RB",
+                "nfl_team": "CHI",
+                "points": 7.3
+              },
+              "them": {
+                "name": "Ashton Jeanty",
+                "position": "RB",
+                "nfl_team": "LV",
+                "points": 22.7
+              }
+            },
+            {
+              "slot": "RB",
+              "you": {
+                "name": "Javonte Williams",
+                "position": "RB",
+                "nfl_team": "DAL",
+                "points": 5.4
+              },
+              "them": {
+                "name": "Audric Estime",
+                "position": "RB",
+                "nfl_team": "NO",
+                "points": 22.2
+              }
+            },
+            {
+              "slot": "WR",
+              "you": {
+                "name": "Jahan Dotson",
+                "position": "WR",
+                "nfl_team": "ATL",
+                "points": 10.2
+              },
+              "them": {
+                "name": "Tetairoa McMillan",
+                "position": "WR",
+                "nfl_team": "CAR",
+                "points": 16.7
+              }
+            },
+            {
+              "slot": "WR",
+              "you": {
+                "name": "Nico Collins",
+                "position": "WR",
+                "nfl_team": "HOU",
+                "points": 2.8
+              },
+              "them": {
+                "name": "Jameson Williams",
+                "position": "WR",
+                "nfl_team": "DET",
+                "points": 13.0
+              }
+            },
+            {
+              "slot": "TE",
+              "you": {
+                "name": "Juwan Johnson",
+                "position": "TE",
+                "nfl_team": "NO",
+                "points": 10.7
+              },
+              "them": {
+                "name": "Tyler Warren",
+                "position": "TE",
+                "nfl_team": "IND",
+                "points": 17.8
+              }
+            },
+            {
+              "slot": "FLEX",
+              "you": {
+                "name": "Emanuel Wilson",
+                "position": "RB",
+                "nfl_team": "SEA",
+                "points": 12.9
+              },
+              "them": {
+                "name": "Rashee Rice",
+                "position": "WR",
+                "nfl_team": "KC",
+                "points": 15.6
+              }
+            },
+            {
+              "slot": "FLEX",
+              "you": {
+                "name": "Quentin Johnston",
+                "position": "WR",
+                "nfl_team": "LAC",
+                "points": 12.4
+              },
+              "them": {
+                "name": "DeVonta Smith",
+                "position": "WR",
+                "nfl_team": "PHI",
+                "points": 5.9
+              }
+            },
+            {
+              "slot": "DEF",
+              "you": {
+                "name": "New England Patriots",
+                "position": "DEF",
+                "nfl_team": "NE",
+                "points": -1.9
+              },
+              "them": {
+                "name": "Detroit Lions",
+                "position": "DEF",
+                "nfl_team": "DET",
+                "points": 8.0
+              }
+            }
+          ]
+        }
+      },
+      {
+        "topic": "next_matchup",
+        "fact": "Next: Omarion Himpton, 14-14",
+        "stats": [],
+        "rows": [
+          {
+            "label": "Nico Collinsizer",
+            "value": "10-18",
+            "note": null,
+            "roster_id": 10,
+            "you": true
+          },
+          {
+            "label": "Omarion Himpton",
+            "value": "14-14",
+            "note": null,
+            "roster_id": 12,
+            "you": false
+          }
+        ],
+        "text": [
+          "The title game is Chili's Baby Back Gibbs, the 2 seed, against The Blue Tent, the 5 seed. Lil Fridge went 21-7 and still ends up playing Teez Nuts for 3rd place. Omarion Himpton and Nico Collinsizer meet in the toilet bowl final, where the lower score finishes last and pays $50. NFC Least at 7-21 and Unsolicited Dak Picks at 6-22 meet in the toilet bowl, a showdown of the awful below the cut. KC at LAC shapes up as a shootout, with Patrick Mahomes, Travis Kelce and Ladd McConkey all starting in it."
+        ],
+        "block": null
+      },
+      {
+        "topic": "power_rankings",
+        "fact": "10th at the end of the regular season",
+        "stats": [
+          {
+            "label": "Rank",
+            "value": "10th"
+          },
+          {
+            "label": "Record",
+            "value": "10-18"
+          }
+        ],
+        "rows": [
+          {
+            "label": "NFC Least",
+            "value": "9th",
+            "note": "7-21",
+            "roster_id": 4,
+            "you": false
+          },
+          {
+            "label": "Nico Collinsizer",
+            "value": "10th",
+            "note": "10-18",
+            "roster_id": 10,
+            "you": true
+          },
+          {
+            "label": "Immaculate Concepcion",
+            "value": "11th",
+            "note": "9-19",
+            "roster_id": 7,
+            "you": false
+          }
+        ],
+        "text": [
+          "The ranking ends with the regular season.",
+          "Nico Collinsizer stays 10th and has lost 3 straight. They have managed 83.92 a week across that skid."
+        ],
+        "block": {
+          "kind": "rank_movers",
+          "rows": [
+            {
+              "roster_id": 3,
+              "name": "Lil Fridge",
+              "rank": 1,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 5,
+              "name": "Teez Nuts",
+              "rank": 2,
+              "move": 3,
+              "you": false
+            },
+            {
+              "roster_id": 8,
+              "name": "💿 🐑",
+              "rank": 3,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 9,
+              "name": "Chili's Baby Back Gibbs",
+              "rank": 4,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 12,
+              "name": "Omarion Himpton",
+              "rank": 5,
+              "move": 3,
+              "you": false
+            },
+            {
+              "roster_id": 1,
+              "name": "The Blue Tent",
+              "rank": 6,
+              "move": -2,
+              "you": false
+            },
+            {
+              "roster_id": 2,
+              "name": "Bengals Buddies",
+              "rank": 7,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 6,
+              "name": "Bo Girds",
+              "rank": 8,
+              "move": -2,
+              "you": false
+            },
+            {
+              "roster_id": 4,
+              "name": "NFC Least",
+              "rank": 9,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 10,
+              "name": "Nico Collinsizer",
+              "rank": 10,
+              "move": 0,
+              "you": true
+            },
+            {
+              "roster_id": 7,
+              "name": "Immaculate Concepcion",
+              "rank": 11,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 11,
+              "name": "Unsolicited Dak Picks",
+              "rank": 12,
+              "move": 0,
+              "you": false
+            }
+          ]
+        }
+      },
+      {
+        "topic": "playoff_race",
+        "fact": "Week 17: last place game",
+        "stats": [
+          {
+            "label": "Seed",
+            "value": "9"
+          },
+          {
+            "label": "Bracket",
+            "value": "Toilet bowl"
+          },
+          {
+            "label": "Fee",
+            "value": "At least $25"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Omarion Himpton",
+            "value": "Seed 7",
+            "note": null,
+            "roster_id": 12,
+            "you": false
+          },
+          {
+            "label": "Nico Collinsizer",
+            "value": "Seed 9",
+            "note": null,
+            "roster_id": 10,
+            "you": true
+          }
+        ],
+        "text": [
+          "Nico Collinsizer has the 9 seed in the toilet bowl. It plays Omarion Himpton in the last place game of week 17. It owes at least $25."
+        ],
+        "block": null
+      },
+      {
+        "topic": "your_season",
+        "fact": "10-18, 9th of 12",
+        "stats": [
+          {
+            "label": "Record",
+            "value": "10-18"
+          },
+          {
+            "label": "Standing",
+            "value": "9th of 12"
+          },
+          {
+            "label": "Points",
+            "value": "1330.06"
+          },
+          {
+            "label": "Roster grade",
+            "value": "D"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Josh Allen",
+            "value": "203.18",
+            "note": "QB · 25.4 a game",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "CeeDee Lamb",
+            "value": "129",
+            "note": "WR · 18.4 a game",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Quinshon Judkins",
+            "value": "112.7",
+            "note": "RB · 10.2 a game",
+            "roster_id": null,
+            "you": false
+          }
+        ],
+        "text": [
+          "Soft at QB and TE. Thin at RB and WR."
+        ],
+        "block": null
+      },
+      {
+        "topic": "leaders_trades",
+        "fact": "Bo Nix, 4th at QB",
+        "stats": [],
+        "rows": [],
+        "text": [
+          "- **QB** Josh Allen, 26.14, Teez Nuts\n- **RB** Samaje Perine, 30.1, Immaculate Concepcion\n- **WR** George Pickens, 26.3, Unsolicited Dak Picks\n- **TE** Isaiah Likely, 19.1, Chili's Baby Back Gibbs\n- **DEF** Cleveland Browns, 22.45, Omarion Himpton",
+          "Samaje Perine was the top running back in the league this week, putting up 30.1 for Immaculate Concepcion. Unsolicited Dak Picks got a full Dallas package, with Dak Prescott 2nd among quarterbacks and George Pickens first among all receivers at 26.3. Josh Allen still topped every started quarterback with 26.14 for Teez Nuts. Chili's Baby Back Gibbs got what the name promised from Jahmyr Gibbs, plus the top tight end in Isaiah Likely."
+        ],
+        "block": null
+      }
+    ],
+    "11": [
+      {
+        "topic": "week_recap",
+        "fact": "You scored 133.18, 2nd of 12",
+        "stats": [
+          {
+            "label": "Your score",
+            "value": "133.18"
+          },
+          {
+            "label": "Place",
+            "value": "2nd of 12"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Top Scorer",
+            "value": "30.1",
+            "note": "Samaje Perine · Immaculate Concepcion",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "MVB · Most Valuable Benchwarmer",
+            "value": "20.7",
+            "note": "Jacory Croskey-Merritt · Bengals Buddies",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Underperformer",
+            "value": "3.64",
+            "note": "Brock Purdy · The Blue Tent",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Overachiever",
+            "value": "22.45",
+            "note": "Cleveland Browns · Omarion Himpton",
+            "roster_id": null,
+            "you": false
+          }
+        ],
+        "text": [],
+        "block": {
+          "kind": "recap",
+          "score": 133.18,
+          "place": 2,
+          "teams": 12,
+          "opponent": "Omarion Himpton",
+          "opponent_score": 118.89,
+          "strip": [
+            {
+              "roster_id": 4,
+              "name": "NFC Least",
+              "score": 133.9,
+              "you": false
+            },
+            {
+              "roster_id": 11,
+              "name": "Unsolicited Dak Picks",
+              "score": 133.18,
+              "you": true
+            },
+            {
+              "roster_id": 7,
+              "name": "Immaculate Concepcion",
+              "score": 122.44,
+              "you": false
+            },
+            {
+              "roster_id": 12,
+              "name": "Omarion Himpton",
+              "score": 118.89,
+              "you": false
+            },
+            {
+              "roster_id": 9,
+              "name": "Chili's Baby Back Gibbs",
+              "score": 106.95,
+              "you": false
+            },
+            {
+              "roster_id": 5,
+              "name": "Teez Nuts",
+              "score": 97.74,
+              "you": false
+            },
+            {
+              "roster_id": 6,
+              "name": "Bo Girds",
+              "score": 97.59,
+              "you": false
+            },
+            {
+              "roster_id": 1,
+              "name": "The Blue Tent",
+              "score": 96.25,
+              "you": false
+            },
+            {
+              "roster_id": 3,
+              "name": "Lil Fridge",
+              "score": 95.45,
+              "you": false
+            },
+            {
+              "roster_id": 2,
+              "name": "Bengals Buddies",
+              "score": 81.98,
+              "you": false
+            },
+            {
+              "roster_id": 10,
+              "name": "Nico Collinsizer",
+              "score": 78.24,
+              "you": false
+            },
+            {
+              "roster_id": 8,
+              "name": "💿 🐑",
+              "score": 73.9,
+              "you": false
+            }
+          ],
+          "median": null,
+          "top": {
+            "name": "George Pickens",
+            "position": "WR",
+            "points": 26.3,
+            "projection": 12.66
+          },
+          "sentence": "Unsolicited Dak Picks picked the toilet bowl to post a season high of 133.18 and is safe, while Omarion Himpton goes on toward last place and owes at least $25."
+        }
+      },
+      {
+        "topic": "last_matchup",
+        "fact": "Won 133.18 to 118.89",
+        "stats": [],
+        "rows": [
+          {
+            "label": "Unsolicited Dak Picks",
+            "value": "133.18",
+            "note": "George Pickens 26.3",
+            "roster_id": 11,
+            "you": true
+          },
+          {
+            "label": "Omarion Himpton",
+            "value": "118.89",
+            "note": "Cleveland Browns 22.45",
+            "roster_id": 12,
+            "you": false
+          }
+        ],
+        "text": [
+          "Unsolicited Dak Picks picked the toilet bowl to post a season high of 133.18 and is safe, while Omarion Himpton goes on toward last place and owes at least $25. This side led by 6.35 after the late Sunday games, then trailed by 27.19 after Sunday night. Garrett Wilson and Amon-Ra St. Brown are both now listed Questionable heading into the toilet bowl final."
+        ],
+        "block": {
+          "kind": "matchup",
+          "final": true,
+          "you": {
+            "roster_id": 11,
+            "name": "Unsolicited Dak Picks",
+            "score": 133.18
+          },
+          "them": {
+            "roster_id": 12,
+            "name": "Omarion Himpton",
+            "score": 118.89
+          },
+          "odds": null,
+          "slots": [
+            {
+              "slot": "QB",
+              "you": {
+                "name": "Dak Prescott",
+                "position": "QB",
+                "nfl_team": "DAL",
+                "points": 21.88
+              },
+              "them": {
+                "name": "Trevor Lawrence",
+                "position": "QB",
+                "nfl_team": "JAX",
+                "points": 14.64
+              }
+            },
+            {
+              "slot": "RB",
+              "you": {
+                "name": "Jonathan Taylor",
+                "position": "RB",
+                "nfl_team": "IND",
+                "points": 12.0
+              },
+              "them": {
+                "name": "James Cook III",
+                "position": "RB",
+                "nfl_team": "BUF",
+                "points": 11.6
+              }
+            },
+            {
+              "slot": "RB",
+              "you": {
+                "name": "Josh Jacobs",
+                "position": "RB",
+                "nfl_team": "GB",
+                "points": 4.6
+              },
+              "them": {
+                "name": "Omarion Hampton",
+                "position": "RB",
+                "nfl_team": "LAC",
+                "points": 9.8
+              }
+            },
+            {
+              "slot": "WR",
+              "you": {
+                "name": "George Pickens",
+                "position": "WR",
+                "nfl_team": "DAL",
+                "points": 26.3
+              },
+              "them": {
+                "name": "Garrett Wilson",
+                "position": "WR",
+                "nfl_team": "NYJ",
+                "points": 22.1
+              }
+            },
+            {
+              "slot": "WR",
+              "you": {
+                "name": "Caleb Douglas",
+                "position": "WR",
+                "nfl_team": "MIA",
+                "points": 22.0
+              },
+              "them": {
+                "name": "Luther Burden III",
+                "position": "WR",
+                "nfl_team": "CHI",
+                "points": 3.7
+              }
+            },
+            {
+              "slot": "TE",
+              "you": {
+                "name": "Hunter Henry",
+                "position": "TE",
+                "nfl_team": "NE",
+                "points": 2.7
+              },
+              "them": {
+                "name": "George Kittle",
+                "position": "TE",
+                "nfl_team": "SF",
+                "points": 3.7
+              }
+            },
+            {
+              "slot": "FLEX",
+              "you": {
+                "name": "Justice Hill",
+                "position": "RB",
+                "nfl_team": "BAL",
+                "points": 16.8
+              },
+              "them": {
+                "name": "Tony Pollard",
+                "position": "RB",
+                "nfl_team": "TEN",
+                "points": 18.0
+              }
+            },
+            {
+              "slot": "FLEX",
+              "you": {
+                "name": "Ollie Gordon II",
+                "position": "RB",
+                "nfl_team": "MIA",
+                "points": 13.3
+              },
+              "them": {
+                "name": "Amon-Ra St. Brown",
+                "position": "WR",
+                "nfl_team": "DET",
+                "points": 12.9
+              }
+            },
+            {
+              "slot": "DEF",
+              "you": {
+                "name": "Baltimore Ravens",
+                "position": "DEF",
+                "nfl_team": "BAL",
+                "points": 13.6
+              },
+              "them": {
+                "name": "Cleveland Browns",
+                "position": "DEF",
+                "nfl_team": "CLE",
+                "points": 22.45
+              }
+            }
+          ]
+        }
+      },
+      {
+        "topic": "next_matchup",
+        "fact": "Next: NFC Least, 7-21",
+        "stats": [],
+        "rows": [
+          {
+            "label": "Unsolicited Dak Picks",
+            "value": "6-22",
+            "note": null,
+            "roster_id": 11,
+            "you": true
+          },
+          {
+            "label": "NFC Least",
+            "value": "7-21",
+            "note": null,
+            "roster_id": 4,
+            "you": false
+          }
+        ],
+        "text": [
+          "The title game is Chili's Baby Back Gibbs, the 2 seed, against The Blue Tent, the 5 seed. Lil Fridge went 21-7 and still ends up playing Teez Nuts for 3rd place. Omarion Himpton and Nico Collinsizer meet in the toilet bowl final, where the lower score finishes last and pays $50. NFC Least at 7-21 and Unsolicited Dak Picks at 6-22 meet in the toilet bowl, a showdown of the awful below the cut. KC at LAC shapes up as a shootout, with Patrick Mahomes, Travis Kelce and Ladd McConkey all starting in it."
+        ],
+        "block": null
+      },
+      {
+        "topic": "power_rankings",
+        "fact": "12th at the end of the regular season",
+        "stats": [
+          {
+            "label": "Rank",
+            "value": "12th"
+          },
+          {
+            "label": "Record",
+            "value": "6-22"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Immaculate Concepcion",
+            "value": "11th",
+            "note": "9-19",
+            "roster_id": 7,
+            "you": false
+          },
+          {
+            "label": "Unsolicited Dak Picks",
+            "value": "12th",
+            "note": "6-22",
+            "roster_id": 11,
+            "you": true
+          }
+        ],
+        "text": [
+          "The ranking ends with the regular season.",
+          "Unsolicited Dak Picks remain 12th, now 7 straight losses deep. A 6-22 record, and nobody asked for any of it. Grim stuff."
+        ],
+        "block": {
+          "kind": "rank_movers",
+          "rows": [
+            {
+              "roster_id": 3,
+              "name": "Lil Fridge",
+              "rank": 1,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 5,
+              "name": "Teez Nuts",
+              "rank": 2,
+              "move": 3,
+              "you": false
+            },
+            {
+              "roster_id": 8,
+              "name": "💿 🐑",
+              "rank": 3,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 9,
+              "name": "Chili's Baby Back Gibbs",
+              "rank": 4,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 12,
+              "name": "Omarion Himpton",
+              "rank": 5,
+              "move": 3,
+              "you": false
+            },
+            {
+              "roster_id": 1,
+              "name": "The Blue Tent",
+              "rank": 6,
+              "move": -2,
+              "you": false
+            },
+            {
+              "roster_id": 2,
+              "name": "Bengals Buddies",
+              "rank": 7,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 6,
+              "name": "Bo Girds",
+              "rank": 8,
+              "move": -2,
+              "you": false
+            },
+            {
+              "roster_id": 4,
+              "name": "NFC Least",
+              "rank": 9,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 10,
+              "name": "Nico Collinsizer",
+              "rank": 10,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 7,
+              "name": "Immaculate Concepcion",
+              "rank": 11,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 11,
+              "name": "Unsolicited Dak Picks",
+              "rank": 12,
+              "move": 0,
+              "you": true
+            }
+          ]
+        }
+      },
+      {
+        "topic": "playoff_race",
+        "fact": "Week 17: game for 9th place",
+        "stats": [
+          {
+            "label": "Seed",
+            "value": "12"
+          },
+          {
+            "label": "Bracket",
+            "value": "Toilet bowl"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Unsolicited Dak Picks",
+            "value": "Seed 12",
+            "note": null,
+            "roster_id": 11,
+            "you": true
+          },
+          {
+            "label": "NFC Least",
+            "value": "Seed 11",
+            "note": null,
+            "roster_id": 4,
+            "you": false
+          }
+        ],
+        "text": [
+          "Unsolicited Dak Picks has the 12 seed in the toilet bowl. It plays NFC Least in the game for 9th place of week 17."
+        ],
+        "block": null
+      },
+      {
+        "topic": "your_season",
+        "fact": "6-22, 12th of 12",
+        "stats": [
+          {
+            "label": "Record",
+            "value": "6-22"
+          },
+          {
+            "label": "Standing",
+            "value": "12th of 12"
+          },
+          {
+            "label": "Points",
+            "value": "1304.6"
+          },
+          {
+            "label": "Roster grade",
+            "value": "D"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Jonathan Taylor",
+            "value": "207.5",
+            "note": "RB · 16 a game",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Dak Prescott",
+            "value": "175.7",
+            "note": "QB · 19.5 a game",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "George Pickens",
+            "value": "156.1",
+            "note": "WR · 13 a game",
+            "roster_id": null,
+            "you": false
+          }
+        ],
+        "text": [
+          "Deep at QB. Soft at TE. Thin at WR."
+        ],
+        "block": null
+      },
+      {
+        "topic": "leaders_trades",
+        "fact": "George Pickens, 1st at WR",
+        "stats": [],
+        "rows": [],
+        "text": [
+          "- **QB** Josh Allen, 26.14, Teez Nuts\n- **RB** Samaje Perine, 30.1, Immaculate Concepcion\n- **WR** George Pickens, 26.3, Unsolicited Dak Picks\n- **TE** Isaiah Likely, 19.1, Chili's Baby Back Gibbs\n- **DEF** Cleveland Browns, 22.45, Omarion Himpton",
+          "Samaje Perine was the top running back in the league this week, putting up 30.1 for Immaculate Concepcion. Unsolicited Dak Picks got a full Dallas package, with Dak Prescott 2nd among quarterbacks and George Pickens first among all receivers at 26.3. Josh Allen still topped every started quarterback with 26.14 for Teez Nuts. Chili's Baby Back Gibbs got what the name promised from Jahmyr Gibbs, plus the top tight end in Isaiah Likely."
+        ],
+        "block": null
+      }
+    ],
+    "12": [
+      {
+        "topic": "week_recap",
+        "fact": "You scored 118.89, 4th of 12",
+        "stats": [
+          {
+            "label": "Your score",
+            "value": "118.89"
+          },
+          {
+            "label": "Place",
+            "value": "4th of 12"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Top Scorer",
+            "value": "30.1",
+            "note": "Samaje Perine · Immaculate Concepcion",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "MVB · Most Valuable Benchwarmer",
+            "value": "20.7",
+            "note": "Jacory Croskey-Merritt · Bengals Buddies",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Underperformer",
+            "value": "3.64",
+            "note": "Brock Purdy · The Blue Tent",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Overachiever",
+            "value": "22.45",
+            "note": "Cleveland Browns · Omarion Himpton",
+            "roster_id": null,
+            "you": false
+          }
+        ],
+        "text": [],
+        "block": {
+          "kind": "recap",
+          "score": 118.89,
+          "place": 4,
+          "teams": 12,
+          "opponent": "Unsolicited Dak Picks",
+          "opponent_score": 133.18,
+          "strip": [
+            {
+              "roster_id": 4,
+              "name": "NFC Least",
+              "score": 133.9,
+              "you": false
+            },
+            {
+              "roster_id": 11,
+              "name": "Unsolicited Dak Picks",
+              "score": 133.18,
+              "you": false
+            },
+            {
+              "roster_id": 7,
+              "name": "Immaculate Concepcion",
+              "score": 122.44,
+              "you": false
+            },
+            {
+              "roster_id": 12,
+              "name": "Omarion Himpton",
+              "score": 118.89,
+              "you": true
+            },
+            {
+              "roster_id": 9,
+              "name": "Chili's Baby Back Gibbs",
+              "score": 106.95,
+              "you": false
+            },
+            {
+              "roster_id": 5,
+              "name": "Teez Nuts",
+              "score": 97.74,
+              "you": false
+            },
+            {
+              "roster_id": 6,
+              "name": "Bo Girds",
+              "score": 97.59,
+              "you": false
+            },
+            {
+              "roster_id": 1,
+              "name": "The Blue Tent",
+              "score": 96.25,
+              "you": false
+            },
+            {
+              "roster_id": 3,
+              "name": "Lil Fridge",
+              "score": 95.45,
+              "you": false
+            },
+            {
+              "roster_id": 2,
+              "name": "Bengals Buddies",
+              "score": 81.98,
+              "you": false
+            },
+            {
+              "roster_id": 10,
+              "name": "Nico Collinsizer",
+              "score": 78.24,
+              "you": false
+            },
+            {
+              "roster_id": 8,
+              "name": "💿 🐑",
+              "score": 73.9,
+              "you": false
+            }
+          ],
+          "median": null,
+          "top": {
+            "name": "Cleveland Browns",
+            "position": "DEF",
+            "points": 22.45,
+            "projection": 6.29
+          },
+          "sentence": "Unsolicited Dak Picks picked the toilet bowl to post a season high of 133.18 and is safe, while Omarion Himpton goes on toward last place and owes at least $25."
+        }
+      },
+      {
+        "topic": "last_matchup",
+        "fact": "Lost 118.89 to 133.18",
+        "stats": [],
+        "rows": [
+          {
+            "label": "Unsolicited Dak Picks",
+            "value": "133.18",
+            "note": "George Pickens 26.3",
+            "roster_id": 11,
+            "you": false
+          },
+          {
+            "label": "Omarion Himpton",
+            "value": "118.89",
+            "note": "Cleveland Browns 22.45",
+            "roster_id": 12,
+            "you": true
+          }
+        ],
+        "text": [
+          "Unsolicited Dak Picks picked the toilet bowl to post a season high of 133.18 and is safe, while Omarion Himpton goes on toward last place and owes at least $25. This side led by 6.35 after the late Sunday games, then trailed by 27.19 after Sunday night. Garrett Wilson and Amon-Ra St. Brown are both now listed Questionable heading into the toilet bowl final."
+        ],
+        "block": {
+          "kind": "matchup",
+          "final": true,
+          "you": {
+            "roster_id": 12,
+            "name": "Omarion Himpton",
+            "score": 118.89
+          },
+          "them": {
+            "roster_id": 11,
+            "name": "Unsolicited Dak Picks",
+            "score": 133.18
+          },
+          "odds": null,
+          "slots": [
+            {
+              "slot": "QB",
+              "you": {
+                "name": "Trevor Lawrence",
+                "position": "QB",
+                "nfl_team": "JAX",
+                "points": 14.64
+              },
+              "them": {
+                "name": "Dak Prescott",
+                "position": "QB",
+                "nfl_team": "DAL",
+                "points": 21.88
+              }
+            },
+            {
+              "slot": "RB",
+              "you": {
+                "name": "James Cook III",
+                "position": "RB",
+                "nfl_team": "BUF",
+                "points": 11.6
+              },
+              "them": {
+                "name": "Jonathan Taylor",
+                "position": "RB",
+                "nfl_team": "IND",
+                "points": 12.0
+              }
+            },
+            {
+              "slot": "RB",
+              "you": {
+                "name": "Omarion Hampton",
+                "position": "RB",
+                "nfl_team": "LAC",
+                "points": 9.8
+              },
+              "them": {
+                "name": "Josh Jacobs",
+                "position": "RB",
+                "nfl_team": "GB",
+                "points": 4.6
+              }
+            },
+            {
+              "slot": "WR",
+              "you": {
+                "name": "Garrett Wilson",
+                "position": "WR",
+                "nfl_team": "NYJ",
+                "points": 22.1
+              },
+              "them": {
+                "name": "George Pickens",
+                "position": "WR",
+                "nfl_team": "DAL",
+                "points": 26.3
+              }
+            },
+            {
+              "slot": "WR",
+              "you": {
+                "name": "Luther Burden III",
+                "position": "WR",
+                "nfl_team": "CHI",
+                "points": 3.7
+              },
+              "them": {
+                "name": "Caleb Douglas",
+                "position": "WR",
+                "nfl_team": "MIA",
+                "points": 22.0
+              }
+            },
+            {
+              "slot": "TE",
+              "you": {
+                "name": "George Kittle",
+                "position": "TE",
+                "nfl_team": "SF",
+                "points": 3.7
+              },
+              "them": {
+                "name": "Hunter Henry",
+                "position": "TE",
+                "nfl_team": "NE",
+                "points": 2.7
+              }
+            },
+            {
+              "slot": "FLEX",
+              "you": {
+                "name": "Tony Pollard",
+                "position": "RB",
+                "nfl_team": "TEN",
+                "points": 18.0
+              },
+              "them": {
+                "name": "Justice Hill",
+                "position": "RB",
+                "nfl_team": "BAL",
+                "points": 16.8
+              }
+            },
+            {
+              "slot": "FLEX",
+              "you": {
+                "name": "Amon-Ra St. Brown",
+                "position": "WR",
+                "nfl_team": "DET",
+                "points": 12.9
+              },
+              "them": {
+                "name": "Ollie Gordon II",
+                "position": "RB",
+                "nfl_team": "MIA",
+                "points": 13.3
+              }
+            },
+            {
+              "slot": "DEF",
+              "you": {
+                "name": "Cleveland Browns",
+                "position": "DEF",
+                "nfl_team": "CLE",
+                "points": 22.45
+              },
+              "them": {
+                "name": "Baltimore Ravens",
+                "position": "DEF",
+                "nfl_team": "BAL",
+                "points": 13.6
+              }
+            }
+          ]
+        }
+      },
+      {
+        "topic": "next_matchup",
+        "fact": "Next: Nico Collinsizer, 10-18",
+        "stats": [],
+        "rows": [
+          {
+            "label": "Omarion Himpton",
+            "value": "14-14",
+            "note": null,
+            "roster_id": 12,
+            "you": true
+          },
+          {
+            "label": "Nico Collinsizer",
+            "value": "10-18",
+            "note": null,
+            "roster_id": 10,
+            "you": false
+          }
+        ],
+        "text": [
+          "The title game is Chili's Baby Back Gibbs, the 2 seed, against The Blue Tent, the 5 seed. Lil Fridge went 21-7 and still ends up playing Teez Nuts for 3rd place. Omarion Himpton and Nico Collinsizer meet in the toilet bowl final, where the lower score finishes last and pays $50. NFC Least at 7-21 and Unsolicited Dak Picks at 6-22 meet in the toilet bowl, a showdown of the awful below the cut. KC at LAC shapes up as a shootout, with Patrick Mahomes, Travis Kelce and Ladd McConkey all starting in it."
+        ],
+        "block": null
+      },
+      {
+        "topic": "power_rankings",
+        "fact": "5th at the end of the regular season",
+        "stats": [
+          {
+            "label": "Rank",
+            "value": "5th"
+          },
+          {
+            "label": "Record",
+            "value": "14-14"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Chili's Baby Back Gibbs",
+            "value": "4th",
+            "note": "18-10",
+            "roster_id": 9,
+            "you": false
+          },
+          {
+            "label": "Omarion Himpton",
+            "value": "5th",
+            "note": "14-14",
+            "roster_id": 12,
+            "you": true
+          },
+          {
+            "label": "The Blue Tent",
+            "value": "6th",
+            "note": "17-11",
+            "roster_id": 1,
+            "you": false
+          }
+        ],
+        "text": [
+          "The ranking ends with the regular season.",
+          "Omarion Himpton rose to 5th after a 53-point demolition. Nice timing, since the 14-14 side already missed the playoffs."
+        ],
+        "block": {
+          "kind": "rank_movers",
+          "rows": [
+            {
+              "roster_id": 3,
+              "name": "Lil Fridge",
+              "rank": 1,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 5,
+              "name": "Teez Nuts",
+              "rank": 2,
+              "move": 3,
+              "you": false
+            },
+            {
+              "roster_id": 8,
+              "name": "💿 🐑",
+              "rank": 3,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 9,
+              "name": "Chili's Baby Back Gibbs",
+              "rank": 4,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 12,
+              "name": "Omarion Himpton",
+              "rank": 5,
+              "move": 3,
+              "you": true
+            },
+            {
+              "roster_id": 1,
+              "name": "The Blue Tent",
+              "rank": 6,
+              "move": -2,
+              "you": false
+            },
+            {
+              "roster_id": 2,
+              "name": "Bengals Buddies",
+              "rank": 7,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 6,
+              "name": "Bo Girds",
+              "rank": 8,
+              "move": -2,
+              "you": false
+            },
+            {
+              "roster_id": 4,
+              "name": "NFC Least",
+              "rank": 9,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 10,
+              "name": "Nico Collinsizer",
+              "rank": 10,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 7,
+              "name": "Immaculate Concepcion",
+              "rank": 11,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 11,
+              "name": "Unsolicited Dak Picks",
+              "rank": 12,
+              "move": 0,
+              "you": false
+            }
+          ]
+        }
+      },
+      {
+        "topic": "playoff_race",
+        "fact": "Week 17: last place game",
+        "stats": [
+          {
+            "label": "Seed",
+            "value": "7"
+          },
+          {
+            "label": "Bracket",
+            "value": "Toilet bowl"
+          },
+          {
+            "label": "Fee",
+            "value": "At least $25"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Omarion Himpton",
+            "value": "Seed 7",
+            "note": null,
+            "roster_id": 12,
+            "you": true
+          },
+          {
+            "label": "Nico Collinsizer",
+            "value": "Seed 9",
+            "note": null,
+            "roster_id": 10,
+            "you": false
+          }
+        ],
+        "text": [
+          "Omarion Himpton has the 7 seed in the toilet bowl. It plays Nico Collinsizer in the last place game of week 17. It owes at least $25."
+        ],
+        "block": null
+      },
+      {
+        "topic": "your_season",
+        "fact": "14-14, 7th of 12",
+        "stats": [
+          {
+            "label": "Record",
+            "value": "14-14"
+          },
+          {
+            "label": "Standing",
+            "value": "7th of 12"
+          },
+          {
+            "label": "Points",
+            "value": "1514.11"
+          },
+          {
+            "label": "Roster grade",
+            "value": "A"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Trevor Lawrence",
+            "value": "225.88",
+            "note": "QB · 17.4 a game",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Tee Higgins",
+            "value": "156.2",
+            "note": "WR · 15.6 a game",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Amon-Ra St. Brown",
+            "value": "144.2",
+            "note": "WR · 14.4 a game",
+            "roster_id": null,
+            "you": false
+          }
+        ],
+        "text": [
+          "Strong at TE."
+        ],
+        "block": null
+      },
+      {
+        "topic": "leaders_trades",
+        "fact": "Cleveland Browns, 1st at DEF",
+        "stats": [],
+        "rows": [],
+        "text": [
+          "- **QB** Josh Allen, 26.14, Teez Nuts\n- **RB** Samaje Perine, 30.1, Immaculate Concepcion\n- **WR** George Pickens, 26.3, Unsolicited Dak Picks\n- **TE** Isaiah Likely, 19.1, Chili's Baby Back Gibbs\n- **DEF** Cleveland Browns, 22.45, Omarion Himpton",
+          "Samaje Perine was the top running back in the league this week, putting up 30.1 for Immaculate Concepcion. Unsolicited Dak Picks got a full Dallas package, with Dak Prescott 2nd among quarterbacks and George Pickens first among all receivers at 26.3. Josh Allen still topped every started quarterback with 26.14 for Teez Nuts. Chili's Baby Back Gibbs got what the name promised from Jahmyr Gibbs, plus the top tight end in Isaiah Likely."
+        ],
+        "block": null
+      }
+    ]
+  }
+}
