@@ -49,6 +49,20 @@ export const reloadKeeps = (before: PageState, after: PageState): boolean => {
   );
 };
 
+const startsAnotherPage = (action: Action | null): boolean =>
+  action === "Back" ||
+  action === "Forward" ||
+  (action !== null &&
+    typeof action === "object" &&
+    "Click" in action &&
+    action.Click.fingerprint.tag === "a");
+
+export const reloadSettles = (
+  before: PageState,
+  after: PageState,
+  action: Action | null,
+): boolean => reloadKeeps(before, after) || startsAnotherPage(action);
+
 export const showsMoreThanOneDialog = (page: PageState): boolean => page.dialogs.length > 1;
 
 export const leftByLink = (action: Action | null, before: string, after: string): boolean =>

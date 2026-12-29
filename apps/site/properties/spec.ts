@@ -35,7 +35,7 @@ import {
   isCloseControl,
   keptRosterId,
   leftByLink,
-  reloadKeeps,
+  reloadSettles,
   showsMoreThanOneDialog,
   showsOtherTeam,
   waitsOnClose,
@@ -377,7 +377,10 @@ export const reloadKeepsTheUrlAndTheTeam = always(() => {
   return next(() =>
     lastAction.current !== "Reload"
       ? true
-      : eventually(() => reloadKeeps(before, pageState.current)).within(SETTLE_SECONDS, "seconds"),
+      : eventually(() => reloadSettles(before, pageState.current, lastAction.current)).within(
+          SETTLE_SECONDS,
+          "seconds",
+        ),
   );
 });
 
