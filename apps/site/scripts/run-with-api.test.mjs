@@ -42,17 +42,12 @@ async function portFree(port) {
   return free;
 }
 
-function holder(root, name) {
-  const script = join(root, `${name}.mjs`);
-  writeFileSync(
-    script,
-    `import { createServer } from "node:net";
+function holder(portFile) {
+  return `import { createServer } from "node:net";
 import { writeFileSync } from "node:fs";
 const server = createServer().listen(0, "127.0.0.1", () => {
-  writeFileSync(process.argv[2], String(server.address().port));
-});`,
-  );
-  return script;
+  writeFileSync(${JSON.stringify(portFile)}, String(server.address().port));
+});`;
 }
 
 async function readWhenThere(file) {
@@ -67,14 +62,11 @@ async function readWhenThere(file) {
 }
 
 function standInRun(root, out, code) {
-  const child = holder(root, "left-behind");
-  const run = join(root, "run.mjs");
-  writeFileSync(
-    run,
-    `import { spawn } from "node:child_process";
+  const portFile = join(root, "left-behind.port");
+  const run = `import { spawn } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
-const portFile = ${JSON.stringify(join(root, "left-behind.port"))};
-const left = spawn(process.execPath, [${JSON.stringify(child)}, portFile], { stdio: "ignore" });
+const portFile = ${JSON.stringify(portFile)};
+const left = spawn(process.execPath, ["-e", ${JSON.stringify(holder(portFile))}], { stdio: "ignore" });
 left.unref();
 writeFileSync(${JSON.stringify(join(root, "left-behind.pid"))}, String(left.pid));
 const wait = () => { try { return readFileSync(portFile, "utf8"); } catch { return ""; } };
@@ -84,9 +76,8 @@ const timer = setInterval(() => {
   clearInterval(timer);
   writeFileSync(${JSON.stringify(join(out, PORTS_FILE))}, "http://127.0.0.1:" + port + "\\n");
   process.exit(${code});
-}, 25);`,
-  );
-  return [process.execPath, run];
+}, 25);`;
+  return [process.execPath, "-e", run];
 }
 
 const env = (root) => ({ ...process.env, HEAVY_RUN_FOLDER: join(root, "lock") });
@@ -114,7 +105,7 @@ describe("a run that starts its own processes", () => {
     const root = temp();
     const out = temp();
     const portFile = join(root, "outside.port");
-    const other = spawn(process.execPath, [holder(root, "outside"), portFile], {
+    const other = spawn(process.execPath, ["-e", holder(portFile)], {
       detached: true,
       stdio: "ignore",
     });
