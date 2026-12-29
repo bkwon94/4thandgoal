@@ -1,10 +1,10 @@
 # Power rankings
 
-The power rankings rank each team of the league for the latest week, with a hero card for the leader, a ladder of the other teams, and one tab for each past week. The smoke run drives this recipe as `Power rankings`.
+The power rankings rank each team of the league for the latest ranked week, with a hero card for the leader, a ladder of the other teams, and one tab for each past week. The smoke run drives this recipe as `Power rankings`.
 
 ## Sub-features
 
-- `ladder-open` shows the hero card of rank 1 and the ladder of the latest week.
+- `ladder-open` shows the hero card of rank 1 and the ladder of the latest ranked week.
 - `ladder-week` switches the ladder to a past week with its tab.
 - `ladder-details` opens the details of one row of the ladder.
 - `ladder-menu` opens the page from the menu of any page.
@@ -13,6 +13,7 @@ The power rankings rank each team of the league for the latest week, with a hero
 
 - Open the route `/rankings/`.
 - Open the route `/<season>/rankings/`, the rankings of one season.
+- Open the route `/rankings/#week-<week-2>`, which selects the tab of that week.
 - Choose the tile `Power Rankings` of the season page `/<season>/`.
 - Choose `Open the menu`, then the link `Power Rankings The league, ranked`.
 
@@ -41,5 +42,6 @@ Preconditions:
 - The names of the rows hold team names and records, which change each week. Use the tab, the heading, and the details button as handles.
 - The hero card is rank 1, so the ladder list starts at rank 2.
 - Once the newest week of the season is a playoff week, the last week of the ladder is final. Its hero shows the tile "Ranking" with "Final" in place of the odds, a line says "The ranking ends with the regular season.", and its cards show no playoff odds. An earlier tab keeps its odds. With `--season-state playoff-15`, `playoff-16`, or `playoff-17`, the last tab is the last regular week, not the newest published week.
+- The menu of a site with the Wrapped home has no link "Power Rankings". The state `playoff-17` shows it.
 - The recipe sets no `--theme` flag, so the shot is in the light theme.
 - A phone and an upright tablet show the button "Open the menu". From 1024 px, the banner shows the navigation "Site menu" in its place, with the link "Power Rankings".

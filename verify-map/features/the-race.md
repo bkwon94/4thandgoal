@@ -13,7 +13,7 @@ The Race shows the playoff path of one team: its odds of each seed by final reco
 - Choose `Open the menu`, then the link `The Race Your path to the playoffs`.
 - Open the route `/<season>/sim/`.
 - Choose the tile `The Race` of the season page `/<season>/`.
-- Choose the link `Open The Race` in the chapter "The Race" of a week report.
+- Choose the link `Open The Race` in the chapter "The Race" of the report of a week with a sim file. A playoff week has none.
 
 ## Driving it with verify
 
@@ -22,7 +22,7 @@ Preconditions:
 - An instance of `cpc` is live, and `bin/verify doctor` passes each check.
 - No browser session is open, so the browser has no kept team.
 - The client sets `page = true` under `[values.sim]` of `client.toml`. `cpc` and `norcal` set `page = false`, so no client reaches this recipe now.
-- The latest week is a regular week, so the page shows the button "Sim week <n>".
+- The latest week is before the last regular week, so the page shows the button "Sim week <n>".
 
 - **Start on another page.** Open the power rankings on a phone. Run `bin/verify browser open /rankings/ --size phone`. The page "Power Rankings" opens.
 - **Open the page (phone, tablet).** Choose the link of the menu sheet. Run `bin/verify browser click --role button --name "Open the menu"`, `bin/verify browser click --role link --name "The Race Your path to the playoffs"`, and `bin/verify browser expect --role heading --name "Pick your team"`. The page asks for a team, with the list "Teams".
